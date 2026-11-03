@@ -6,3 +6,4 @@ __pycache__/
 .ipynb_checkpoints/
 *.py[cod]
 *.html
+/claude/
