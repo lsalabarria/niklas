@@ -9,7 +9,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="band top">
+<div class="page">
+<nav class="side" id="side" aria-label="Gliederung"></nav>
+<div class="content">
+<header class="band top" id="top">
  <div class="wrap tophead">
   <div>
    <h1 id="headline">Kennzahlen zur Nachhaltigkeit im Sport</h1>
@@ -24,9 +27,9 @@
  </div>
 </header>
 
-<section class="band sec">
+<section class="band sec" id="kennzahlen">
  <div class="wrap">
-  <div class="controls" id="fWho" role="group" aria-label="Nach Nutzergruppe filtern"><b>Wer entscheidet damit?</b></div>
+  <div class="controls" id="fWho" role="group" aria-label="Nach Nutzergruppe filtern"><b>Wer nutzt das?</b></div>
   <div class="main">
    <div>
     <div class="board" id="board"></div>
@@ -39,26 +42,35 @@
 
 <section class="band sec" id="sportarten">
  <div class="wrap">
-  <h2>Sportart-Profil</h2>
-  <p>Jede Kennzahl kommt auf einem von vier Wegen zur Sportart: direkt aus einer Quelle, die nach Sportart oder Verband gegliedert ist; modelliert aus dem Merkmalsprofil der Sportart; über die Vereine im SEB (bei kleinen Fallzahlen nur für das Cluster) oder gar nicht. Verglichen wird eine Sportart mit sich selbst über die Zeit und mit ihrem Cluster, nicht in einer Rangliste aller Sportarten.</p>
-  <div class="spg" id="spg" role="group" aria-label="Sportart wählen"></div>
-  <div class="prof">
-   <div class="pcard" id="pmerk"></div>
-   <div id="plv" aria-live="polite"></div>
+  <h2>Sportarten</h2>
+  <p>Die olympischen und paralympischen Sportarten aus der Liste des Sportsatellitenkontos (<span id="nsp"></span> von 71 Einträgen) mit zuständigem DOSB-Spitzenverband und olympischem bzw. paralympischem Status. Ob der Verband im DOSB als olympisch oder nichtolympisch geführt wird, steht im Profil. Die letzte Spalte zeigt, wie viele Kennzahlen für die Sportart selbst vorliegen. Zeile anklicken für das Profil.</p>
+  <div class="controls" id="fSp" role="group" aria-label="Sportarten filtern">
+   <button class="chip" data-o="alle" aria-pressed="true">Alle</button>
+   <button class="chip" data-o="sommer" aria-pressed="false">Olympisch Sommer</button>
+   <button class="chip" data-o="winter" aria-pressed="false">Olympisch Winter</button>
+   <button class="chip" data-o="teilweise" aria-pressed="false">Teilweise olympisch</button>
+   <button class="chip" data-o="nein" aria-pressed="false">Nur paralympisch</button>
+   <input id="spq" type="search" placeholder="Sportart oder Verband suchen" aria-label="Sportarten durchsuchen">
   </div>
-  <p class="note" style="margin-top:14px">Auswahl von <span id="nsp"></span> olympischen Sportarten als Beispiel; Ziel sind alle 71 SSK-Sportarten. Die Merkmale sind Platzhalter-Einschätzungen, die eine Expertenrunde mit den Verbänden festlegt. Ob Vereinskennzahlen für eine Sportart selbst oder nur für ihr Cluster reichen, hängt von der Zahl der Einspartenvereine im SEB ab und ist hier geschätzt.</p>
+  <div class="prof">
+   <div class="scroll sptab"><table id="sptab"></table></div>
+   <div class="pcard" id="pcard" aria-live="polite"></div>
+  </div>
+  <p class="note" style="margin-top:14px">Stand der Programme: Olympische Spiele LA 2028 und Milano Cortina 2026. DOSB-Kategorie nach der Bestandserhebung 2025. Die Zuordnung der SSK-Sportarten zu Verbänden ist vorläufig. Ob es im SEB genug Vereine je Sportart gibt, ist noch nicht ausgezählt.</p>
  </div>
 </section>
 
-<section class="band sec">
+<section class="band sec" id="daten">
  <div class="wrap">
   <h2>Woher die Daten kommen</h2>
   <p>Die meisten Kennzahlen stützen sich auf wenige vorhandene Bestände. Neu zu erheben wäre vor allem eine regelmäßige Stichprobe zu Mobilität und CO₂ sowie eine Wiederholung der GUIDE-Befragung.</p>
   <div class="scroll"><table class="mx" id="matrix"></table></div>
+  <h3 style="margin-top:28px">Die Datenquellen im Einzelnen</h3>
+  <div class="dqs" id="dq"></div>
  </div>
 </section>
 
-<section class="band sec">
+<section class="band sec" id="steuerung">
  <div class="wrap">
   <h2>Wie andere Länder mit solchen Kennzahlen steuern</h2>
   <p>Kein Land nutzt einen Gesamtindex. Großbritannien und die Niederlande kombinieren drei Bausteine. Die Kennzahlen dieses Prototyps lassen sich ihnen zuordnen.</p>
@@ -66,7 +78,7 @@
  </div>
 </section>
 
-<section class="band sec">
+<section class="band sec" id="qualitaet">
  <div class="wrap">
   <h2>Datenqualität</h2>
   <p>Jede Kennzahl trägt eine Stufe, damit sichtbar bleibt, wo die Systematik auf Messung steht und wo nur auf Indizien.</p>
@@ -74,7 +86,25 @@
  </div>
 </section>
 
-<!-- Daten: erzeugt mit `uv run niklas-web` aus src/niklas/kennzahlen/daten/*.toml -->
+<section class="band sec" id="quellen">
+ <div class="wrap">
+  <h2>Literatur</h2>
+  <p>Quellenverzeichnis des Projekts. Bei jeder Quelle steht, welche Kennzahlen sich auf sie stützen.</p>
+  <div class="controls" id="fLit" role="group" aria-label="Quellen filtern">
+   <button class="chip" data-lit="zitiert" aria-pressed="true">In Kennzahlen zitiert</button>
+   <button class="chip" data-lit="alle" aria-pressed="false">Alle</button>
+   <input id="litq" type="search" placeholder="Suchen: Autor, Titel, Zeitschrift" aria-label="Quellen durchsuchen">
+  </div>
+  <ol class="lit" id="lit"></ol>
+ </div>
+</section>
+
+</div>
+</div>
+<button class="sidebtn" id="sidebtn" aria-controls="side" aria-expanded="false">Gliederung</button>
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- Daten: erzeugt mit `uv run niklas-web` aus src/niklas/kennzahlen/daten/*.yaml -->
 <script src="data/katalog.js"></script>
 <script src="app.js"></script>
 </body>

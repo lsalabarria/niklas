@@ -1,31 +1,33 @@
-"""Einlesen des Katalogs aus den TOML-Dateien in ``daten/``."""
+"""Einlesen des Katalogs aus den YAML-Dateien in ``daten/``."""
 
 from __future__ import annotations
 
-import tomllib
 from importlib.resources import files
 from pathlib import Path
 
-from niklas.kennzahlen.model import Katalog, Kennzahl, Sportart, Stammdaten
+import yaml
+
+from niklas.kennzahlen.model import Katalog, Kennzahl, Quelle, Sportart, Stammdaten
 
 DATEN = files("niklas.kennzahlen") / "daten"
 
 
 def _lies(ordner, name: str) -> dict:
-    return tomllib.loads((ordner / name).read_text(encoding="utf-8"))
+    return yaml.safe_load((ordner / name).read_text(encoding="utf-8"))
 
 
 def lade_katalog(ordner: str | Path | None = None, pruefen: bool = True) -> Katalog:
-    """Liest Stammdaten, Kennzahlen und Sportarten und prüft sie.
+    """Liest Stammdaten, Kennzahlen, Sportarten und Quellen und prüft sie.
 
     ``ordner`` überschreibt den mitgelieferten Datenordner (z. B. für Varianten).
     Bei ``pruefen=True`` wird ein ``ValueError`` mit allen Fehlern ausgelöst.
     """
     ordner = Path(ordner) if ordner else DATEN
     kat = Katalog(
-        stamm=Stammdaten(**_lies(ordner, "stammdaten.toml")),
-        kennzahlen=[Kennzahl.from_dict(d) for d in _lies(ordner, "kennzahlen.toml")["kennzahl"]],
-        sportarten=[Sportart.from_dict(d) for d in _lies(ordner, "sportarten.toml")["sportart"]],
+        stamm=Stammdaten(**_lies(ordner, "stammdaten.yaml")),
+        kennzahlen=[Kennzahl.from_dict(d) for d in _lies(ordner, "kennzahlen.yaml")["kennzahlen"]],
+        sportarten=[Sportart.from_dict(d) for d in _lies(ordner, "sportarten.yaml")["sportarten"]],
+        quellen=[Quelle(**d) for d in _lies(ordner, "quellen.yaml")["quellen"]],
     )
     if pruefen and (fehler := kat.pruefen()):
         raise ValueError("Katalog ungültig:\n- " + "\n- ".join(fehler))

@@ -3,10 +3,10 @@
     from niklas.kennzahlen import lade_katalog
     kat = lade_katalog()
     kat.pruefen()          # [] wenn gültig
-    kat.ebenen_je_sportart()["Rudern"]
+    kat.ebenen_je_sportart()["Rudern"]   # Ebene je Kennzahl
 """
 
 from niklas.kennzahlen.katalog import lade_katalog
-from niklas.kennzahlen.model import Katalog, Kennzahl, Sportart, ebene
+from niklas.kennzahlen.model import Katalog, Kennzahl, Quelle, Sportart
 
-__all__ = ["Katalog", "Kennzahl", "Sportart", "ebene", "lade_katalog"]
+__all__ = ["Katalog", "Kennzahl", "Quelle", "Sportart", "lade_katalog"]

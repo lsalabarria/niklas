@@ -8,18 +8,19 @@ Modell in Python, Darstellung als statische Webseite.
 
 ```
 src/niklas/kennzahlen/
-  daten/stammdaten.toml   Kategorien: Qualitätsstufen, Verfügbarkeit, Nutzergruppen, Quellen, Merkmale
-  daten/kennzahlen.toml   Kennzahlen mit Steckbrief (hier wird inhaltlich gearbeitet)
-  daten/sportarten.toml   Sportart-Profile mit Cluster und Merkmalen
+  daten/stammdaten.yaml   Kategorien: Qualitätsstufen, Verfügbarkeit, Nutzergruppen, Quellen, Merkmale
+  daten/kennzahlen.yaml   Kennzahlen mit Steckbrief (hier wird inhaltlich gearbeitet)
+  daten/sportarten.yaml   Olympische/paralympische SSK-Sportarten mit Spitzenverband, olympischem und paralympischem Status
+  daten/quellen.yaml      Literatur, von Kennzahlen per ID zitiert
   model.py                Dataclasses, Prüfung, Ableitungen (z. B. Ebene je Sportart)
-  katalog.py              lade_katalog(): TOML einlesen und prüfen
+  katalog.py              lade_katalog(): YAML einlesen und prüfen
   build.py                Export nach web/data/
 web/
   index.html, style.css, app.js   statische Seite, liest data/katalog.js
   data/katalog.js|.json           erzeugt, nicht von Hand bearbeiten
 ```
 
-Nach jeder Änderung an den TOML-Dateien:
+Nach jeder Änderung an den YAML-Dateien:
 
 ```bash
 uv run niklas-web            # prüft den Katalog und schreibt web/data/
