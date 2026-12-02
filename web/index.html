@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kennzahlen Nachhaltigkeit Sport – Prototyp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+ <div class="wrap tophead">
+  <div>
+   <h1 id="headline">Kennzahlen zur Nachhaltigkeit im Sport</h1>
+   <p>Prototyp der Indikatoren-Daten-Matrix für die Expertise „Systematik zur Nachhaltigkeit in der Sportentwicklung“. Jede Kennzahl ist danach einsortiert, ob sie sich heute aus vorhandenen Daten berechnen lässt, eine kleine Ergänzung bestehender Meldewege braucht oder erst einen Pilot.</p>
+   <p class="note">Entwurf zur Diskussion. Auswahl, Zuordnungen und Qualitätsstufen sind vorläufig.</p>
+  </div>
+  <div>
+   <div class="figs" id="figs"></div>
+   <div class="qbar" id="qbar" aria-hidden="true"></div>
+   <div class="qleg" id="qleg"></div>
+  </div>
+ </div>
+</header>
+
+<section class="band sec">
+ <div class="wrap">
+  <div class="controls" id="fWho" role="group" aria-label="Nach Nutzergruppe filtern"><b>Wer entscheidet damit?</b></div>
+  <div class="main">
+   <div>
+    <div class="board" id="board"></div>
+    <p class="note" style="margin-top:10px">Karte anklicken für den Steckbrief. Buchstabe rechts = Datenqualität (Legende unten).</p>
+   </div>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+ </div>
+</section>
+
+<section class="band sec" id="sportarten">
+ <div class="wrap">
+  <h2>Sportart-Profil</h2>
+  <p>Jede Kennzahl kommt auf einem von vier Wegen zur Sportart: direkt aus einer Quelle, die nach Sportart oder Verband gegliedert ist; modelliert aus dem Merkmalsprofil der Sportart; über die Vereine im SEB (bei kleinen Fallzahlen nur für das Cluster) oder gar nicht. Verglichen wird eine Sportart mit sich selbst über die Zeit und mit ihrem Cluster, nicht in einer Rangliste aller Sportarten.</p>
+  <div class="spg" id="spg" role="group" aria-label="Sportart wählen"></div>
+  <div class="prof">
+   <div class="pcard" id="pmerk"></div>
+   <div id="plv" aria-live="polite"></div>
+  </div>
+  <p class="note" style="margin-top:14px">Auswahl von <span id="nsp"></span> olympischen Sportarten als Beispiel; Ziel sind alle 71 SSK-Sportarten. Die Merkmale sind Platzhalter-Einschätzungen, die eine Expertenrunde mit den Verbänden festlegt. Ob Vereinskennzahlen für eine Sportart selbst oder nur für ihr Cluster reichen, hängt von der Zahl der Einspartenvereine im SEB ab und ist hier geschätzt.</p>
+ </div>
+</section>
+
+<section class="band sec">
+ <div class="wrap">
+  <h2>Woher die Daten kommen</h2>
+  <p>Die meisten Kennzahlen stützen sich auf wenige vorhandene Bestände. Neu zu erheben wäre vor allem eine regelmäßige Stichprobe zu Mobilität und CO₂ sowie eine Wiederholung der GUIDE-Befragung.</p>
+  <div class="scroll"><table class="mx" id="matrix"></table></div>
+ </div>
+</section>
+
+<section class="band sec">
+ <div class="wrap">
+  <h2>Wie andere Länder mit solchen Kennzahlen steuern</h2>
+  <p>Kein Land nutzt einen Gesamtindex. Großbritannien und die Niederlande kombinieren drei Bausteine. Die Kennzahlen dieses Prototyps lassen sich ihnen zuordnen.</p>
+  <div class="cols" id="cols"></div>
+ </div>
+</section>
+
+<section class="band sec">
+ <div class="wrap">
+  <h2>Datenqualität</h2>
+  <p>Jede Kennzahl trägt eine Stufe, damit sichtbar bleibt, wo die Systematik auf Messung steht und wo nur auf Indizien.</p>
+  <div class="legend" id="legend"></div>
+ </div>
+</section>
+
+<!-- Daten: erzeugt mit `uv run niklas-web` aus src/niklas/kennzahlen/daten/*.toml -->
+<script src="data/katalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

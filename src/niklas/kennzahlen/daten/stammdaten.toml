@@ -1,0 +1,75 @@
+# Stammdaten des Kennzahlenkatalogs: Kategorien, Nutzergruppen, Datenquellen.
+# Schlüssel (links) werden in kennzahlen.toml und sportarten.toml referenziert.
+
+dimensionen = ["Ökonomisch", "Ökologisch", "Sozial"]
+
+nutzergruppen = ["BMI/BISp", "Spitzenverbände", "DOSB/LSB", "Vereine", "Kommunen", "Öffentlichkeit"]
+
+datenquellen = [
+  "SSK", "SEB", "DOSB-Bestandserhebung", "DBS", "RKI", "DWD", "Eurostat",
+  "Verbandsmeldung", "SDS-Projekt", "Neue Stichprobe", "GUIDE-Survey",
+]
+
+indikatortypen = ["Input", "Prozess", "Output", "Outcome"]
+
+[qualitaet]
+A = "gemessen, amtlich oder Register"
+B = "faktische Selbstauskunft"
+C = "Einschätzung oder Zustimmung"
+M = "modelliert aus mehreren Quellen"
+
+[verfuegbarkeit.sofort]
+label = "Heute berechenbar"
+detail = "aus vorhandenen Daten"
+
+[verfuegbarkeit.melde]
+label = "Kleine Ergänzung"
+detail = "bestehender Meldewege"
+
+[verfuegbarkeit.pilot]
+label = "Pilot nötig"
+detail = "neue Stichprobe oder Modell"
+
+# Wie eine Kennzahl zur Sportart kommt
+[sportartbezug]
+direkt = "direkt nach Sportart"
+merkmale = "modelliert über Merkmalsprofil"
+vereine = "über Vereine (SEB)"
+national = "nur national"
+
+# Ebene, auf der eine Kennzahl für eine konkrete Sportart vorliegt (Reihenfolge = Anzeige)
+[ebenen.sportart]
+label = "Sportart"
+detail = "direkt gemessen"
+
+[ebenen.modelliert]
+label = "Sportart, modelliert"
+detail = "aus dem Merkmalsprofil"
+
+[ebenen.cluster]
+label = "Cluster"
+detail = "zu wenige Vereine für die Sportart"
+
+[ebenen.national]
+label = "Nur national"
+detail = "Kontext, kein Sportartbezug"
+
+# Merkmale des Sportart-Profils, Skala 1 = gering, 2 = mittel, 3 = hoch
+[merkmale]
+anlagenbindung = "Anlagenbindung"
+wetter = "Wetterabhängigkeit"
+ausruestung = "Ausrüstungsintensität"
+reisen = "Reiseintensität Wettkampf"
+
+# Steuerungsbausteine aus UK und NL
+[steuerung.outcome]
+titel = "Outcome-Kennzahlen aus Befragungen"
+text = "Wenige Wirkungskennzahlen, regelmäßig erhoben. England misst Beteiligung mit dem Active Lives Survey; die Niederlande begleiten den Sportpakt mit festen Langfrist-Indikatoren."
+
+[steuerung.prozess]
+titel = "Prozessanforderungen an Geförderte"
+text = "Geförderte Organisationen weisen Pläne und wenige Kennzahlen nach. UK Sport und Sport England knüpfen Förderung an Nachhaltigkeits-Aktionspläne und einen Governance-Code, gestaffelt nach Fördersumme."
+
+[steuerung.wert]
+titel = "Wert in Geld"
+text = "Eine monetarisierte Kennzahl für die politische Argumentation. Sport England beziffert den sozialen Wert des Breitensports jährlich."
