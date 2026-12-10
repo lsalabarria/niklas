@@ -2,6 +2,7 @@ import json
 
 from niklas.kennzahlen import lade_katalog
 from niklas.kennzahlen.build import exportiere
+from niklas.kennzahlen.model import Berechnung
 
 
 def test_katalog_gueltig():
@@ -28,13 +29,19 @@ def test_ebene_verband():
     k = next(k for k in kat.kennzahlen if k.id == "S1")  # über Spitzenverband
     assert kat.ebene(k, s["Fußball"]) == "sportart"          # DFB nur für Fußball
     assert kat.ebene(k, s["Wasserball"]) == "verband"        # DSV deckt mehrere SSK-Sportarten ab
+    assert kat.ebene(k, s["Klettern/Bouldern"]) == "verband"  # Alpenverein auch Bergsteigen (außerhalb der Liste)
 
 
-def test_ebene_vereine_haengt_an_fallzahl():
+def test_ebene_vereine_unter_vorbehalt():
     kat = lade_katalog()
     k = next(k for k in kat.kennzahlen if k.sportartbezug == "vereine")
-    s = kat.sportarten[0]
-    assert kat.ebene(k, s) == "offen"  # noch nicht ausgezählt
+    assert all(kat.ebene(k, s) == "offen" for s in kat.sportarten)
+
+
+def test_seb_annahme_dokumentiert():
+    kat = lade_katalog()
+    seb = next(d for d in kat.stamm.datenquellen if d["name"] == "SEB")
+    assert seb["annahmen"]
 
 
 def test_pruefung_findet_fehler():
@@ -66,3 +73,35 @@ def test_literatur_verweise_aufloesbar():
 def test_quellen_alphabetisch():
     daten = lade_katalog().to_dict()["quellen"]
     assert daten[0]["kurz"].startswith("Agostino")
+
+
+def test_belastung_und_aufbau():
+    kat = lade_katalog()
+    e1 = next(k for k in kat.kennzahlen if k.id == "E1")
+    assert (e1.belastung, e1.aufbau) == ("gering", "hoch")
+
+
+def test_laenderbeispiele():
+    kat = lade_katalog()
+    assert len(kat.laender) >= 10
+    assert all(b.quellen for b in kat.laender)
+
+
+def test_berechnung_fuer_jede_kennzahl():
+    kat = lade_katalog()
+    assert {b.id for b in kat.berechnungen} == {k.id for k in kat.kennzahlen}
+    assert all(k.einheit for k in kat.kennzahlen)
+
+
+def test_berechnung_quellen_passen_zur_kennzahl():
+    kat = lade_katalog()
+    b = next(b for b in kat.berechnungen if b.id == "E1")
+    assert "UBA" in b.datenquellen()
+    kat.berechnungen[0] = Berechnung.from_dict(
+        {"id": "Ö1", "formeln": [{"label": "x", "formel": "x"}], "terme": [], "schritte": []})
+    assert any("passen nicht" in f for f in kat.pruefen())
+
+
+def test_laender_nach_land_sortiert():
+    laender = [b["land"] for b in lade_katalog().to_dict()["laender"]]
+    assert laender == sorted(laender)

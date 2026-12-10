@@ -1,0 +1,624 @@
+# Kennzahlenkatalog (Entwurf zur Diskussion).
+# Felder je Kennzahl:
+#   id, name, dimension, definition
+#   einheit            Maßeinheit der Kennzahl (Berechnung in berechnung.yaml)
+#   typ (Kontext/Input/Prozess/Output/Outcome, siehe stammdaten.yaml)
+#   qualitaet          A | B | C | M            (siehe stammdaten.yaml)
+#   verfuegbarkeit     sofort | melde | pilot
+#   belastung          keine | gering | mittel | hoch: zusätzliche Last für Datenlieferanten
+#                      (Vereine, Verbände, Befragte), mit belastung_text: wer, wie viel
+#   aufbau             gering | mittel | hoch: Aufwand, die Kennzahl erstmals bereitzustellen,
+#                      mit aufbau_text
+#   quellen            Datenquellen aus stammdaten.yaml
+#   sdg, grenze
+#   literatur          Liste von IDs aus quellen.yaml; optional literatur_hinweis
+#   sportartbezug      ssk | verband | merkmale | vereine | national, mit sportartbezug_text
+#   steuerung          outcome | prozess | wert (optional)
+#   abgrenzung         optional: wie sich die Kennzahl von ähnlichen unterscheidet
+#   abgeleitet_von     optional: ID der Kennzahl, aus der diese berechnet wird (nicht beide aggregieren)
+#   nutzung            Liste {gruppe, zweck, verwendung}: wer nutzt die Kennzahl wofür
+#                      zweck: entscheidung | begruendung | beobachtung  (siehe stammdaten.yaml)
+
+kennzahlen:
+
+- id: Ö1
+  name: Sportbezogene Bruttowertschöpfung
+  dimension: Ökonomisch
+  definition: Bruttowertschöpfung der Sportwirtschaft und ihr Anteil an der gesamten Wertschöpfung.
+  einheit: Mrd. € pro Jahr und Anteil an der gesamten Bruttowertschöpfung in %
+  typ: Output
+  qualitaet: M
+  verfuegbarkeit: sofort
+  belastung: keine
+  belastung_text: Amtliche Statistik, niemand liefert zusätzlich Daten.
+  aufbau: gering
+  aufbau_text: Werte aus dem Sportsatellitenkonto übernehmen.
+  quellen:
+  - SSK
+  - Destatis
+  sdg: SDG 8
+  literatur:
+  - ahlert2013
+  grenze: Aufschlüsselung nach Sportarten nur teilweise im SSK vorhanden.
+  sportartbezug: national
+  sportartbezug_text: Das SSK weist Wertschöpfung nur teilweise nach Sportarten aus; ob sich das aufteilen lässt, ist zu prüfen.
+  steuerung: wert
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: begruendung
+    verwendung: Höhe der Bundessportförderung gegenüber dem Haushalt begründen
+  - gruppe: Spitzenverbände
+    zweck: begruendung
+    verwendung: Wirtschaftliche Bedeutung der Sportart gegenüber Politik und Sponsoren belegen
+
+- id: Ö2
+  name: Beschäftigung im Sport
+  dimension: Ökonomisch
+  definition: Anteil der Erwerbstätigen in der Sportwirtschaft an allen Erwerbstätigen, im EU-Vergleich.
+  einheit: Anteil der Erwerbstätigen im Sport an allen Erwerbstätigen in %
+  typ: Kontext
+  qualitaet: A
+  verfuegbarkeit: sofort
+  belastung: keine
+  belastung_text: Amtliche Statistik.
+  aufbau: gering
+  aufbau_text: Werte aus SSK und Eurostat übernehmen.
+  quellen:
+  - SSK
+  - Eurostat
+  sdg: SDG 8.5
+  literatur:
+  - ahlert2013
+  - eurostat-destatis
+  grenze: Nicht nach Sportarten, nur national.
+  sportartbezug: national
+  sportartbezug_text: Die Beschäftigungsstatistik kennt keine Sportarten.
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: beobachtung
+    verwendung: Arbeitsmarkt Sport im EU-Vergleich verfolgen
+  - gruppe: DOSB/LSB
+    zweck: entscheidung
+    verwendung: Programme für hauptamtliches Personal und Qualifizierung planen
+
+- id: Ö3
+  name: Sportkonsum je Sportart
+  dimension: Ökonomisch
+  definition: 'Ausgaben der privaten Haushalte für eine Sportart insgesamt (Marktvolumen) und ihre Zusammensetzung: Ausrüstung, Beiträge, Kurse, Sportreisen.'
+  einheit: Mio. € pro Jahr je Sportart; dazu € pro aktiver Person und Jahr
+  abgrenzung: Gleiche Datenbasis wie S3. Ö3 betrachtet die Sportart als Wirtschaftsfaktor (Summe aller Ausgaben), S3 die Belastung der einzelnen Person.
+  typ: Output
+  qualitaet: B
+  verfuegbarkeit: sofort
+  belastung: keine
+  belastung_text: Vorhandene Konsumerhebung.
+  aufbau: mittel
+  aufbau_text: Auswertung je Sportart vorhanden; für aktuelle Werte ist eine neue Konsumerhebung nötig.
+  quellen:
+  - SSK
+  sdg: SDG 12
+  literatur:
+  - preuss2012
+  - ahlert2019
+  - preuss2021
+  grenze: Aktualität der letzten Konsumerhebung prüfen.
+  sportartbezug: ssk
+  sportartbezug_text: Die SSK-Konsumerhebung ist nach den 71 SSK-Sportarten gegliedert.
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: beobachtung
+    verwendung: Entwicklung der Sportwirtschaft je Sportart verfolgen (Sportsatellitenkonto)
+  - gruppe: Spitzenverbände
+    zweck: entscheidung
+    verwendung: Material- und Ausrüstungsregeln im Wettkampf mit Blick auf Kosten und Ressourcen prüfen
+
+- id: Ö4
+  name: Finanzielle Resilienz der Vereine
+  dimension: Ökonomisch
+  definition: Diversifizierung der Einnahmen (Konzentrationsindex) und Anteil der Vereine mit existenziellem Finanzproblem, je Sportart über Einspartenvereine.
+  einheit: Diversifizierungsindex 0–1 und Anteil der Vereine mit existenziellem Finanzproblem in %, jeweils gewichtet nach Mitgliederzahl
+  typ: Outcome
+  qualitaet: B
+  verfuegbarkeit: sofort
+  belastung: keine
+  belastung_text: Vorhandene SEB-Fragen.
+  aufbau: gering
+  aufbau_text: Auswertung der SEB-Daten je Sportart, sobald Zugang besteht.
+  quellen:
+  - SEB
+  - ZiviZ-Survey
+  sdg: SDG 8
+  literatur:
+  - wicker2015
+  - feiler2023
+  - cordery2013
+  grenze: Problemeinschätzung ist Stufe C; Einnahmenstruktur Stufe B.
+  sportartbezug: vereine
+  sportartbezug_text: Über Einspartenvereine im SEB; bei zu wenigen Vereinen einer Sportart keine eigenen Werte.
+  steuerung: outcome
+  nutzung:
+  - gruppe: DOSB/LSB
+    zweck: entscheidung
+    verwendung: Beratungs- und Förderprogramme auf finanziell gefährdete Vereinstypen ausrichten
+  - gruppe: Spitzenverbände
+    zweck: beobachtung
+    verwendung: Tragfähigkeit der Vereinsbasis der eigenen Sportart einschätzen
+
+- id: Ö5
+  name: Förderabhängigkeit der Spitzenverbände
+  dimension: Ökonomisch
+  definition: Anteil öffentlicher Mittel an den Gesamteinnahmen eines Spitzenverbands und Streuung der übrigen Einnahmequellen.
+  einheit: Anteil öffentlicher Mittel an den Gesamterträgen in %, je Spitzenverband
+  typ: Input
+  qualitaet: A
+  verfuegbarkeit: melde
+  belastung: gering
+  belastung_text: Spitzenverbände melden Angaben aus ihrem Jahresabschluss.
+  aufbau: mittel
+  aufbau_text: Einheitliche Meldung einführen, z. B. über die Zielvereinbarungen.
+  quellen:
+  - Verbandsmeldung
+  sdg: SDG 17
+  literatur:
+  - wicker2014
+  - winand2010
+  grenze: Kennzahl aus geprüften Abschlüssen; einheitliche Meldung im Rahmen der Zielvereinbarungen nötig.
+  sportartbezug: verband
+  sportartbezug_text: Meldung je Spitzenverband.
+  steuerung: prozess
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: entscheidung
+    verwendung: Zielvereinbarungen und Förderbedingungen gestalten, Folgen von Kürzungen abschätzen
+  - gruppe: Spitzenverbände
+    zweck: entscheidung
+    verwendung: Einnahmen strategisch verbreitern
+
+- id: Ö6
+  name: Vermiedene Gesundheitskosten
+  dimension: Ökonomisch
+  definition: 'Der Gesundheitsnutzen aus S6 in Geld: zusätzliche gesundheitswirksam aktive Personen durch den Vereinssport × vermiedene Krankheitskosten je Person (SROI-Logik).'
+  einheit: Mio. € pro Jahr, als Bandbreite
+  abgrenzung: Keine eigene Messung, sondern die Umrechnung von S6 in Geld. In einer Gesamtbewertung nur S6 oder Ö6 verwenden, sonst zählt dieselbe Wirkung doppelt.
+  abgeleitet_von: S6
+  typ: Outcome
+  qualitaet: M
+  verfuegbarkeit: pilot
+  belastung: keine
+  belastung_text: Berechnung aus vorhandenen Daten.
+  aufbau: hoch
+  aufbau_text: Modell mit Effektgrößen und Krankheitskosten entwickeln und absichern.
+  quellen:
+  - DOSB-Bestandserhebung
+  - RKI
+  - Destatis
+  sdg: SDG 3
+  literatur:
+  - davies2019
+  - ding2016
+  grenze: Modellannahmen bestimmen das Ergebnis; Bandbreiten statt Punktwerte berichten.
+  sportartbezug: national
+  sportartbezug_text: Über Aktive je Sportart und Belastungsintensität modellierbar, die Effektgrößen sind aber nicht sportartspezifisch.
+  steuerung: wert
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: begruendung
+    verwendung: Sportförderung gegenüber Haushalt und Gesundheitspolitik begründen
+
+- id: E1
+  name: CO₂ je Aktivem und Sportart
+  dimension: Ökologisch
+  definition: Jährliche Emissionen je aktiver Person aus Wegen zu Training und Wettkampf, Sportreisen und Ausrüstung, je Sportart.
+  einheit: kg CO₂-Äquivalente pro aktiver Person und Jahr
+  typ: Outcome
+  qualitaet: M
+  verfuegbarkeit: pilot
+  belastung: gering
+  belastung_text: Befragte einer Stichprobe aktiver Sporttreibender; Vereine nicht betroffen.
+  aufbau: hoch
+  aufbau_text: Neue Erhebung konzipieren und durchführen, Hochrechnungsmodell je Sportart bauen.
+  quellen:
+  - Neue Stichprobe
+  - DOSB-Bestandserhebung
+  - SSK
+  - MiD
+  - UBA
+  - Destatis
+  sdg: SDG 13
+  literatur:
+  - wicker2019
+  - wicker2018
+  - preuss2021
+  grenze: Stichprobe ca. alle vier Jahre; Vereine müssen nichts bilanzieren.
+  sportartbezug: merkmale
+  sportartbezug_text: Reiseradius, Wettkampfhäufigkeit und Ausrüstung aus dem Merkmalsprofil, geeicht mit der Stichprobe.
+  nutzung:
+  - gruppe: Spitzenverbände
+    zweck: entscheidung
+    verwendung: Wettkampfsysteme, Ligazuschnitte und Reisewege überprüfen
+  - gruppe: BMI/BISp
+    zweck: beobachtung
+    verwendung: Beitrag des Sports in der Klimaberichterstattung ausweisen
+
+- id: E2
+  name: Umweltbilanz und -plan der Spitzenverbände
+  dimension: Ökologisch
+  definition: 'Liegt eine Treibhausgasbilanz (mindestens Energie und Reisen) und ein Umweltplan mit Zielen vor? Wenn ja: Emissionen je Mitglied.'
+  einheit: Anteil der Spitzenverbände mit Bilanz und Plan in %; t CO₂-Äquivalente pro 1.000 Mitgliedschaften und Jahr
+  typ: Prozess
+  qualitaet: B
+  verfuegbarkeit: melde
+  belastung: mittel
+  belastung_text: Spitzenverbände erstellen eine Treibhausgasbilanz und einen Umweltplan.
+  aufbau: mittel
+  aufbau_text: Bilanzierungsstandard und Meldeweg festlegen, kleine Verbände unterstützen.
+  quellen:
+  - Verbandsmeldung
+  - UBA
+  - DOSB-Bestandserhebung
+  sdg: SDG 12, 13
+  literatur:
+  - santini2021
+  - piller2024
+  - emas
+  grenze: 'Aufwand für kleine Verbände: nach Fördersumme staffeln.'
+  sportartbezug: verband
+  sportartbezug_text: Bilanz und Plan je Spitzenverband.
+  steuerung: prozess
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: entscheidung
+    verwendung: Nachhaltigkeitsplan als Förderbedingung einführen (Modell UK Sport)
+  - gruppe: Spitzenverbände
+    zweck: entscheidung
+    verwendung: Eigene Klimaziele setzen und Fortschritt belegen
+
+- id: E3
+  name: Flächen- und Infrastrukturintensität
+  dimension: Ökologisch
+  definition: Normflächen- und Anlagenbedarf je 1.000 Aktive einer Sportart; Anteil der Ausübung, die an Anlagen gebunden ist.
+  einheit: m² Sportfläche und kWh Energie pro aktiver Person und Jahr
+  typ: Input
+  qualitaet: M
+  verfuegbarkeit: pilot
+  belastung: keine
+  belastung_text: Berechnung aus vorhandenen Daten.
+  aufbau: hoch
+  aufbau_text: Datengrundlage zu Flächen und Anlagen klären, Modell für Flächen- und Energiebedarf je Sportart bauen.
+  quellen:
+  - SDS-Projekt
+  - DOSB-Bestandserhebung
+  - BBSR
+  sdg: SDG 11, 15
+  literatur:
+  - hallmann2012
+  - emas
+  literatur_hinweis: EMAS-Kernindikator Flächenverbrauch
+  grenze: Normflächen sind Planwerte, keine gemessene Nutzung.
+  sportartbezug: merkmale
+  sportartbezug_text: Normfläche und Anlagenbindung aus dem Merkmalsprofil × Aktive.
+  nutzung:
+  - gruppe: Kommunen
+    zweck: entscheidung
+    verwendung: Flächenbedarf verschiedener Sportarten in der Sportentwicklungsplanung abwägen
+  - gruppe: BMI/BISp
+    zweck: beobachtung
+    verwendung: Ressourcenintensität der Sportarten einordnen
+
+- id: E4
+  name: Klimaexposition je Sportart
+  dimension: Ökologisch
+  definition: Wie oft eine Sportart in ihrer Saison durch das Klima eingeschränkt ist, heute und in Klimaprojektionen. Draußen über Hitze, Starkregen und Schneemangel, in Hallen und Bädern über Überhitzung bei fehlendem Wärmeschutz.
+  einheit: Anteil der Saisontage mit klimatischer Einschränkung in %, heute und für 2050
+  typ: Kontext
+  qualitaet: M
+  verfuegbarkeit: pilot
+  belastung: keine
+  belastung_text: Berechnung aus vorhandenen Daten.
+  aufbau: mittel
+  aufbau_text: Merkmalsprofil (Saison, Anteil draußen, Schwellenwerte) festlegen, Wärmeschutz der Hallen erheben oder schätzen und mit DWD-Daten verknüpfen.
+  quellen:
+  - DWD
+  - DOSB-Bestandserhebung
+  - SDS-Projekt
+  sdg: SDG 13.1
+  literatur:
+  - orr2019
+  - orr2022
+  - bisp-roadmap2025
+  grenze: Die Klimadaten sind amtlich, der Wert je Sportart entsteht aber erst mit einem Merkmalsprofil (Saison, Anteil draußen, Schwellenwerte) und Angaben zum Wärmeschutz der Hallen, die noch festzulegen sind.
+  sportartbezug: merkmale
+  sportartbezug_text: Saison, Anteil draußen und Schwellenwerte aus dem Merkmalsprofil × DWD-Klimadaten; in Hallen zusätzlich der Wärmeschutz der Gebäude.
+  nutzung:
+  - gruppe: Spitzenverbände
+    zweck: entscheidung
+    verwendung: Trainings- und Wettkampfzeiten sowie Kalender an Hitze und Schneemangel anpassen
+  - gruppe: BMI/BISp
+    zweck: entscheidung
+    verwendung: Forschungs- und Förderschwerpunkte zur Klimaanpassung priorisieren
+
+- id: E5
+  name: Anpassungsmaßnahmen der Vereine
+  dimension: Ökologisch
+  definition: 'Anteil der Vereine mit Maßnahmen gegen Hitze und Extremwetter: Hitzeplan, verlegte Trainingszeiten, Beschattung, Trinkwasser.'
+  einheit: Anteil der Vereine mit mindestens einer Anpassungsmaßnahme in %, gewichtet nach Mitgliederzahl
+  typ: Prozess
+  qualitaet: B
+  verfuegbarkeit: melde
+  belastung: gering
+  belastung_text: Vereine beantworten eine zusätzliche Frage im SEB.
+  aufbau: gering
+  aufbau_text: Frage im SEB-Fragebogen ergänzen.
+  quellen:
+  - SEB
+  sdg: SDG 13.1
+  literatur:
+  - orr2019
+  grenze: Neue Faktenfrage im SEB nötig.
+  sportartbezug: vereine
+  sportartbezug_text: Über Einspartenvereine im SEB; bei zu wenigen Vereinen einer Sportart keine eigenen Werte.
+  steuerung: prozess
+  nutzung:
+  - gruppe: DOSB/LSB
+    zweck: entscheidung
+    verwendung: Beratung zur Klimaanpassung gezielt anbieten
+  - gruppe: Kommunen
+    zweck: entscheidung
+    verwendung: Anpassungsbedarf an öffentlichen Anlagen priorisieren
+
+- id: E6
+  name: Umweltmaßnahmen der Vereine
+  dimension: Ökologisch
+  definition: 'Anteil der Vereine, die in den letzten drei Jahren konkrete Maßnahmen umgesetzt haben: Ökostrom, LED, PV, Mehrweg, organisierte Fahrgemeinschaften.'
+  einheit: Durchschnittliche Zahl umgesetzter Maßnahmen (0–5) je Verein, gewichtet nach Mitgliederzahl
+  typ: Prozess
+  qualitaet: B
+  verfuegbarkeit: melde
+  belastung: gering
+  belastung_text: Vereine beantworten umformulierte Faktenfragen im SEB statt Zustimmungsfragen.
+  aufbau: gering
+  aufbau_text: Bestehende SEB-Fragen umformulieren.
+  quellen:
+  - SEB
+  sdg: SDG 12, 13
+  literatur:
+  - seb
+  - seb-w9-jsm2026
+  - seb-teil4-2026
+  - gallagher2018
+  literatur_hinweis: Heute über SEB W9 Frage 23
+  grenze: Heute nur Zustimmungsitems (Stufe C); Umbau zu Faktenfragen hebt auf Stufe B.
+  sportartbezug: vereine
+  sportartbezug_text: Über Einspartenvereine im SEB; bei zu wenigen Vereinen einer Sportart keine eigenen Werte.
+  steuerung: prozess
+  nutzung:
+  - gruppe: DOSB/LSB
+    zweck: beobachtung
+    verwendung: Fortschritt der Vereinsbasis verfolgen
+  - gruppe: Vereine
+    zweck: entscheidung
+    verwendung: Maßnahmen im Vergleich mit ähnlichen Vereinen auswählen
+
+- id: S1
+  name: Kinder, Frauen und Ältere je Sportart
+  dimension: Sozial
+  definition: Anteile von Kindern und Jugendlichen, Frauen und Mädchen sowie Menschen über 60 an den Mitgliedschaften je Spitzenverband.
+  einheit: Anteil an den Mitgliedschaften in % (bis 18 Jahre, weiblich, ab 61 Jahre)
+  typ: Output
+  qualitaet: A
+  verfuegbarkeit: sofort
+  belastung: keine
+  belastung_text: Vorhandene Bestandserhebung.
+  aufbau: gering
+  aufbau_text: Auswertung der Bestandserhebung je Spitzenverband.
+  quellen:
+  - DOSB-Bestandserhebung
+  - Destatis
+  sdg: SDG 3, 5
+  literatur:
+  - eime2016
+  - dosb-bestandserhebung
+  grenze: Mitgliedschaften, nicht Personen; Mehrfachmitgliedschaften möglich.
+  sportartbezug: verband
+  sportartbezug_text: Die DOSB-Bestandserhebung ist nach Spitzenverbänden gegliedert, nicht nach SSK-Sportarten.
+  nutzung:
+  - gruppe: Spitzenverbände
+    zweck: entscheidung
+    verwendung: Zielgruppenstrategien ausrichten
+  - gruppe: DOSB/LSB
+    zweck: beobachtung
+    verwendung: Entwicklung des organisierten Sports verfolgen
+
+- id: S2
+  name: Drop-out im Jugendalter
+  dimension: Sozial
+  definition: Rückgang der Mitgliedschaften zwischen den Altersgruppen 15–18 und 19–26 Jahre je Spitzenverband und Geschlecht, im Zeitverlauf.
+  einheit: Rückgang des Organisationsgrads von 15–18 zu 19–26 Jahren in %, nach Geschlecht
+  typ: Outcome
+  qualitaet: A
+  verfuegbarkeit: sofort
+  belastung: keine
+  belastung_text: Vorhandene Bestandserhebung.
+  aufbau: gering
+  aufbau_text: Kohortenvergleich aus der Bestandserhebung berechnen.
+  quellen:
+  - DOSB-Bestandserhebung
+  - MoMo
+  - Destatis
+  sdg: SDG 3
+  literatur:
+  - crane2015
+  - back2022
+  - eime2016
+  grenze: Näherung über Alterskohorten der Bestandserhebung, keine individuellen Verläufe. MoMo bietet echte Verläufe, aber nicht je Sportart.
+  sportartbezug: verband
+  sportartbezug_text: Die DOSB-Bestandserhebung ist nach Spitzenverbänden gegliedert, nicht nach SSK-Sportarten.
+  steuerung: outcome
+  nutzung:
+  - gruppe: Spitzenverbände
+    zweck: entscheidung
+    verwendung: Maßnahmen zur Nachwuchsbindung, besonders bei Mädchen, planen
+  - gruppe: DOSB/LSB
+    zweck: entscheidung
+    verwendung: Programme gegen Drop-out priorisieren
+
+- id: S3
+  name: Kosten der Ausübung
+  dimension: Sozial
+  definition: Typische jährliche Kosten für eine aktive Person einer Sportart (Beitrag, Ausrüstung, Reisen) im Verhältnis zum verfügbaren Einkommen des unteren Fünftels der Haushalte.
+  einheit: € pro aktiver Person und Jahr sowie in % des verfügbaren Einkommens im unteren Einkommensfünftel
+  abgrenzung: 'Gleiche Datenbasis wie Ö3, aber je Person und im Verhältnis zum Einkommen: misst die Hürde für Teilhabe, nicht die Marktgröße.'
+  typ: Input
+  qualitaet: B
+  verfuegbarkeit: sofort
+  belastung: keine
+  belastung_text: Vorhandene Daten.
+  aufbau: mittel
+  aufbau_text: SSK-Konsumdaten, SEB-Beiträge und Einkommensdaten zusammenführen.
+  quellen:
+  - SSK
+  - SEB
+  - SOEP
+  - BA-Statistik BuT
+  sdg: SDG 10
+  literatur:
+  - preuss2012
+  - asc-cost-of-sport
+  - kroshus2021
+  grenze: Aktualität der Konsumdaten prüfen.
+  sportartbezug: ssk
+  sportartbezug_text: Ausgaben aus dem SSK je Sportart, Beiträge aus dem SEB.
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: beobachtung
+    verwendung: Teilhabehürden nach Sportart erkennen
+  - gruppe: Spitzenverbände
+    zweck: entscheidung
+    verwendung: Günstige Einstiegsangebote entwickeln
+
+- id: S4
+  name: Inklusion
+  dimension: Sozial
+  definition: Mitglieder im Behindertensport je Sportart und Anteil der Vereine mit inklusiven Angeboten.
+  einheit: Mitgliedschaften im Behindertensport je 1.000 Menschen mit Behinderung; Anteil inklusiver Vereine in %, gewichtet nach Mitgliederzahl
+  typ: Output
+  qualitaet: B
+  verfuegbarkeit: melde
+  belastung: gering
+  belastung_text: DBS stellt vorhandene Mitgliedsdaten bereit.
+  aufbau: mittel
+  aufbau_text: DBS-Daten erschließen und den Sportarten zuordnen.
+  quellen:
+  - DBS
+  - SEB
+  - Destatis
+  sdg: SDG 10
+  literatur:
+  - klenk2019
+  - seemuller2025
+  - dbs-mitglieder
+  grenze: DBS-Daten müssen erst erschlossen werden.
+  sportartbezug: vereine
+  sportartbezug_text: DBS-Mitglieder je Fachbereich direkt, inklusive Angebote über den SEB.
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: entscheidung
+    verwendung: Förderung von Para-Sport und Inklusion ausrichten
+  - gruppe: Spitzenverbände
+    zweck: entscheidung
+    verwendung: Para-Angebote ausbauen
+
+- id: S5
+  name: Frauen in Führung
+  dimension: Sozial
+  definition: Frauenanteil in Vorständen von Vereinen und im Präsidium der Spitzenverbände.
+  einheit: Frauenanteil in Vereinsvorständen und Verbandspräsidien in %
+  typ: Prozess
+  qualitaet: B
+  verfuegbarkeit: sofort
+  belastung: keine
+  belastung_text: Vorhandene Daten aus SEB und Gleichstellungsbericht.
+  aufbau: gering
+  aufbau_text: Werte aus SEB und Gleichstellungsbericht zusammenstellen.
+  quellen:
+  - SEB
+  - DOSB-Bestandserhebung
+  - DOSB-Gleichstellungsbericht
+  sdg: SDG 5.5
+  literatur:
+  - seb-w9-jsm2026
+  literatur_hinweis: Frauen in Vorständen hängen dort positiv mit Umweltpraktiken zusammen
+  grenze: Für Verbände als Feld der Bestandserhebung ergänzen.
+  sportartbezug: vereine
+  sportartbezug_text: Verbandspräsidien direkt, Vereinsvorstände über den SEB.
+  steuerung: prozess
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: entscheidung
+    verwendung: Gleichstellungsziele in Förderbedingungen verankern
+  - gruppe: DOSB/LSB
+    zweck: beobachtung
+    verwendung: Fortschritt der Gleichstellung verfolgen
+
+- id: S6
+  name: Gesundheitswirksame Aktivität
+  dimension: Sozial
+  definition: Anteil der Erwachsenen, die die WHO-Bewegungsempfehlung erreichen, getrennt nach Vereinsmitgliedern und Nichtmitgliedern (in Prozent).
+  einheit: Unterschied im Anteil, der die WHO-Bewegungsempfehlung erreicht, in Prozentpunkten (Mitglieder gegenüber Nichtmitgliedern)
+  abgrenzung: Misst die Gesundheitswirkung in Personen. Ö6 rechnet dieselbe Wirkung in Geld um.
+  typ: Outcome
+  qualitaet: B
+  verfuegbarkeit: sofort
+  belastung: keine
+  belastung_text: Vorhandene Gesundheitssurveys.
+  aufbau: gering
+  aufbau_text: Auswertung nach Vereinsmitgliedschaft, wo die Surveys sie erfassen.
+  quellen:
+  - RKI
+  - SOEP
+  - MoMo
+  sdg: SDG 3.4
+  literatur:
+  - eime2013a
+  - eime2013b
+  - eather2023
+  grenze: Nur national, nicht nach Sportart.
+  sportartbezug: national
+  sportartbezug_text: Gesundheitssurveys erfassen die Sportart nicht in ausreichender Tiefe.
+  steuerung: outcome
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: begruendung
+    verwendung: Gesundheitswirkung des Vereinssports belegen
+  - gruppe: DOSB/LSB
+    zweck: entscheidung
+    verwendung: Gesundheitssportangebote für wenig aktive Gruppen ausbauen
+
+- id: S7
+  name: Akzeptanz des Spitzensports
+  dimension: Sozial
+  definition: Zustimmung der Bevölkerung zu öffentlicher Förderung, wahrgenommene Vorbildwirkung und Stolz auf Erfolge, regelmäßig wiederholt.
+  einheit: Anteil der Befragten mit Zustimmung in %, gewichtet nach Bevölkerungsstruktur
+  typ: Kontext
+  qualitaet: C
+  verfuegbarkeit: pilot
+  belastung: gering
+  belastung_text: Befragte einer Bevölkerungsstichprobe.
+  aufbau: mittel
+  aufbau_text: GUIDE-Instrument liegt vor; regelmäßige Wiederholung organisieren und finanzieren.
+  quellen:
+  - GUIDE-Survey
+  sdg: SDG 16
+  literatur:
+  - jaitner2026
+  - orlowski2019
+  grenze: 'Einstellungsmessung ist hier gewollt: Akzeptanz ist eine Einstellung.'
+  sportartbezug: national
+  sportartbezug_text: Bezieht sich auf den Spitzensport insgesamt; Zusatzfragen je Sportart wären möglich.
+  nutzung:
+  - gruppe: BMI/BISp
+    zweck: begruendung
+    verwendung: Legitimation der Spitzensportförderung belegen
+  - gruppe: Spitzenverbände
+    zweck: begruendung
+    verwendung: Gesellschaftliche Wirkung der Sportart darstellen

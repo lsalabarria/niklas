@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kennzahlen Nachhaltigkeit Sport – Prototyp</title>
+<title>Systematik zur Nachhaltigkeit in der Sportentwicklung – Prototyp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -13,19 +13,34 @@
 <nav class="side" id="side" aria-label="Gliederung"></nav>
 <div class="content">
 <header class="band top" id="top">
- <div class="wrap tophead">
-  <div>
-   <h1 id="headline">Kennzahlen zur Nachhaltigkeit im Sport</h1>
-   <p>Prototyp der Indikatoren-Daten-Matrix für die Expertise „Systematik zur Nachhaltigkeit in der Sportentwicklung“. Jede Kennzahl ist danach einsortiert, ob sie sich heute aus vorhandenen Daten berechnen lässt, eine kleine Ergänzung bestehender Meldewege braucht oder erst einen Pilot.</p>
-   <p class="note">Entwurf zur Diskussion. Auswahl, Zuordnungen und Qualitätsstufen sind vorläufig.</p>
-  </div>
-  <div>
-   <div class="figs" id="figs"></div>
-   <div class="qbar" id="qbar" aria-hidden="true"></div>
-   <div class="qleg" id="qleg"></div>
+ <div class="wrap">
+  <p class="kicker">Prototyp Kennzahlenkatalog · Entwurf zur Diskussion</p>
+  <h1>Systematik zur Nachhaltigkeit in der Sportentwicklung</h1>
+  <p class="intro">Indikatoren-Daten-Matrix für die Expertise im Auftrag des BISp. Auswahl, Zuordnungen und Qualitätsstufen sind vorläufig.</p>
+  <nav class="tabs" aria-label="Ansichten">
+   <a href="#katalog" data-tab="katalog">Kennzahlen</a>
+   <a href="#sportarten" data-tab="sportarten">Sportarten</a>
+   <a href="#daten" data-tab="daten">Datenquellen</a>
+   <a href="#laender" data-tab="laender">Andere Länder</a>
+   <a href="#literatur" data-tab="literatur">Literatur</a>
+  </nav>
+  <div class="tophead" data-only="katalog">
+   <div>
+    <h2 id="headline">Kennzahlen</h2>
+    <p>Jede Kennzahl ist danach einsortiert, ob sie sich heute aus vorhandenen Daten berechnen lässt, eine kleine Ergänzung bestehender Meldewege braucht oder erst einen Pilot.</p>
+    <div class="figs" id="figs"></div>
+   </div>
+   <div id="qualitaet">
+    <h3>Datenqualität</h3>
+    <p class="qtext">Jede Kennzahl trägt eine Stufe, damit sichtbar bleibt, wo die Systematik auf Messung steht und wo nur auf Indizien.</p>
+    <div class="qbar" id="qbar" aria-hidden="true"></div>
+    <div class="qleg" id="qleg"></div>
+   </div>
   </div>
  </div>
 </header>
+
+<div class="view" data-view="katalog" id="katalog">
 
 <section class="band sec" id="kennzahlen">
  <div class="wrap">
@@ -33,13 +48,29 @@
   <div class="main">
    <div>
     <div class="board" id="board"></div>
-    <p class="note" style="margin-top:10px">Karte anklicken für den Steckbrief. Buchstabe rechts = Datenqualität (Legende unten).</p>
+    <p class="note" style="margin-top:10px">Karte anklicken für den Steckbrief. Buchstabe rechts = Datenqualität (Legende oben).</p>
    </div>
    <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
  </div>
 </section>
 
+<section class="band sec bsec" id="berechnung">
+ <div class="wrap">
+  <h2>Berechnung</h2>
+  <p>Formel der gewählten Kennzahl, die Herkunft jedes Bestandteils und die Rechenschritte. Bestandteile stammen aus einer Datenquelle, aus einer anderen Kennzahl, aus der Literatur (Parameter) oder sind im Projekt festzulegen (Annahme).</p>
+  <div class="hkleg" id="hkleg"></div>
+  <div id="bdetail" aria-live="polite"></div>
+ </div>
+</section>
+
+
+
+
+
+</div>
+
+<div class="view" data-view="sportarten" hidden>
 <section class="band sec" id="sportarten">
  <div class="wrap">
   <h2>Sportarten</h2>
@@ -56,36 +87,40 @@
    <div class="scroll sptab"><table id="sptab"></table></div>
    <div class="pcard" id="pcard" aria-live="polite"></div>
   </div>
-  <p class="note" style="margin-top:14px">Stand der Programme: Olympische Spiele LA 2028 und Milano Cortina 2026. DOSB-Kategorie nach der Bestandserhebung 2025. Die Zuordnung der SSK-Sportarten zu Verbänden ist vorläufig. Ob es im SEB genug Vereine je Sportart gibt, ist noch nicht ausgezählt.</p>
+  <p class="note" style="margin-top:14px">Stand der Programme: Olympische Spiele LA 2028 und Milano Cortina 2026. DOSB-Kategorie nach der Bestandserhebung 2025. Die Zuordnung der SSK-Sportarten zu Verbänden ist vorläufig. Kennzahlen über Vereine stehen unter dem Vorbehalt, dass der SEB genug Vereine je Sportart enthält (siehe Annahmen beim SEB im Tab Datenquellen).</p>
  </div>
 </section>
+</div>
 
+<div class="view" data-view="daten" hidden>
 <section class="band sec" id="daten">
  <div class="wrap">
-  <h2>Woher die Daten kommen</h2>
+  <h2>Datenquellen</h2>
   <p>Die meisten Kennzahlen stützen sich auf wenige vorhandene Bestände. Neu zu erheben wäre vor allem eine regelmäßige Stichprobe zu Mobilität und CO₂ sowie eine Wiederholung der GUIDE-Befragung.</p>
   <div class="scroll"><table class="mx" id="matrix"></table></div>
-  <h3 style="margin-top:28px">Die Datenquellen im Einzelnen</h3>
+  <h3 style="margin-top:28px">Die Datenquellen im Einzelnen und wo sie in die Berechnung eingehen</h3>
   <div class="dqs" id="dq"></div>
  </div>
 </section>
+</div>
 
+<div class="view" data-view="laender" id="laender" hidden>
 <section class="band sec" id="steuerung">
  <div class="wrap">
   <h2>Wie andere Länder mit solchen Kennzahlen steuern</h2>
-  <p>Kein Land nutzt einen Gesamtindex. Großbritannien und die Niederlande kombinieren drei Bausteine. Die Kennzahlen dieses Prototyps lassen sich ihnen zuordnen.</p>
+  <p>In keinem der betrachteten Länder gibt es einen Gesamtindex für Nachhaltigkeit im Sport. Gesteuert wird über drei Bausteine, die sich kombinieren lassen. Die Kennzahlen dieses Prototyps lassen sich ihnen zuordnen.</p>
   <div class="cols" id="cols"></div>
+  <h3 style="margin-top:32px">Beispiele</h3>
+  <div class="controls" id="fLa" role="group" aria-label="Beispiele nach Baustein filtern"></div>
+  <div class="las" id="las"></div>
+  <p class="note" style="margin-top:12px">Stand der Recherche: Dezember 2026. Zusammenfassungen in eigenen Worten; Details in den verlinkten Quellen.</p>
  </div>
 </section>
 
-<section class="band sec" id="qualitaet">
- <div class="wrap">
-  <h2>Datenqualität</h2>
-  <p>Jede Kennzahl trägt eine Stufe, damit sichtbar bleibt, wo die Systematik auf Messung steht und wo nur auf Indizien.</p>
-  <div class="legend" id="legend"></div>
- </div>
-</section>
 
+</div>
+
+<div class="view" data-view="literatur" id="literatur" hidden>
 <section class="band sec" id="quellen">
  <div class="wrap">
   <h2>Literatur</h2>
@@ -98,6 +133,7 @@
   <ol class="lit" id="lit"></ol>
  </div>
 </section>
+</div>
 
 </div>
 </div>

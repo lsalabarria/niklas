@@ -30,10 +30,14 @@ class Kennzahl:
     name: str
     dimension: str
     definition: str
+    einheit: str
     typ: str
     qualitaet: str
     verfuegbarkeit: str
-    aufwand: str
+    belastung: str
+    belastung_text: str
+    aufbau: str
+    aufbau_text: str
     quellen: tuple[str, ...]
     sdg: str
     literatur: tuple[str, ...]
@@ -97,7 +101,6 @@ class Sportart:
     verbaende: tuple[str, ...]
     olympisch: str
     paralympisch: str
-    vereinsdaten_sportartgenau: bool | None = None
     hinweis: str | None = None
 
     @classmethod
@@ -107,22 +110,86 @@ class Sportart:
         return cls(**d)
 
 
+TERM_ARTEN = ("daten", "kennzahl", "parameter", "annahme")
+
+
+@dataclass(frozen=True)
+class Term:
+    """Bestandteil einer Formel und woher sein Wert kommt."""
+
+    symbol: str
+    bedeutung: str
+    art: str
+    quelle: str | None = None
+    literatur: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Berechnung:
+    """Berechnungslogik einer Kennzahl (daten/berechnung.yaml)."""
+
+    id: str
+    formeln: tuple[dict[str, str], ...]
+    terme: tuple[Term, ...]
+    schritte: tuple[str, ...]
+    hinweise: str | None = None
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> Berechnung:
+        d = dict(d)
+        d["formeln"] = tuple(d["formeln"])
+        d["terme"] = tuple(Term(**(t | {"literatur": tuple(t.get("literatur", ()))})) for t in d["terme"])
+        d["schritte"] = tuple(d["schritte"])
+        return cls(**d)
+
+    def datenquellen(self) -> list[str]:
+        out: list[str] = []
+        for t in self.terme:
+            if t.art == "daten" and t.quelle not in out:
+                out.append(t.quelle)
+        return out
+
+
+@dataclass(frozen=True)
+class Laenderbeispiel:
+    """Beispiel, wie ein anderes Land Sport über Kennzahlen oder Anforderungen steuert."""
+
+    land: str
+    organisation: str
+    instrument: str
+    stand: str
+    baustein: str
+    beschreibung: str
+    kennzahlen: tuple[str, ...]
+    lehre: str
+    quellen: tuple[dict[str, str], ...]
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> Laenderbeispiel:
+        d = dict(d)
+        d["kennzahlen"] = tuple(d["kennzahlen"])
+        d["quellen"] = tuple(d["quellen"])
+        return cls(**d)
+
+
 @dataclass(frozen=True)
 class Stammdaten:
     dimensionen: list[str]
     nutzergruppen: list[str]
     datenquellen: list[dict[str, str]]
-    indikatortypen: list[str]
+    indikatortypen: dict[str, str]
     qualitaet: dict[str, str]
     verfuegbarkeit: dict[str, dict[str, str]]
     sportartbezug: dict[str, str]
     ebenen: dict[str, dict[str, str]]
     steuerung: dict[str, dict[str, str]]
     zwecke: dict[str, str]
+    stufen: dict[str, str]
     olympisch: dict[str, str]
     paralympisch: dict[str, str]
     dosb_spitzenverbaende: dict[str, list[str]]
     datenquellen_status: dict[str, str]
+    weitere_ssk_sportarten: dict[str, list[str]] = field(default_factory=dict)
 
     def quellennamen(self) -> list[str]:
         return [d["name"] for d in self.datenquellen]
@@ -140,13 +207,18 @@ class Katalog:
     kennzahlen: list[Kennzahl]
     sportarten: list[Sportart]
     quellen: list[Quelle] = field(default_factory=list)
+    laender: list[Laenderbeispiel] = field(default_factory=list)
+    berechnungen: list[Berechnung] = field(default_factory=list)
 
     # ---------- Ableitungen ----------
     def sportarten_je_verband(self) -> dict[str, list[str]]:
+        """Verband → alle SSK-Sportarten, die er abdeckt (auch solche außerhalb der Liste)."""
         out: dict[str, list[str]] = {}
         for s in self.sportarten:
             for v in s.verbaende:
                 out.setdefault(v, []).append(s.name)
+        for v, weitere in self.stamm.weitere_ssk_sportarten.items():
+            out.setdefault(v, []).extend(weitere)
         return out
 
     def ebene(self, k: Kennzahl, s: Sportart) -> str:
@@ -156,7 +228,7 @@ class Katalog:
         - verband  → ``keine`` ohne Spitzenverband; ``sportart``, wenn die Verbände nur diese
                      SSK-Sportart abdecken; sonst ``verband`` (Werte gelten für den ganzen Verband)
         - merkmale → ``modelliert``
-        - vereine  → ``sportart`` / ``zu_wenig`` / ``offen`` je nach Fallzahl im SEB
+        - vereine  → ``offen`` (hängt an der Annahme ausreichender Fallzahlen im SEB, siehe stammdaten)
         - national → ``national``
         """
         match k.sportartbezug:
@@ -171,7 +243,7 @@ class Katalog:
             case "merkmale":
                 return "modelliert"
             case "vereine":
-                return {True: "sportart", False: "zu_wenig", None: "offen"}[s.vereinsdaten_sportartgenau]
+                return "offen"
             case "national":
                 return "national"
         raise ValueError(f"Unbekannter Sportartbezug {k.sportartbezug!r} bei {k.id}")
@@ -223,6 +295,8 @@ class Katalog:
                 "qualitaet": (k.qualitaet, st.qualitaet),
                 "verfuegbarkeit": (k.verfuegbarkeit, st.verfuegbarkeit),
                 "sportartbezug": (k.sportartbezug, st.sportartbezug),
+                "belastung": (k.belastung, st.stufen),
+                "aufbau": (k.aufbau, [s for s in st.stufen if s != "keine"]),
             }
             for feld, (wert, erlaubt) in pruef.items():
                 if wert not in erlaubt:
@@ -243,6 +317,12 @@ class Katalog:
         for d in st.datenquellen:
             if d.get("status") not in st.datenquellen_status:
                 fehler.append(f"Datenquelle {d.get('name')!r}: status={d.get('status')!r} unbekannt")
+        for b in self.laender:
+            if b.baustein not in st.steuerung:
+                fehler.append(f"Länderbeispiel {b.land}/{b.instrument}: baustein={b.baustein!r} unbekannt")
+            fehler += [f"Länderbeispiel {b.land}/{b.instrument}: Kennzahl {i!r} unbekannt" for i in b.kennzahlen if i not in ids]
+            fehler += [f"Länderbeispiel {b.land}/{b.instrument}: Quelle ohne url" for q in b.quellen if not q.get("url")]
+        fehler += self._pruefe_berechnungen(ids, bekannt_q)
         qids = Counter(q.id for q in self.quellen)
         fehler += [f"Doppelte Quellen-ID {i}" for i, n in qids.items() if n > 1]
         namen = Counter(s.name for s in self.sportarten)
@@ -254,6 +334,32 @@ class Katalog:
                 fehler.append(f"{s.name}: paralympisch={s.paralympisch!r} nicht in {list(st.paralympisch)}")
             fehler += [f"{s.name}: Verband {v!r} nicht in stammdaten.dosb_spitzenverbaende"
                        for v in s.verbaende if st.verbandskategorie(v) is None]
+        fehler += [f"weitere_ssk_sportarten: Verband {v!r} unbekannt"
+                   for v in st.weitere_ssk_sportarten if st.verbandskategorie(v) is None]
+        return fehler
+
+    def _pruefe_berechnungen(self, ids: Counter, bekannt_q: set[str]) -> list[str]:
+        st, fehler = self.stamm, []
+        je_id = {b.id: b for b in self.berechnungen}
+        fehler += [f"{k.id}: keine Berechnung in berechnung.yaml" for k in self.kennzahlen if k.id not in je_id]
+        for b in self.berechnungen:
+            if b.id not in ids:
+                fehler.append(f"Berechnung {b.id}: Kennzahl unbekannt")
+                continue
+            if not b.formeln:
+                fehler.append(f"Berechnung {b.id}: keine Formel")
+            for t in b.terme:
+                ort = f"Berechnung {b.id}, Term {t.symbol}"
+                if t.art not in TERM_ARTEN:
+                    fehler.append(f"{ort}: art={t.art!r} nicht in {list(TERM_ARTEN)}")
+                elif t.art == "daten" and t.quelle not in st.quellennamen():
+                    fehler.append(f"{ort}: Datenquelle {t.quelle!r} unbekannt")
+                elif t.art == "kennzahl" and t.quelle not in ids:
+                    fehler.append(f"{ort}: Kennzahl {t.quelle!r} unbekannt")
+                fehler += [f"{ort}: Literatur {q!r} unbekannt" for q in t.literatur if q not in bekannt_q]
+            k = next(k for k in self.kennzahlen if k.id == b.id)
+            if set(b.datenquellen()) != set(k.quellen):
+                fehler.append(f"{b.id}: Datenquellen der Kennzahl {sorted(k.quellen)} passen nicht zur Berechnung {sorted(b.datenquellen())}")
         return fehler
 
     # ---------- Export ----------
@@ -275,6 +381,8 @@ class Katalog:
                 asdict(q) | {"url": q.url, "zitiert_in": self.zitiert_in()[q.id]}
                 for q in self.quellen_sortiert()
             ],
+            "laender": [asdict(b) for b in sorted(self.laender, key=lambda b: _ascii(b.land))],
+            "berechnungen": [asdict(b) for b in self.berechnungen],
             "abgeleitet": {
                 "anzahl": len(self.kennzahlen),
                 "verfuegbarkeit": self.zaehle("verfuegbarkeit"),
@@ -282,5 +390,7 @@ class Katalog:
                 "sportartbezug": self.zaehle("sportartbezug"),
                 "ebenen": ebenen,
                 "steuerung": self.nach_steuerung(),
+                "belastung": self.zaehle("belastung"),
+                "aufbau": self.zaehle("aufbau"),
             },
         }

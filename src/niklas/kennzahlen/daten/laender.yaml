@@ -1,0 +1,184 @@
+# Beispiele, wie andere Länder Sport über Kennzahlen und Anforderungen steuern.
+# Felder:
+#   land, organisation, instrument, stand
+#   baustein     outcome | prozess | wert   (siehe stammdaten.steuerung)
+#   beschreibung kurze Zusammenfassung in eigenen Worten
+#   kennzahlen   Bezug zu IDs aus kennzahlen.yaml
+#   lehre        Was sich für die Systematik in Deutschland daraus ableiten lässt
+#   quellen      Liste {titel, url}; Stand der Recherche Dezember 2026
+
+beispiele:
+
+- land: Vereinigtes Königreich
+  organisation: UK Sport
+  instrument: Environmental Sustainability Strategy „Team of Tomorrow“
+  stand: 2023, Fortschrittsbericht 2024
+  baustein: prozess
+  beschreibung: Alle von UK Sport geförderten Spitzenverbände sollten bis Ende März 2025 ihre Umweltwirkungen analysieren und einen Aktionsplan nach dem UN-Rahmen „Sports for Climate Action“ vorlegen. UK Sport finanzierte dafür ein Begleitprogramm für 30 olympische und paralympische Verbände. Ein Jahr nach dem Start hatten sechs Verbände (15 %) einen Plan veröffentlicht. Die Pläne sind ausdrücklich keine Förderbedingung.
+  kennzahlen: [E2]
+  lehre: Anforderung an Verbände mit finanzierter Unterstützung statt Sanktion; der Anteil der Verbände mit Plan wird öffentlich berichtet.
+  quellen:
+  - titel: UK Sport – Environmental Sustainability Strategy (Pressemitteilung, 28.03.2023)
+    url: https://www.uksport.gov.uk/news/2023/03/28/uk-sport-launches-environmental-sustainability-strategy
+  - titel: UK Sport – Strategy Year 1 Update (2024)
+    url: https://www.uksport.gov.uk/-/media/files/our-work/environmental-sustainability/20240501-uks-environmental-sustainability-strategy-year-1-update
+  - titel: UK Sport – Sustainability Accelerator Programme (2025)
+    url: https://www.uksport.gov.uk/news/2025/04/16/sustainability-accelerator-programme
+  - titel: Brabners – Environmental sustainability and funding agreements
+    url: https://brabners.com/blogs/environmental-sustainability-central-future-sport-and-funding-agreements
+
+- land: England
+  organisation: Sport England
+  instrument: Nachhaltigkeitsstrategie „Every Move“
+  stand: Oktober 2025
+  baustein: prozess
+  beschreibung: Rund 130 von Sport England geförderte Partner, darunter die Verbände aller großen Sportarten, müssen bis März 2027 einen belastbaren Nachhaltigkeits-Aktionsplan haben, sonst entfällt die Förderung. Zusätzlich stehen 45 Mio. Pfund Lotteriemittel bereit, u. a. für überflutete Sportplätze und nachhaltige Vereine.
+  kennzahlen: [E2, E5]
+  lehre: Hier ist der Plan eine harte Förderbedingung, kombiniert mit Geld für die Umsetzung. Zusammen mit UK Sport zeigt das die Spannbreite zwischen freiwillig und verpflichtend.
+  quellen:
+  - titel: Bates Wells – Sport England launches sustainability strategy
+    url: https://bateswells.co.uk/?p=21945
+  - titel: Jersey Evening Post (PA) – Sport bodies will need climate action plan
+    url: https://jerseyeveningpost.com/?p=4792262
+
+- land: Vereinigtes Königreich
+  organisation: UK Sport und Sport England
+  instrument: A Code for Sports Governance
+  stand: seit 2016, überarbeitet 2021
+  baustein: prozess
+  beschreibung: Verbindliche Governance-Anforderungen für alle Empfänger öffentlicher und Lotteriemittel, gestaffelt nach Fördersumme; die höchste Stufe gilt ab mehr als 1 Mio. Pfund. Der Code wurde auf über 4.000 Organisationen angewandt. Seine Diversitätsvorgabe hob den Frauenanteil in den Vorständen auf 44 %. Seit 2021 müssen große Empfänger einen Aktionsplan zu Diversität und Inklusion vorlegen.
+  kennzahlen: [S5, S4]
+  lehre: Staffelung nach Fördersumme hält die Belastung kleiner Organisationen gering; eine klare Zielgröße (Frauenanteil) hat messbar gewirkt.
+  quellen:
+  - titel: UK Sport – Code for Sports Governance strengthened (02.07.2021)
+    url: https://www.uksport.gov.uk/news/2021/07/02/code-for-sports-governance-update
+  - titel: Sport England – Revised Code for Sports Governance published
+    url: https://www.sportengland.org/revised-code-sports-governance-published
+
+- land: England
+  organisation: Sport England
+  instrument: Modell zum sozialen Wert von Sport und Bewegung
+  stand: Berichtsjahr 2023/24
+  baustein: wert
+  beschreibung: Sport England beziffert den sozialen Wert von Breitensport und Bewegung jährlich in Geld, aufgeteilt in den Nutzen für die Aktiven selbst (Wohlbefinden) und den Nutzen für die Gesellschaft (vermiedene Krankheiten, Produktivität). Für 2023/24 ergab das rund 122,9 Mrd. Pfund. Das Modell weist auch aus, wie viel Wert durch ungleiche Beteiligung verloren geht.
+  kennzahlen: [Ö6, S6]
+  lehre: Ein Wert in Geld dient der politischen Begründung, nicht der Steuerung einzelner Verbände; Ungleichheit wird direkt mitbewertet.
+  quellen:
+  - titel: Sport England – Social value of sport and physical activity 2023/24
+    url: https://www.sportengland.org/socialvalue25
+  - titel: Sport England – Social value research (Übersicht)
+    url: https://www.sportengland.org/socialvalue
+
+- land: Niederlande
+  organisation: Ministerium VWS, NOC*NSF, Kommunen; Monitoring Mulier Instituut und RIVM
+  instrument: Monitor Sportakkoord II
+  stand: Sportakkoord II seit Dezember 2022, Monitoring bis 2027
+  baustein: outcome
+  beschreibung: Der nationale Sportpakt wird vom Mulier Instituut zusammen mit dem RIVM begleitet. Das RIVM hat dafür einen Satz von Langfrist-Indikatoren festgelegt, die bis Ende 2027 laufend auf einem öffentlichen Datenportal erscheinen; das Mulier Instituut berichtet über den Stand der Vereinbarungen.
+  kennzahlen: [S1, S4, S6]
+  lehre: Wenige, vorab festgelegte Langfrist-Indikatoren, unabhängig erhoben und öffentlich zugänglich; Trennung von Wirkungsmessung (RIVM) und Umsetzungsstand (Mulier).
+  quellen:
+  - titel: RIVM – Lange-termijn-indicatoren voor monitoring van Sportakkoord II (2024)
+    url: https://www.rivm.nl/publicaties/lange-termijn-indicatoren-voor-monitoring-van-sportakkoord-ii
+  - titel: Sport en Bewegen in Cijfers – Sportakkoord
+    url: https://www.sportenbewegenincijfers.nl/beleid/sportakkoord
+
+- land: Niederlande
+  organisation: NOC*NSF und Sportsektor
+  instrument: Duurzaamheidsstrategie und Routekaart Verduurzaming Sport
+  stand: 2025
+  baustein: prozess
+  beschreibung: Der Dachverband NOC*NSF hat sich vorgenommen, die Emissionen bis 2030 gegenüber 2023 zu halbieren (Scope 1 bis 3) und bis 2040 netto null zu erreichen. Für Sportanlagen gilt im Sektorfahrplan ein Ziel von 55 % weniger CO₂ bis 2030.
+  kennzahlen: [E2, E3]
+  lehre: Konkrete, datierte Reduktionsziele für den organisierten Sport und getrennt für Anlagen.
+  quellen:
+  - titel: NOC*NSF – Duurzaamheidsstrategie (2025)
+    url: https://cdn.nocnsf.nl/media/msli3oai/nocnsf_duurzaamheidsstrategie2025_def-2.pdf
+  - titel: Routekaart Verduurzaming Sport – E-Magazine 2025
+    url: https://www.duurzamesportsector.nl/wp-content/uploads/sites/4/2025/07/Emagazine-Routekaart-Verduurzaming-Sport-2025.pdf
+
+- land: Niederlande
+  organisation: CE Delft
+  instrument: Studie zur Mobilität im Amateursport
+  stand: 2024
+  baustein: outcome
+  beschreibung: Die Studie schätzt die CO₂-Emissionen der Wege zum Sport für elf Amateursportarten über Mobilitätsprofile je Sportart, mit einer Nullmessung für 2023 und einer Prognose für 2030. Für 2023 kommt sie auf gut 500 Kilotonnen; den größten Anteil haben Fahrten zum Fitnesstraining.
+  kennzahlen: [E1]
+  lehre: Direktes methodisches Vorbild für E1 – Emissionen je Sportart aus Mobilitätsprofilen statt Bilanzen der Vereine.
+  quellen:
+  - titel: CE Delft – Verduurzaming personenmobiliteit amateursport (2024)
+    url: https://ce.nl/wp-content/uploads/2024/10/CE_Delft_230458_Verduurzaming_personenmobiliteit_amateursport_Def.pdf
+
+- land: Australien
+  organisation: Australian Sports Commission
+  instrument: AusPlay
+  stand: laufend seit 2015, online seit 2023
+  baustein: outcome
+  beschreibung: Laufende nationale Befragung zur Sportbeteiligung von Erwachsenen und Kindern, die als einheitliche Datengrundlage für Staat und Sportverbände dient und Förderentscheidungen informiert. Mit der Umstellung auf Online-Befragung 2023 wurde die Stichprobe auf rund 40.000 Personen verdoppelt; Auswertungen gibt es auch je Sportart.
+  kennzahlen: [S1, S6]
+  lehre: Eine einzige, abgestimmte Datenquelle für Beteiligung, die Staat und Verbände gemeinsam nutzen – auch je Sportart.
+  quellen:
+  - titel: ASC – What is AusPlay?
+    url: https://www.ausport.gov.au/clearinghouse/research/ausplay/background
+  - titel: ASC – AusPlay
+    url: https://ausport.gov.au/research/ausplay
+
+- land: Neuseeland
+  organisation: Sport NZ
+  instrument: Active NZ
+  stand: Befragungsjahr 2024/25
+  baustein: outcome
+  beschreibung: Nationale Befragung zu Aktivitätsniveau und -mustern, die als einzige Datenquelle zur Beteiligung für Sport NZ und den Sektor dient und die Strategie steuert. 2024/25 nahmen knapp 15.000 Erwachsene und gut 5.500 Kinder und Jugendliche teil. Ergänzend hat Sport NZ den sozialen Ertrag von Bewegung in Geld berechnet.
+  kennzahlen: [S6, Ö6]
+  lehre: Ähnlich wie Australien – eine Kernbefragung als gemeinsame Basis, ergänzt um eine monetäre Bewertung.
+  quellen:
+  - titel: Sport NZ – Active NZ Survey 2024/25 FAQ
+    url: https://sportnz.org.nz/resources/active-nz-survey-202425-frequently-asked-questions/
+  - titel: Sport NZ – Research and insights
+    url: https://sportnz.org.nz/research-and-insights/surveys-and-data
+
+- land: Kanada
+  organisation: Sport Canada
+  instrument: Sport Funding and Accountability Framework (SFAF), Nachfolger Sport Funding Framework (SFF)
+  stand: SFAF seit 1995/96; wird derzeit durch das SFF ersetzt
+  baustein: prozess
+  beschreibung: Das bisherige Verfahren hatte vier Stufen – Förderfähigkeit, Bewertung nach gewichteten Kriterien zu Governance, Programmen und Kommunikation, Förderhöhe nach Punktzahl und Rechenschaft gegenüber nationalen Standards. Es wird derzeit durch ein neues Sport Funding Framework ersetzt; wer Kernförderung beantragt, legt u. a. geprüfte Abschlüsse, einen Strategieplan, Operationspläne und Budgets vor.
+  kennzahlen: [Ö5, S5]
+  lehre: Rechenschaftspflichten und eine Bewertung nach Punkten sind fester Teil des Förderverfahrens, nicht eine nachgelagerte Berichterstattung.
+  quellen:
+  - titel: Government of Canada – National Sport Organization, Sport Support Program
+    url: https://www.canada.ca/en/canadian-heritage/services/funding/sport-support/national-organization.html
+  - titel: Government of Canada – Application Guidelines National Sport Organization
+    url: https://www.canada.ca/en/canadian-heritage/services/funding/sport-support/national-organization/application-guidelines.html
+  - titel: Library and Archives Canada (Archiv) – SFAF IV Eligibility Criteria 2009–2013
+    url: https://bac-lac.wayback.archive-it.org/web/20071115013606/http:/www.canadianheritage.gc.ca/progs/sc/prog/cfrs-sfaf/criteriasfaf4_e.pdf
+
+- land: Schweiz
+  organisation: Swiss Olympic
+  instrument: Neue Verbandsförderung und Klimakonzept
+  stand: Verbandsförderung ab 2027, Klimakonzept 2024
+  baustein: prozess
+  beschreibung: Das neue Fördermodell bewertet Verbände nach quantitativen Kriterien und – oberhalb einer Schwelle – nach qualitativen Kriterien zu Struktur und Prozessen; es soll gezielt Anreize für die Mittelverwendung setzen. Daneben gibt es einen Klimafonds für Projekte von Vereinen und Verbänden, und 13 Verbände haben das Engagement „Sport schützt Umwelt“ unterzeichnet.
+  kennzahlen: [E2, Ö5]
+  lehre: Gestaffelte Bewertung (Schwelle) begrenzt den Aufwand kleiner Verbände; Nachhaltigkeit über Anreize im Fördermodell statt über eigene Pflichten.
+  quellen:
+  - titel: Swiss Olympic – Verbandsförderung ab 2027 (Factsheet)
+    url: https://jahresbericht.swissolympic.ch/wp-content/uploads/2026/04/Factsheet-Verbandsf-C3-B6rderung-20ab-202027-DEpdf.pdf
+  - titel: Swiss Olympic – Ausführungsbestimmungen Basisaufgaben
+    url: https://www.swissolympic.ch/dam/jcr:2c3479e7-d72f-4f18-a7f7-e5db1ffcbbb7/AFB_Basisaufgaben_DE.pdf
+  - titel: Swiss Olympic – Reporting Raum und Umwelt (2026)
+    url: https://www.swissolympic.ch/dam/jcr:1e801b26-d46e-4b7c-b25a-754c7e90ce7a/20260202_Reporting_16_9_de.pdf
+
+- land: Frankreich
+  organisation: Sportministerium mit WWF France
+  instrument: Charta der 15 ökologischen Verpflichtungen für Verbände
+  stand: Laufzeit 2025–2029
+  baustein: prozess
+  beschreibung: Freiwillige Charta, mit der sich Verbände und Profiligen für vier Jahre auf bezifferte Ziele zu 15 Themen verpflichten, einen Aktionsplan vorlegen und jährlich standardisiert berichten. Die erste Fassung gilt nur für die Verbandszentralen, nicht für Vereine und Meisterschaften.
+  kennzahlen: [E2]
+  lehre: Einheitliches, jährliches Berichtsformat für alle Unterzeichner; bewusst schmaler Geltungsbereich zum Start.
+  quellen:
+  - titel: Ministère des Sports – Les chartes des 15 engagements écoresponsables
+    url: https://www.sports.gouv.fr/les-chartes-des-15-engagements-ecoresponsables-1156
+  - titel: Ministère des Sports – FAQ zur Charta der Verbände (2026)
+    url: https://www.sports.gouv.fr/media/47984/download

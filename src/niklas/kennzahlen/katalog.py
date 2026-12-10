@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from niklas.kennzahlen.model import Katalog, Kennzahl, Quelle, Sportart, Stammdaten
+from niklas.kennzahlen.model import Berechnung, Katalog, Kennzahl, Laenderbeispiel, Quelle, Sportart, Stammdaten
 
 DATEN = files("niklas.kennzahlen") / "daten"
 
@@ -17,7 +17,7 @@ def _lies(ordner, name: str) -> dict:
 
 
 def lade_katalog(ordner: str | Path | None = None, pruefen: bool = True) -> Katalog:
-    """Liest Stammdaten, Kennzahlen, Sportarten und Quellen und prüft sie.
+    """Liest Stammdaten, Kennzahlen, Sportarten, Quellen, Länderbeispiele und Berechnungen und prüft sie.
 
     ``ordner`` überschreibt den mitgelieferten Datenordner (z. B. für Varianten).
     Bei ``pruefen=True`` wird ein ``ValueError`` mit allen Fehlern ausgelöst.
@@ -28,6 +28,8 @@ def lade_katalog(ordner: str | Path | None = None, pruefen: bool = True) -> Kata
         kennzahlen=[Kennzahl.from_dict(d) for d in _lies(ordner, "kennzahlen.yaml")["kennzahlen"]],
         sportarten=[Sportart.from_dict(d) for d in _lies(ordner, "sportarten.yaml")["sportarten"]],
         quellen=[Quelle(**d) for d in _lies(ordner, "quellen.yaml")["quellen"]],
+        laender=[Laenderbeispiel.from_dict(d) for d in _lies(ordner, "laender.yaml")["beispiele"]],
+        berechnungen=[Berechnung.from_dict(d) for d in _lies(ordner, "berechnung.yaml")["berechnungen"]],
     )
     if pruefen and (fehler := kat.pruefen()):
         raise ValueError("Katalog ungültig:\n- " + "\n- ".join(fehler))

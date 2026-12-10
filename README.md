@@ -9,9 +9,11 @@ Modell in Python, Darstellung als statische Webseite.
 ```
 src/niklas/kennzahlen/
   daten/stammdaten.yaml   Kategorien: Qualitätsstufen, Verfügbarkeit, Nutzergruppen, Quellen, Merkmale
-  daten/kennzahlen.yaml   Kennzahlen mit Steckbrief (hier wird inhaltlich gearbeitet)
+  daten/kennzahlen.yaml   Kennzahlen mit Steckbrief und Einheit (hier wird inhaltlich gearbeitet)
+  daten/berechnung.yaml   Formeln je Kennzahl, Bestandteile mit Zuordnung zu Datenquellen
   daten/sportarten.yaml   Olympische/paralympische SSK-Sportarten mit Spitzenverband, olympischem und paralympischem Status
   daten/quellen.yaml      Literatur, von Kennzahlen per ID zitiert
+  daten/laender.yaml      Beispiele, wie andere Länder steuern, mit Quellen
   model.py                Dataclasses, Prüfung, Ableitungen (z. B. Ebene je Sportart)
   katalog.py              lade_katalog(): YAML einlesen und prüfen
   build.py                Export nach web/data/

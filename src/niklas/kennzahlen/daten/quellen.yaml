@@ -1,0 +1,566 @@
+# Literatur- und Quellenverzeichnis, alphabetisch nach Kurzbeleg.
+# Kennzahlen zitieren Einträge über die id (Schlüssel aus Erstautor und Jahr, z. B. wicker2019).
+# Die Webseite nummeriert die jeweils angezeigte Liste fortlaufend ab 1.
+# Felder: id, kurz (Kurzbeleg), typ, titel, ort (Publikationsort / DOI).
+# Eine DOI im Feld ort ("doi:10.…") wird auf der Webseite automatisch verlinkt.
+# Hinweise wie "prüfen" sind offene Punkte.
+
+quellen:
+
+- id: agostino2025
+  kurz: Agostino & Thomasson (2025)
+  typ: Paper
+  titel: 'Translating social sustainability: contextualising reporting practices in European football clubs'
+  ort: Accounting, Auditing & Accountability Journal; doi:10.1108/AAAJ-11-2024-7494
+
+- id: ahlert2019
+  kurz: Ahlert & Preuß (2019)
+  typ: Bericht
+  titel: 'Sport inner- oder außerhalb des Sportvereins: Sportaktivität und Sportkonsum nach Organisationsform'
+  ort: BMWi/BISp, Aktuelle Daten zur Sportwirtschaft, Februar 2019
+
+- id: ahlert2013
+  kurz: Ahlert (2013)
+  typ: Bericht
+  titel: Die wirtschaftliche Bedeutung des Sports in Deutschland
+  ort: GWS Research Report 2013/2
+
+- id: albrecht2021
+  kurz: Albrecht et al. (2021)
+  typ: Paper
+  titel: Just taking part? Menschen mit Behinderung in Sportvereinen
+  ort: Sport und Gesellschaft (2021)
+
+- id: annesi2023
+  kurz: Annesi, Battaglia & Frey (2023)
+  typ: Review
+  titel: 'Sustainability in sport-related studies: A non-systematic review to increase the sports contribution to the 2030 agenda'
+  ort: Physical Culture and Sport. Studies and Research 98, 81–98
+
+- id: asc-cost-of-sport
+  kurz: 'Australian Sports Commission: Cost of Sport Study'
+  typ: Bericht
+  titel: Cost of Sport Study (Play Well Strategy)
+  ort: ausport.gov.au
+
+- id: back2022
+  kurz: Back et al. (2022)
+  typ: Review
+  titel: 'Drop-out from team sport among adolescents: A systematic review and meta-analysis of prospective studies'
+  ort: Psychology of Sport & Exercise 61, 102205
+
+- id: bacsne-baba2021
+  kurz: Bácsné-Bába et al. (2021)
+  typ: Review
+  titel: Sustainability-Sport-Physical Activity
+  ort: IJERPH 18(4), 1455; doi:10.3390/ijerph18041455
+
+- id: banucha2025
+  kurz: Banucha, Szopik-Depczyńska & Ioppolo (2025)
+  typ: Review
+  titel: 'Game Plan for the Planet: A Systematic Look at Sustainable Development in Sports Organizations'
+  ort: Sustainable Development 33, 8479–8498 (2025); doi:10.1002/sd.70098
+
+- id: barth2018
+  kurz: Barth, Emrich & Daumann (2018)
+  typ: Review
+  titel: Approaches and methods used for measuring organizational performance in national sport governing bodies from 1986 to 2014. A systematized review
+  ort: Current Issues in Sport Science 3 (2018); doi:10.15203/CISS_2018.010
+
+- id: bauer2025
+  kurz: Bauer et al. (2025)
+  typ: Paper
+  titel: 'Physical activity, sports participation, and sustainable development in the Ibero-American region: a pilot implementation of indicators in Chile, Costa Rica, and Ecuador'
+  ort: Frontiers in Sports and Active Living 7 (2025); doi:10.3389/fspor.2025.1607167
+
+- id: bielefeld-bisp
+  kurz: Bielefelder BISp-Projekt (vermutl. Wicker 2024)
+  typ: Projekt
+  titel: BISp-gefördertes Projekt, AB Sport und Gesellschaft, Universität Bielefeld
+  ort: In der Ausschreibung zitiert (SURF WE020241200189) – Zuordnung prüfen
+
+- id: bisp-roadmap2025
+  kurz: BISp (2025) – Roadmap NiKlas
+  typ: Policy
+  titel: Roadmap Nachhaltigkeit und Klimaanpassung im Leistungssport (Katthage, Schorr, Scholten, Streppelhoff & Zinckernagel)
+  ort: BISp, September 2025
+
+- id: bmuv2025
+  kurz: BMUV (2025)
+  typ: Policy
+  titel: Nachhaltiger Sport 2030 – Verantwortung für Natur, Umwelt und Gesellschaft
+  ort: BMUV 2025
+
+- id: seb-teil2-2026
+  kurz: Breuer & Feiler (2026) – SEB Teil 2
+  typ: Bericht
+  titel: Situation und Entwicklung der Trainerinnen/Trainer und Übungsleiterinnen/Übungsleiter in Sportvereinen in Deutschland (SEB 2023–2025, Teil 2)
+  ort: BISp 2026; doi:10.4126/FRL01-006526443
+
+- id: seb-teil4-2026
+  kurz: Breuer & Feiler (Red.) (2026) – SEB Teil 4
+  typ: Bericht
+  titel: Nachhaltigkeit, Spenden und Entwicklungen im Laufe der Zeit. Weiterführende Analysen zu Sportvereinen in Deutschland (SEB 2023–2025, Teil 4)
+  ort: BISp 2026; doi:10.4126/FRL01-006527681
+
+- id: breuer2011
+  kurz: Breuer & Hallmann (2011)
+  typ: Bericht
+  titel: Die gesellschaftliche Relevanz des Spitzensports in Deutschland
+  ort: Bibliografie prüfen
+
+- id: campillo-sanchez2025
+  kurz: Campillo-Sánchez et al. (2025)
+  typ: Review
+  titel: 'Sports and Sustainable Development: A Systematic Review of Their Contribution to the SDGs and Public Health'
+  ort: Sustainability 17, 562 (2025); doi:10.3390/su17020562
+
+- id: carlini2021
+  kurz: Carlini, Pavlidis, Thomson & Morrison (2021)
+  typ: Review
+  titel: 'Delivering on social good – corporate social responsibility and professional sport: a systematic quantitative literature review'
+  ort: Journal of Strategic Marketing; doi:10.1080/0965254X.2021.1881147
+
+- id: chen2025
+  kurz: Chen & Park (2025)
+  typ: Review
+  titel: 'An evaluation method of the Olympic sustainability: A systematic review'
+  ort: International Review for the Sociology of Sport; doi:10.1177/10126902251347476
+
+- id: commonwealth2019
+  kurz: Commonwealth Secretariat (2019)
+  typ: Framework
+  titel: Sport and SDG Model Indicators Toolkit v3.1
+  ort: thecommonwealth.org
+
+- id: commonwealth2026
+  kurz: Commonwealth Secretariat (2026)
+  typ: Bericht
+  titel: The Global Sport and Sustainable Development Goals Baseline and Initial Impact Report
+  ort: thecommonwealth.org (Februar 2026)
+
+- id: cordery2013
+  kurz: Cordery, Sim & Baskerville (2013)
+  typ: Paper
+  titel: 'Three models, one goal: Assessing financial vulnerability in New Zealand amateur sports clubs'
+  ort: Sport Management Review 16, 186–199; doi:10.1016/j.smr.2012.08.002
+
+- id: crane2015
+  kurz: Crane & Temple (2015)
+  typ: Review
+  titel: A systematic review of dropout from organized sport among children and youth
+  ort: Zeitschrift prüfen (vermutl. European Physical Education Review)
+
+- id: cury2022
+  kurz: Cury, Kennelly & Howes (2022)
+  typ: Review
+  titel: 'Environmental sustainability in sport: a systematic literature review'
+  ort: European Sport Management Quarterly 23(1), 13–37; doi:10.1080/16184742.2022.2126511
+
+- id: davies2019
+  kurz: Davies, Taylor, Ramchandani & Christy (2019)
+  typ: Paper
+  titel: 'Social return on investment (SROI) in sport: a model for measuring the value of participation in England'
+  ort: International Journal of Sport Policy and Politics; doi:10.1080/19406940.2019.1596967
+
+- id: dbs-mitglieder
+  kurz: DBS-Mitgliedsdaten
+  typ: Datenbestand
+  titel: Mitgliedsdaten des Behindertensports
+  ort: prüfen
+
+- id: dcms-klima
+  kurz: DCMS (UK)
+  typ: Bericht
+  titel: Exploring the financial implications of climate change on grassroots sport
+  ort: gov.uk
+
+- id: dfl-nachhaltigkeit
+  kurz: DFL-Nachhaltigkeitsrichtlinie
+  typ: Managementsystem
+  titel: Anhang XIV der DFL-Lizenzierungsordnung
+  ort: DFL, Beschluss 2022
+
+- id: dgv-golf-natur
+  kurz: DGV Golf&Natur
+  typ: Managementsystem
+  titel: Qualitätsmanagement Golf&Natur
+  ort: Deutscher Golf Verband, seit 2005
+
+- id: ding2016
+  kurz: Ding et al. (2016)
+  typ: Paper
+  titel: 'The economic burden of physical inactivity: a global analysis of major non-communicable diseases'
+  ort: The Lancet 388(10051), 1311–1324; doi:10.1016/S0140-6736(16)30383-X
+
+- id: ding2017
+  kurz: Ding et al. (2017)
+  typ: Review
+  titel: 'The economic burden of physical inactivity: a systematic review and critical appraisal'
+  ort: British Journal of Sports Medicine
+
+- id: dosb-bestandserhebung
+  kurz: DOSB-Bestandserhebung
+  typ: Datenbestand
+  titel: Bestandserhebung (Mitgliedschaften nach Landessportbund, Spitzenverband, Alter, Geschlecht)
+  ort: dosb.de/service/bestandserhebung
+
+- id: china-dpsir
+  kurz: DPSIR/TOPSIS-Studie Leistungssport China
+  typ: Paper
+  titel: Constructing an evaluation model for the comprehensive level of sustainable development of provincial competitive sports in China based on DPSIR and MCDM
+  ort: PMC11020774 – Autor:innen, Jahr, Zeitschrift prüfen
+
+- id: eather2023
+  kurz: Eather, Wade, Pankowiak & Eime (2023)
+  typ: Review
+  titel: The impact of sports participation on mental health and social outcomes in adults
+  ort: Systematic Reviews; doi:10.1186/s13643-023-02264-8
+
+- id: eime2013a
+  kurz: Eime et al. (2013a)
+  typ: Review
+  titel: A systematic review of the psychological and social benefits of participation in sport for children and adolescents
+  ort: IJBNPA 10:98
+
+- id: eime2013b
+  kurz: Eime et al. (2013b)
+  typ: Review
+  titel: A systematic review of the psychological and social benefits of participation in sport for adults
+  ort: IJBNPA 10:135
+
+- id: eime2016
+  kurz: Eime, Harvey, Charity & Payne (2016)
+  typ: Paper
+  titel: 'Population levels of sport participation: implications for sport policy'
+  ort: BMC Public Health (2016); doi:10.1186/s12889-016-3463-5
+
+- id: emas
+  kurz: EMAS-Verordnung, Anhang IV
+  typ: Norm
+  titel: 'Verordnung (EG) Nr. 1221/2009 (EMAS), Anhang IV: Kernindikatoren der Umweltberichterstattung'
+  ort: Amtsblatt der EU
+
+- id: eurostat-destatis
+  kurz: Eurostat, Eurobarometer, Destatis ZVE
+  typ: Datenbestand
+  titel: Nationale Kennzahlen zu Sport
+  ort: u. a. Eurostat sprt_emp_age
+
+- id: feiler2023diss
+  kurz: Feiler (2023)
+  typ: Dissertation
+  titel: Financing nonprofit sports clubs – Perspectives on core income sources and financial problems
+  ort: Deutsche Sporthochschule Köln
+
+- id: feiler2023
+  kurz: Feiler, Coates, Wicker & Breuer (2023)
+  typ: Paper
+  titel: The perceived financial situation of nonprofit sports clubs explained by objective financial measures
+  ort: Sport Management Review 26(4), 607–627; doi:10.1080/14413523.2022.2152936
+
+- id: france2026
+  kurz: France, Dickson, McDonald-Kerr & Ozdil (2026)
+  typ: Review
+  titel: A scoping review of sport organisations’ accountability
+  ort: Managing Sport and Leisure 31(4), 605–640; doi:10.1080/23750472.2024.2365208
+
+- id: gallagher2018
+  kurz: Gallagher et al. (2018)
+  typ: Paper
+  titel: 'A comprehensive three-dimensional sustainability measure: The ‘missing P’ of ‘people’ – a vital stakeholder in sustainable development'
+  ort: Corporate Social Responsibility and Environmental Management 25(5), 772–787; doi:10.1002/csr.1493
+
+- id: girginov2026
+  kurz: Girginov (2026)
+  typ: Paper
+  titel: 'Sport Management and Sustainability: An Impossible Theorem?'
+  ort: Journal of Global Sport Management; doi:10.1080/24704067.2026.2685861
+
+- id: glibo2022
+  kurz: Glibo, Misener & Koenigstorfer (2022)
+  typ: Paper
+  titel: 'Strategic Sustainable Development in International Sport Organisations: A Delphi Study'
+  ort: Sustainability 14, 9874 (2022); doi:10.3390/su14169874
+
+- id: gregori-faus2025
+  kurz: Gregori-Faus et al. (2025)
+  typ: Review
+  titel: 'State-of-the-art of sustainability in sports facilities: a systematic review'
+  ort: Environment, Development and Sustainability; doi:10.1007/s10668-024-05854-1
+
+- id: gss-spi2026
+  kurz: GSS SPI Index (2026)
+  typ: Index
+  titel: SPI Index – Seven Sustainable Pillars of Sport
+  ort: globalsustainablesport.com
+
+- id: hallmann2012
+  kurz: Hallmann, Wicker, Breuer & Schönherr (2012)
+  typ: Paper
+  titel: Understanding the importance of sport infrastructure for participation in different sports – findings from multi-level modeling
+  ort: European Sport Management Quarterly 12(5), 525–544; doi:10.1080/16184742.2012.687756
+
+- id: jaitner2026
+  kurz: Jaitner, Mutz, John, Reinke & Hilpisch (2026) – GUIDE
+  typ: Bericht
+  titel: Gesellschaftliche Bedeutung des Spitzen- und Leistungssports in Deutschland – Ergebnisse des Forschungsprojekts GUIDE
+  ort: BISp 2026; doi:10.4126/FRL01-006527679
+
+- id: seb-w9-jsm2026
+  kurz: JSM-Artikel zu SEB Welle 9 (2026)
+  typ: Paper
+  titel: Ecological sustainability practices in community sport organizations (Triple Bottom Line, Organizational Capacity)
+  ort: Journal of Sport Management 2026; doi:10.1123/jsm.2025-0058 – Autor:innen und Titel prüfen
+
+- id: katthage2022
+  kurz: Katthage (2022)
+  typ: Dissertation
+  titel: Nachhaltigkeit von bestehenden Sportfreianlagen
+  ort: TU München
+
+- id: klenk2019
+  kurz: Klenk et al. (2019)
+  typ: Review
+  titel: 'Social participation of people with disabilities in organized community sport: A systematic review'
+  ort: Zeitschrift prüfen
+
+- id: kroshus2021
+  kurz: Kroshus et al. (2021)
+  typ: Paper
+  titel: Socioeconomic status and parent perceptions about the costs and benefits of youth sport
+  ort: PLoS ONE; doi:10.1371/journal.pone.0258885
+
+- id: lindsey2019
+  kurz: Lindsey & Darby (2019)
+  typ: Paper
+  titel: 'Sport and the Sustainable Development Goals: Where is the policy coherence?'
+  ort: International Review for the Sociology of Sport 54(7), 793–812; doi:10.1177/1012690217752651
+
+- id: lindsey2008
+  kurz: Lindsey (2008)
+  typ: Paper
+  titel: Conceptualising sustainability in sports development
+  ort: Leisure Studies 27(3), 279–294; doi:10.1080/02614360802048886
+
+- id: mallen2011
+  kurz: Mallen, Stevens & Adams (2011)
+  typ: Review
+  titel: A Content Analysis of Environmental Sustainability Research in a Sport-Related Journal Sample
+  ort: Journal of Sport Management 25, 240–256
+
+- id: mccullough2020
+  kurz: McCullough, Orr & Kellison (2020)
+  typ: Paper
+  titel: 'Sport Ecology: Conceptualizing an Emerging Subdiscipline Within Sport Management'
+  ort: Journal of Sport Management 34, 509–520; doi:10.1123/jsm.2019-0294
+
+- id: moustakas2023
+  kurz: Moustakas & Wagner (2023)
+  typ: Review
+  titel: 'Conceptualisation and Measurement of Social Cohesion within the Sport and Physical Activity Context: A Scoping Review'
+  ort: Sports 11, 231 (2023); doi:10.3390/sports11120231
+
+- id: n-charta-bw
+  kurz: N!-Charta Sport Baden-Württemberg
+  typ: Managementsystem
+  titel: N!-Charta Sport
+  ort: Nachhaltigkeitsstrategie Baden-Württemberg
+
+- id: orlowski2019
+  kurz: Orlowski & Wicker (2019)
+  typ: Review
+  titel: 'Monetary valuation of non-market goods and services: A review of conceptual approaches and empirical applications in sports'
+  ort: European Sport Management Quarterly 19, 456–480
+
+- id: orr2019
+  kurz: Orr & Inoue (2019)
+  typ: Paper
+  titel: 'Sport versus climate: Introducing the climate vulnerability of sport organizations framework'
+  ort: Sport Management Review 22(4), 452–463; doi:10.1016/j.smr.2018.09.007
+
+- id: orr2022
+  kurz: Orr, Inoue, Seymour & Dingle (2022)
+  typ: Review
+  titel: 'Impacts of climate change on organized sport: A scoping review'
+  ort: WIREs Climate Change 13(3), e760; doi:10.1002/wcc.760
+
+- id: piller2024
+  kurz: Piller & Nagel (2024)
+  typ: Paper
+  titel: 'Environmental sustainability in sport federations: a Swiss case study of environmental policy genesis'
+  ort: German Journal of Exercise and Sport Research 54, 97–106; doi:10.1007/s12662-023-00906-6
+
+- id: potas
+  kurz: PotAS
+  typ: Datenbestand
+  titel: Potenzialanalysesystem für Spitzenverbände
+  ort: prüfen
+
+- id: preuss2012
+  kurz: Preuß, Alfs & Ahlert (2012)
+  typ: Buch
+  titel: Sport als Wirtschaftsbranche. Der Sportkonsum privater Haushalte in Deutschland
+  ort: Springer Gabler; doi:10.1007/978-3-658-00733-1
+
+- id: preuss2021
+  kurz: Preuss, an der Heiden, Alfs & Schubert (2021)
+  typ: Paper
+  titel: Active sport tourism consumption by German private households
+  ort: Current Issues in Sport Science 6, 003; doi:10.36950/2021ciss003
+
+- id: china-psr2022
+  kurz: PSR/DEA-Studie Leistungssport China (2022)
+  typ: Paper
+  titel: Research on Sustainable Development of Competitive Sports in China Based on PSR and DEA Model
+  ort: Frontiers in Psychology (2022); doi:10.3389/fpsyg.2022.925909 – Autor:innen prüfen
+
+- id: reuter2025
+  kurz: Reuter, Berger & Burstert (2025)
+  typ: Bericht
+  titel: BUNA – Vergleichende Analyse und Handlungsempfehlungen zur Förderung von Umweltschutz und einer Nachhaltigen Entwicklung im Breitensport
+  ort: LAG 21 NRW, Juli 2025; gefördert vom BMUKN (REFOPLAN, FKZ UM23160011)
+
+- id: kosten-review2025
+  kurz: Review zu Kosten des Vereinssports (2025)
+  typ: Review
+  titel: Costs of participating in and delivering community sport
+  ort: Frontiers in Sports and Active Living (2025); doi:10.3389/fspor.2025.1641527 – Autor:innen und Titel prüfen
+
+- id: roth2025
+  kurz: Roth & Jansen (2025)
+  typ: Buchkapitel
+  titel: 'Nachhaltigkeit und Sport, in: Jansen & Roth (Hrsg.), Nachhaltigkeit im Sport'
+  ort: Springer, S. 1–19
+
+- id: roth2012
+  kurz: Roth (2012)
+  typ: Bericht
+  titel: 'Beitrag in: Nachhaltigkeitsstrategien von Sportverbänden. Dokumentation des 19. Symposiums zur nachhaltigen Entwicklung des Sports'
+  ort: DOSB-Schriftenreihe Sport und Umwelt, Heft 31 (2012)
+
+- id: santini2021
+  kurz: Santini & Henderson (2021)
+  typ: Paper
+  titel: 'The winners and losers in the race to environmental sustainability: a ranking of Summer Olympic International Federation progress'
+  ort: Emerald Open Research 3:12 (2021); doi:10.35241/emeraldopenres.14195.1
+
+- id: scharfenkamp2024
+  kurz: Scharfenkamp, Wicker & Davies (2024)
+  typ: Paper
+  titel: 'Individuals with disabilities in grassroots football clubs: volunteering and social capital'
+  ort: German Journal of Exercise and Sport Research; doi:10.1007/s12662-024-01009-6
+
+- id: seb
+  kurz: SEB Wellen 7–9
+  typ: Datenbestand
+  titel: Vereins-, Vorstands-, Trainer-, Mitglieder- und Schiedsrichterbefragung
+  ort: Sportentwicklungsbericht, Wellen 7–9
+
+- id: seemuller2025
+  kurz: Seemüller & Reimers (2025)
+  typ: Paper
+  titel: 'Physical activity and sports behavior of children and adolescents with and without disabilities from Germany: results from the cross-sectional KiGGS wave 2 study'
+  ort: Zeitschrift prüfen
+
+- id: sport-positive
+  kurz: Sport Positive Leagues
+  typ: Index
+  titel: Sport Positive Leagues
+  ort: sportpositivesummit.com
+
+- id: china-sportindustrie2020
+  kurz: Sportindustrie und regionale Entwicklung China (2020)
+  typ: Paper
+  titel: Research on Coordination and Driving Factors of Sports Industry and Regional Sustainable Development
+  ort: Sustainability 12(3), 813; doi:10.3390/su12030813 – Autor:innen prüfen
+
+- id: sportscotland
+  kurz: sportscotland
+  typ: Managementsystem
+  titel: Sport and Climate Change Framework and Self-Assessment
+  ort: sportscotland.org.uk
+
+- id: sroi-review2024
+  kurz: SROI-Review (2024)
+  typ: Review
+  titel: Systematic review of Social Return on Investment applied to physical activity and sport
+  ort: Journal of Physical Activity and Health; doi:10.1123/jpah.2024-0174 – Autor:innen prüfen
+
+- id: ssk-cluster
+  kurz: SSK-Sportarten- und Clusterliste
+  typ: Datenbestand
+  titel: Sportarten und Sportartencluster des Sportsatellitenkontos
+  ort: sportsatellitenkonto.de (sportarten_sportcluster_fin-1.pdf)
+
+- id: thormann2021a
+  kurz: Thormann & Wicker (2021a)
+  typ: Paper
+  titel: Willingness-to-Pay for Environmental Measures in Non-Profit Sport Clubs
+  ort: Sustainability 13(5), 2841
+
+- id: thormann2021b
+  kurz: Thormann & Wicker (2021b)
+  typ: Paper
+  titel: Determinants of pro-environmental behavior among voluntary sport club members
+  ort: German Journal of Exercise and Sport Research 51(1), 29–38
+
+- id: walzel2018
+  kurz: Walzel, Robertson & Anagnostopoulos (2018)
+  typ: Review
+  titel: 'Corporate Social Responsibility in Professional Team Sports Organizations: An Integrative Review'
+  ort: Journal of Sport Management 32, 511–530; doi:10.1123/jsm.2017-0227
+
+- id: wicker2014
+  kurz: Wicker & Breuer (2014)
+  typ: Paper
+  titel: 'Examining the Financial Condition of Sport Governing Bodies: The Effects of Revenue Diversification and Organizational Success Factors'
+  ort: Voluntas 25(4), 929–948; doi:10.1007/s11266-013-9387-0
+
+- id: euro2024-evaluation
+  kurz: Wicker & Breuer (2024) – Evaluation UEFA EURO 2024
+  typ: Projekt
+  titel: Evaluationsstudie zur UEFA EURO 2024
+  ort: Universität Bielefeld und DSHS Köln, Bundesweiter Endbericht, November 2024
+
+- id: wicker2018
+  kurz: Wicker (2018)
+  typ: Paper
+  titel: 'The carbon footprint of active sport tourists: an empirical analysis of skiers and boarders'
+  ort: Journal of Sport & Tourism 22(2), 151–171
+
+- id: wicker2019
+  kurz: Wicker (2019)
+  typ: Paper
+  titel: The carbon footprint of active sport participants
+  ort: Sport Management Review 22(4), 513–526; doi:10.1016/j.smr.2018.07.001
+
+- id: wicker2013a
+  kurz: Wicker, Feiler & Breuer (2013)
+  typ: Paper
+  titel: Organizational Mission and Revenue Diversification among Non-profit Sports Clubs
+  ort: International Journal of Financial Studies 1(4), 119–136; doi:10.3390/ijfs1040119
+
+- id: wicker2013b
+  kurz: Wicker, Hallmann & Breuer (2013)
+  typ: Paper
+  titel: 'Analyzing the impact of sport infrastructure on sport participation using geo-coded data: Evidence from multi-level models'
+  ort: Sport Management Review 16(1), 54–67; doi:10.1016/j.smr.2012.05.001
+
+- id: wicker2015
+  kurz: Wicker, Longley & Breuer (2015)
+  typ: Paper
+  titel: Revenue Volatility in German Nonprofit Sports Clubs
+  ort: Nonprofit and Voluntary Sector Quarterly 44(1), 5–24; doi:10.1177/0899764013499072
+
+- id: winand2010
+  kurz: Winand, Zintz, Bayle & Robinson (2010)
+  typ: Paper
+  titel: 'Organizational performance of Olympic sport governing bodies: dealing with measurement and priorities'
+  ort: Managing Leisure 15(4), 279–307; doi:10.1080/13606719.2010.508672
+
+- id: zhang2022
+  kurz: Zhang, Wang & Shao (2022)
+  typ: Review
+  titel: 'Predictors of Persistent Participation in Youth Sport: A Systematic Review and Meta-Analysis'
+  ort: Frontiers in Psychology 13:871936

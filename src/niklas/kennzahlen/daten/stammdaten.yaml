@@ -1,0 +1,317 @@
+# Stammdaten des Kennzahlenkatalogs: Kategorien, Nutzergruppen, Datenquellen, Verbände.
+# Schlüssel werden in kennzahlen.yaml und sportarten.yaml referenziert.
+# weitere_ssk_sportarten: siehe Ende der Datei.
+# dosb_spitzenverbaende: Einteilung wie in der DOSB-Bestandserhebung 2025 (Kurznamen der Tabellen
+#   "Olympische Spitzenverbände" und "Nichtolympische Spitzenverbände").
+
+dimensionen:
+- Ökonomisch
+- Ökologisch
+- Sozial
+
+nutzergruppen:
+- BMI/BISp
+- Spitzenverbände
+- DOSB/LSB
+- Vereine
+- Kommunen
+
+datenquellen:
+# name: wird in kennzahlen.yaml unter "quellen" referenziert
+# status: vorhanden | zugang_klaeren | neu
+# annahmen: optional, Liste von Annahmen, die die Kennzahlen an den Datensatz stellen
+- name: SSK
+  titel: Sportsatellitenkonto
+  traeger: Im Auftrag von Bundeswirtschaftsministerium und BISp
+  rhythmus: unregelmäßig, mehrere Berichtsjahre
+  status: vorhanden
+  beschreibung: Ökonomische Kennzahlen der Sportwirtschaft (Wertschöpfung, Beschäftigung) in der Systematik der Volkswirtschaftlichen Gesamtrechnung; dazu eine Konsumerhebung der privaten Haushalte nach 71 Sportarten.
+- name: SEB
+  titel: Sportentwicklungsbericht
+  traeger: BISp, DOSB und Landessportbünde; Durchführung Deutsche Sporthochschule Köln
+  rhythmus: etwa alle zwei Jahre (Wellen 1–9)
+  status: zugang_klaeren
+  beschreibung: Bundesweite Online-Befragung von Sportvereinen zu Angebot, Mitgliedern, Finanzen, Personal, Anlagen und Problemen; in Welle 9 auch Fragen zu Nachhaltigkeit.
+  annahmen:
+  - Für Kennzahlen je Sportart enthält der SEB genug Vereine je Sportart, etwa mindestens 50 Einspartenvereine oder Vereine mit entsprechendem Angebot je Welle oder über mehrere Wellen zusammengefasst. Sportarten unter dieser Schwelle erhalten keine eigenen Werte.
+  - Die Angebotskategorien des SEB-Fragebogens lassen sich den SSK-Sportarten zuordnen.
+  - Beides ist noch nicht geprüft, weil die SEB-Daten derzeit nicht zur Verfügung stehen.
+- name: DOSB-Bestandserhebung
+  titel: Bestandserhebung des DOSB
+  traeger: Deutscher Olympischer Sportbund
+  rhythmus: jährlich, Stichtag 1. Januar
+  status: vorhanden
+  beschreibung: Mitgliedschaften in Sportvereinen nach Landessportbund und Spitzenverband, nach Alter und Geschlecht. Zählt Mitgliedschaften, nicht Personen.
+- name: DBS
+  titel: Mitgliedsdaten des Behindertensports
+  traeger: Deutscher Behindertensportverband
+  rhythmus: jährlich
+  status: zugang_klaeren
+  beschreibung: Mitglieder im Behinderten- und Rehabilitationssport, nach Fachbereichen. Gliederung und Zugang sind noch zu klären.
+- name: RKI
+  titel: Gesundheitssurveys des Robert Koch-Instituts
+  traeger: Robert Koch-Institut
+  rhythmus: regelmäßige Befragungswellen
+  status: vorhanden
+  beschreibung: Repräsentative Befragungen zur Gesundheit der Bevölkerung (u. a. GEDA, für Kinder KiGGS), darin körperliche Aktivität und Erreichen der Bewegungsempfehlung.
+- name: DWD
+  titel: Klimadaten des Deutschen Wetterdienstes
+  traeger: Deutscher Wetterdienst
+  rhythmus: laufend; Klimaprojektionen
+  status: vorhanden
+  beschreibung: Beobachtete und projizierte Klimakenngrößen wie Hitzetage, Starkregen und Schneetage, frei verfügbar über das Climate Data Center.
+- name: Eurostat
+  titel: Sportstatistiken von Eurostat
+  traeger: Statistisches Amt der EU
+  rhythmus: jährlich
+  status: vorhanden
+  beschreibung: Europäisch vergleichbare Kennzahlen zum Sport, u. a. Beschäftigung im Sport aus der Arbeitskräfteerhebung.
+- name: Verbandsmeldung
+  titel: Einheitliche Meldung der Spitzenverbände
+  traeger: Spitzenverbände, z. B. über die Zielvereinbarungen mit DOSB und BMI
+  rhythmus: jährlich (vorgeschlagen)
+  status: neu
+  beschreibung: Gibt es noch nicht. Wenige Pflichtangaben je Spitzenverband, etwa Einnahmenstruktur, Treibhausgasbilanz und Frauenanteil im Präsidium, angedockt an bestehende Meldewege.
+- name: SDS-Projekt
+  titel: Datengrundlage zu Sportstätten und Flächen
+  traeger: zu klären
+  rhythmus: zu klären
+  status: zugang_klaeren
+  beschreibung: Grundlage für Flächen- und Anlagenbedarf je Sportart (Normflächen, Anlagenbestand). Bezeichnung, Träger und Zugang sind noch zu klären.
+- name: Neue Stichprobe
+  titel: Befragung aktiver Sporttreibender zu Mobilität und Ausrüstung
+  traeger: neu aufzusetzen
+  rhythmus: etwa alle vier Jahre (vorgeschlagen)
+  status: neu
+  beschreibung: Gibt es noch nicht. Erfasst Wege zu Training und Wettkampf, Verkehrsmittel, Sportreisen und Ausrüstung je Sportart, als Grundlage für CO₂ je Aktivem (Vorbild Wicker 2019).
+- name: GUIDE-Survey
+  titel: Bevölkerungsbefragung GUIDE
+  traeger: BISp-Projekt (Jaitner et al. 2026)
+  rhythmus: einmalig, Wiederholung nötig
+  status: neu
+  beschreibung: Befragung zur gesellschaftlichen Bedeutung des Spitzensports, u. a. Zustimmung zur Förderung und Vorbildwirkung. Für eine Zeitreihe müsste sie regelmäßig wiederholt werden.
+- name: MiD
+  titel: Mobilität in Deutschland
+  traeger: Im Auftrag des Bundesverkehrsministeriums (infas, DLR u. a.)
+  rhythmus: mehrjährig (zuletzt 2023/24)
+  status: vorhanden
+  beschreibung: Große Haushaltsbefragung zum Alltagsverkehr mit Wegezweck, Verkehrsmittel und Weglänge. Grundlage für Wege zu Training und Wettkampf; ob Sportwege getrennt ausgewiesen sind, ist zu prüfen. Nicht nach Sportart.
+- name: UBA
+  titel: Emissionsfaktoren des Umweltbundesamts
+  traeger: Umweltbundesamt
+  rhythmus: regelmäßig aktualisiert
+  status: vorhanden
+  beschreibung: Treibhausgasemissionen je Personenkilometer und Verkehrsmittel (u. a. aus dem Modell TREMOD). Macht aus Wegen und Reisen CO₂-Werte.
+- name: BBSR
+  titel: Vergleichswerte für den Energieverbrauch von Nichtwohngebäuden
+  traeger: Bundesinstitut für Bau-, Stadt- und Raumforschung
+  rhythmus: bei Fortschreibung der Bekanntmachung
+  status: vorhanden
+  beschreibung: Typische Wärme- und Stromverbräuche je Quadratmeter für Gebäudearten, darunter Sporthallen und Hallenbäder. Grundlage, um Anlagenbedarf in Energie umzurechnen.
+- name: SOEP
+  titel: Sozio-oekonomisches Panel
+  traeger: DIW Berlin
+  rhythmus: jährlich, Panel seit 1984
+  status: zugang_klaeren
+  beschreibung: Wiederholte Befragung derselben Haushalte und Personen, mit Einkommen und Fragen zur Sportaktivität. Erlaubt Auswertungen von Sport nach Einkommen und im Lebensverlauf. Datenzugang über Nutzungsvertrag.
+- name: ZiviZ-Survey
+  titel: ZiviZ-Survey
+  traeger: ZiviZ im Stifterverband
+  rhythmus: etwa alle fünf bis sechs Jahre (2012, 2017, 2023)
+  status: vorhanden
+  beschreibung: Repräsentative Befragung zivilgesellschaftlicher Organisationen, mit Sonderauswertung für Sportvereine (2023). Zweite Quelle neben dem SEB, etwa zu Finanzierungsmix und Ehrenamt.
+- name: MoMo
+  titel: Motorik-Modul-Längsschnittstudie
+  traeger: Karlsruher Institut für Technologie, Modul der KiGGS-Studie des RKI
+  rhythmus: Wellen 2003–06, 2009–12, 2014–17, 2018–20
+  status: zugang_klaeren
+  beschreibung: Motorik und körperlich-sportliche Aktivität von Kindern und Jugendlichen, teils dieselben Personen über mehrere Wellen. Ergänzt S6 für junge Menschen und erlaubt echte Verläufe statt Kohortenvergleich beim Drop-out.
+- name: DOSB-Gleichstellungsbericht
+  titel: Gleichstellungsbericht des DOSB
+  traeger: Deutscher Olympischer Sportbund
+  rhythmus: jährlich
+  status: vorhanden
+  beschreibung: Frauenanteile in Präsidien, Gremien und Geschäftsstellen der DOSB-Mitgliedsorganisationen, auf Basis einer Abfrage bei den Verbänden.
+- name: BA-Statistik BuT
+  titel: Statistik zu Bildung und Teilhabe
+  traeger: Statistik der Bundesagentur für Arbeit
+  rhythmus: laufend
+  status: vorhanden
+  beschreibung: Inanspruchnahme der Leistungen aus dem Bildungs- und Teilhabepaket, darunter der monatliche Teilhabebetrag, der z. B. für Vereinsbeiträge genutzt werden kann. Zeigt, ob Teilhabeförderung ankommt.
+- name: Destatis
+  titel: Amtliche Statistik des Statistischen Bundesamts
+  traeger: Statistisches Bundesamt
+  rhythmus: jährlich bzw. je nach Statistik
+  status: vorhanden
+  beschreibung: Mehrere amtliche Statistiken als Bezugsgrößen, u. a. Volkswirtschaftliche Gesamtrechnungen (Wertschöpfung), Bevölkerungsfortschreibung (Alter, Geschlecht), Krankheitskostenrechnung, Schwerbehindertenstatistik und Umweltökonomische Gesamtrechnungen (Emissionen je Gütergruppe).
+
+indikatortypen:
+  Kontext: Rahmenbedingung, die der Sport kaum beeinflusst; erklärt die übrigen Kennzahlen
+  Input: eingesetzte Ressourcen (Geld, Flächen, Infrastruktur)
+  Prozess: Strukturen und Maßnahmen, die Organisationen umsetzen
+  Output: unmittelbares Ergebnis, etwa wer erreicht wird
+  Outcome: Veränderung bei Menschen, Umwelt oder Organisationen
+
+qualitaet:
+  A: gemessen, amtlich oder Register
+  B: faktische Selbstauskunft
+  C: Einschätzung oder Zustimmung
+  M: modelliert aus mehreren Quellen
+
+verfuegbarkeit:
+  sofort:
+    label: Heute berechenbar
+    detail: aus vorhandenen Daten
+  melde:
+    label: Kleine Ergänzung
+    detail: bestehender Meldewege
+  pilot:
+    label: Pilot nötig
+    detail: neue Stichprobe oder Modell
+
+sportartbezug:
+  ssk: direkt nach SSK-Sportart
+  verband: über den DOSB-Spitzenverband
+  merkmale: modelliert über Merkmalsprofil
+  vereine: über Vereine (SEB)
+  national: nur national
+
+ebenen:
+  sportart:
+    label: Sportart
+    detail: Werte für genau diese Sportart
+  verband:
+    label: Spitzenverband gesamt
+    detail: Verband deckt weitere Sportarten mit ab
+  modelliert:
+    label: Modelliert
+    detail: aus einem Merkmalsprofil, das noch festzulegen ist
+  offen:
+    label: Über Vereine, unter Vorbehalt
+    detail: setzt genug Vereine der Sportart im SEB voraus (siehe Annahme beim SEB)
+  keine:
+    label: Nicht verfügbar
+    detail: kein eigener Spitzenverband
+  national:
+    label: Nur national
+    detail: Kontextkennzahl ohne Sportartbezug
+
+steuerung:
+  outcome:
+    titel: Wirkung messen
+    text: Wenige Wirkungskennzahlen, regelmäßig und unabhängig erhoben, meist über eine nationale Befragung, die Staat und Sport gemeinsam nutzen.
+  prozess:
+    titel: Anforderungen an Geförderte
+    text: Geförderte Verbände weisen Pläne, Strukturen und wenige Kennzahlen nach, oft gestaffelt nach Fördersumme und teils als Förderbedingung.
+  wert:
+    titel: Wert in Geld
+    text: Eine monetarisierte Kennzahl für die politische Begründung der Sportförderung, nicht zur Steuerung einzelner Verbände.
+
+datenquellen_status:
+  vorhanden: vorhanden
+  zugang_klaeren: Zugang klären
+  neu: neu zu erheben
+
+stufen:
+  keine: keine
+  gering: gering
+  mittel: mittel
+  hoch: hoch
+
+zwecke:
+  entscheidung: Entscheidung
+  begruendung: Begründung
+  beobachtung: Beobachtung
+
+olympisch:
+  sommer: olympisch (Sommer, LA 2028)
+  winter: olympisch (Winter, Milano Cortina 2026)
+  teilweise: teilweise olympisch
+  nein: nicht olympisch
+
+paralympisch:
+  ja: paralympisch
+  teilweise: teilweise paralympisch
+  nein: nicht paralympisch
+
+dosb_spitzenverbaende:
+  olympisch:
+  - American Football
+  - Alpenverein
+  - Badminton
+  - Base-/Softball
+  - Basketball
+  - Bob&Schlitten
+  - Boxsport
+  - Cricket
+  - Curling
+  - Eishockey
+  - Eislaufen
+  - Eisschnelllauf
+  - Fechten
+  - Fußball
+  - Gewichtheben
+  - Golf
+  - Handball
+  - Hockey
+  - Judo
+  - Kanu
+  - Lacrosse
+  - Leichtathletik
+  - Mod. Fünfkampf
+  - Radsport
+  - Reiten
+  - Ringen
+  - Rollsport
+  - Rudern
+  - Rugby
+  - Schützen
+  - Schwimmen
+  - Segeln
+  - Ski
+  - Snowboard
+  - Squash
+  - Taekwondo
+  - Tennis
+  - Tischtennis
+  - Triathlon
+  - Turnen
+  - Volleyball
+  - Wellenreiten
+  nichtolympisch:
+  - Aero
+  - Behindertensport
+  - Billard
+  - Boccia, Boule
+  - Cheerleading
+  - Dart
+  - Eisstockschießen
+  - Floorball
+  - Frisbee
+  - Gehörlosensport
+  - Ju-Jutsu
+  - Karate
+  - Kegeln
+  - Kickboxen
+  - Kraftdreikampf
+  - DLRG
+  - Minigolf
+  - Motorsportbund
+  - Motoryacht
+  - Rasenkraftsport
+  - Schach
+  - Skibob
+  - Special Olympics
+  - Sportakrobatik
+  - Sporttauchen
+  - Tanzen
+  - Wasserski
+
+# Weitere SSK-Sportarten, die ein Spitzenverband abdeckt, die aber nicht in sportarten.yaml stehen
+# (nicht olympisch/paralympisch). Wichtig für die Frage, ob Verbandszahlen nur für eine Sportart gelten.
+weitere_ssk_sportarten:
+  Alpenverein:
+  - Bergsteigen
+  Rollsport:
+  - Inlineskaten
+  - Rollschuhsport

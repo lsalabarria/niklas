@@ -26,8 +26,13 @@
     "titel": "Sportentwicklungsbericht",
     "traeger": "BISp, DOSB und Landessportbünde; Durchführung Deutsche Sporthochschule Köln",
     "rhythmus": "etwa alle zwei Jahre (Wellen 1–9)",
-    "status": "vorhanden",
-    "beschreibung": "Bundesweite Online-Befragung von Sportvereinen zu Angebot, Mitgliedern, Finanzen, Personal, Anlagen und Problemen; in Welle 9 auch Fragen zu Nachhaltigkeit."
+    "status": "zugang_klaeren",
+    "beschreibung": "Bundesweite Online-Befragung von Sportvereinen zu Angebot, Mitgliedern, Finanzen, Personal, Anlagen und Problemen; in Welle 9 auch Fragen zu Nachhaltigkeit.",
+    "annahmen": [
+     "Für Kennzahlen je Sportart enthält der SEB genug Vereine je Sportart, etwa mindestens 50 Einspartenvereine oder Vereine mit entsprechendem Angebot je Welle oder über mehrere Wellen zusammengefasst. Sportarten unter dieser Schwelle erhalten keine eigenen Werte.",
+     "Die Angebotskategorien des SEB-Fragebogens lassen sich den SSK-Sportarten zuordnen.",
+     "Beides ist noch nicht geprüft, weil die SEB-Daten derzeit nicht zur Verfügung stehen."
+    ]
    },
    {
     "name": "DOSB-Bestandserhebung",
@@ -164,14 +169,23 @@
     "rhythmus": "laufend",
     "status": "vorhanden",
     "beschreibung": "Inanspruchnahme der Leistungen aus dem Bildungs- und Teilhabepaket, darunter der monatliche Teilhabebetrag, der z. B. für Vereinsbeiträge genutzt werden kann. Zeigt, ob Teilhabeförderung ankommt."
+   },
+   {
+    "name": "Destatis",
+    "titel": "Amtliche Statistik des Statistischen Bundesamts",
+    "traeger": "Statistisches Bundesamt",
+    "rhythmus": "jährlich bzw. je nach Statistik",
+    "status": "vorhanden",
+    "beschreibung": "Mehrere amtliche Statistiken als Bezugsgrößen, u. a. Volkswirtschaftliche Gesamtrechnungen (Wertschöpfung), Bevölkerungsfortschreibung (Alter, Geschlecht), Krankheitskostenrechnung, Schwerbehindertenstatistik und Umweltökonomische Gesamtrechnungen (Emissionen je Gütergruppe)."
    }
   ],
-  "indikatortypen": [
-   "Input",
-   "Prozess",
-   "Output",
-   "Outcome"
-  ],
+  "indikatortypen": {
+   "Kontext": "Rahmenbedingung, die der Sport kaum beeinflusst; erklärt die übrigen Kennzahlen",
+   "Input": "eingesetzte Ressourcen (Geld, Flächen, Infrastruktur)",
+   "Prozess": "Strukturen und Maßnahmen, die Organisationen umsetzen",
+   "Output": "unmittelbares Ergebnis, etwa wer erreicht wird",
+   "Outcome": "Veränderung bei Menschen, Umwelt oder Organisationen"
+  },
   "qualitaet": {
    "A": "gemessen, amtlich oder Register",
    "B": "faktische Selbstauskunft",
@@ -213,12 +227,8 @@
     "detail": "aus einem Merkmalsprofil, das noch festzulegen ist"
    },
    "offen": {
-    "label": "Fallzahl offen",
-    "detail": "Vereine der Sportart im SEB noch nicht ausgezählt"
-   },
-   "zu_wenig": {
-    "label": "Zu wenige Vereine",
-    "detail": "keine eigenen Werte aus dem SEB"
+    "label": "Über Vereine, unter Vorbehalt",
+    "detail": "setzt genug Vereine der Sportart im SEB voraus (siehe Annahme beim SEB)"
    },
    "keine": {
     "label": "Nicht verfügbar",
@@ -231,22 +241,28 @@
   },
   "steuerung": {
    "outcome": {
-    "titel": "Outcome-Kennzahlen aus Befragungen",
-    "text": "Wenige Wirkungskennzahlen, regelmäßig erhoben. England misst Beteiligung mit dem Active Lives Survey; die Niederlande begleiten den Sportpakt mit festen Langfrist-Indikatoren."
+    "titel": "Wirkung messen",
+    "text": "Wenige Wirkungskennzahlen, regelmäßig und unabhängig erhoben, meist über eine nationale Befragung, die Staat und Sport gemeinsam nutzen."
    },
    "prozess": {
-    "titel": "Prozessanforderungen an Geförderte",
-    "text": "Geförderte Organisationen weisen Pläne und wenige Kennzahlen nach. UK Sport und Sport England knüpfen Förderung an Nachhaltigkeits-Aktionspläne und einen Governance-Code, gestaffelt nach Fördersumme."
+    "titel": "Anforderungen an Geförderte",
+    "text": "Geförderte Verbände weisen Pläne, Strukturen und wenige Kennzahlen nach, oft gestaffelt nach Fördersumme und teils als Förderbedingung."
    },
    "wert": {
     "titel": "Wert in Geld",
-    "text": "Eine monetarisierte Kennzahl für die politische Argumentation. Sport England beziffert den sozialen Wert des Breitensports jährlich."
+    "text": "Eine monetarisierte Kennzahl für die politische Begründung der Sportförderung, nicht zur Steuerung einzelner Verbände."
    }
   },
   "zwecke": {
    "entscheidung": "Entscheidung",
    "begruendung": "Begründung",
    "beobachtung": "Beobachtung"
+  },
+  "stufen": {
+   "keine": "keine",
+   "gering": "gering",
+   "mittel": "mittel",
+   "hoch": "hoch"
   },
   "olympisch": {
    "sommer": "olympisch (Sommer, LA 2028)",
@@ -338,6 +354,15 @@
    "vorhanden": "vorhanden",
    "zugang_klaeren": "Zugang klären",
    "neu": "neu zu erheben"
+  },
+  "weitere_ssk_sportarten": {
+   "Alpenverein": [
+    "Bergsteigen"
+   ],
+   "Rollsport": [
+    "Inlineskaten",
+    "Rollschuhsport"
+   ]
   }
  },
  "kennzahlen": [
@@ -346,12 +371,17 @@
    "name": "Sportbezogene Bruttowertschöpfung",
    "dimension": "Ökonomisch",
    "definition": "Bruttowertschöpfung der Sportwirtschaft und ihr Anteil an der gesamten Wertschöpfung.",
+   "einheit": "Mrd. € pro Jahr und Anteil an der gesamten Bruttowertschöpfung in %",
    "typ": "Output",
    "qualitaet": "M",
    "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Amtliche Statistik, niemand liefert zusätzlich Daten.",
+   "aufbau": "gering",
+   "aufbau_text": "Werte aus dem Sportsatellitenkonto übernehmen.",
    "quellen": [
-    "SSK"
+    "SSK",
+    "Destatis"
    ],
    "sdg": "SDG 8",
    "literatur": [
@@ -382,10 +412,14 @@
    "name": "Beschäftigung im Sport",
    "dimension": "Ökonomisch",
    "definition": "Anteil der Erwerbstätigen in der Sportwirtschaft an allen Erwerbstätigen, im EU-Vergleich.",
-   "typ": "Output",
+   "einheit": "Anteil der Erwerbstätigen im Sport an allen Erwerbstätigen in %",
+   "typ": "Kontext",
    "qualitaet": "A",
    "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Amtliche Statistik.",
+   "aufbau": "gering",
+   "aufbau_text": "Werte aus SSK und Eurostat übernehmen.",
    "quellen": [
     "SSK",
     "Eurostat"
@@ -420,10 +454,14 @@
    "name": "Sportkonsum je Sportart",
    "dimension": "Ökonomisch",
    "definition": "Ausgaben der privaten Haushalte für eine Sportart insgesamt (Marktvolumen) und ihre Zusammensetzung: Ausrüstung, Beiträge, Kurse, Sportreisen.",
+   "einheit": "Mio. € pro Jahr je Sportart; dazu € pro aktiver Person und Jahr",
    "typ": "Output",
    "qualitaet": "B",
    "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Vorhandene Konsumerhebung.",
+   "aufbau": "mittel",
+   "aufbau_text": "Auswertung je Sportart vorhanden; für aktuelle Werte ist eine neue Konsumerhebung nötig.",
    "quellen": [
     "SSK"
    ],
@@ -458,10 +496,14 @@
    "name": "Finanzielle Resilienz der Vereine",
    "dimension": "Ökonomisch",
    "definition": "Diversifizierung der Einnahmen (Konzentrationsindex) und Anteil der Vereine mit existenziellem Finanzproblem, je Sportart über Einspartenvereine.",
+   "einheit": "Diversifizierungsindex 0–1 und Anteil der Vereine mit existenziellem Finanzproblem in %, jeweils gewichtet nach Mitgliederzahl",
    "typ": "Outcome",
    "qualitaet": "B",
    "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Vorhandene SEB-Fragen.",
+   "aufbau": "gering",
+   "aufbau_text": "Auswertung der SEB-Daten je Sportart, sobald Zugang besteht.",
    "quellen": [
     "SEB",
     "ZiviZ-Survey"
@@ -497,10 +539,14 @@
    "name": "Förderabhängigkeit der Spitzenverbände",
    "dimension": "Ökonomisch",
    "definition": "Anteil öffentlicher Mittel an den Gesamteinnahmen eines Spitzenverbands und Streuung der übrigen Einnahmequellen.",
+   "einheit": "Anteil öffentlicher Mittel an den Gesamterträgen in %, je Spitzenverband",
    "typ": "Input",
    "qualitaet": "A",
    "verfuegbarkeit": "melde",
-   "aufwand": "gering (Verbände)",
+   "belastung": "gering",
+   "belastung_text": "Spitzenverbände melden Angaben aus ihrem Jahresabschluss.",
+   "aufbau": "mittel",
+   "aufbau_text": "Einheitliche Meldung einführen, z. B. über die Zielvereinbarungen.",
    "quellen": [
     "Verbandsmeldung"
    ],
@@ -534,13 +580,18 @@
    "name": "Vermiedene Gesundheitskosten",
    "dimension": "Ökonomisch",
    "definition": "Der Gesundheitsnutzen aus S6 in Geld: zusätzliche gesundheitswirksam aktive Personen durch den Vereinssport × vermiedene Krankheitskosten je Person (SROI-Logik).",
+   "einheit": "Mio. € pro Jahr, als Bandbreite",
    "typ": "Outcome",
    "qualitaet": "M",
    "verfuegbarkeit": "pilot",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Berechnung aus vorhandenen Daten.",
+   "aufbau": "hoch",
+   "aufbau_text": "Modell mit Effektgrößen und Krankheitskosten entwickeln und absichern.",
    "quellen": [
     "DOSB-Bestandserhebung",
-    "RKI"
+    "RKI",
+    "Destatis"
    ],
    "sdg": "SDG 3",
    "literatur": [
@@ -567,16 +618,21 @@
    "name": "CO₂ je Aktivem und Sportart",
    "dimension": "Ökologisch",
    "definition": "Jährliche Emissionen je aktiver Person aus Wegen zu Training und Wettkampf, Sportreisen und Ausrüstung, je Sportart.",
+   "einheit": "kg CO₂-Äquivalente pro aktiver Person und Jahr",
    "typ": "Outcome",
    "qualitaet": "M",
    "verfuegbarkeit": "pilot",
-   "aufwand": "keiner",
+   "belastung": "gering",
+   "belastung_text": "Befragte einer Stichprobe aktiver Sporttreibender; Vereine nicht betroffen.",
+   "aufbau": "hoch",
+   "aufbau_text": "Neue Erhebung konzipieren und durchführen, Hochrechnungsmodell je Sportart bauen.",
    "quellen": [
     "Neue Stichprobe",
     "DOSB-Bestandserhebung",
     "SSK",
     "MiD",
-    "UBA"
+    "UBA",
+    "Destatis"
    ],
    "sdg": "SDG 13",
    "literatur": [
@@ -609,12 +665,18 @@
    "name": "Umweltbilanz und -plan der Spitzenverbände",
    "dimension": "Ökologisch",
    "definition": "Liegt eine Treibhausgasbilanz (mindestens Energie und Reisen) und ein Umweltplan mit Zielen vor? Wenn ja: Emissionen je Mitglied.",
+   "einheit": "Anteil der Spitzenverbände mit Bilanz und Plan in %; t CO₂-Äquivalente pro 1.000 Mitgliedschaften und Jahr",
    "typ": "Prozess",
    "qualitaet": "B",
    "verfuegbarkeit": "melde",
-   "aufwand": "mittel (Verbände)",
+   "belastung": "mittel",
+   "belastung_text": "Spitzenverbände erstellen eine Treibhausgasbilanz und einen Umweltplan.",
+   "aufbau": "mittel",
+   "aufbau_text": "Bilanzierungsstandard und Meldeweg festlegen, kleine Verbände unterstützen.",
    "quellen": [
-    "Verbandsmeldung"
+    "Verbandsmeldung",
+    "UBA",
+    "DOSB-Bestandserhebung"
    ],
    "sdg": "SDG 12, 13",
    "literatur": [
@@ -647,10 +709,14 @@
    "name": "Flächen- und Infrastrukturintensität",
    "dimension": "Ökologisch",
    "definition": "Normflächen- und Anlagenbedarf je 1.000 Aktive einer Sportart; Anteil der Ausübung, die an Anlagen gebunden ist.",
+   "einheit": "m² Sportfläche und kWh Energie pro aktiver Person und Jahr",
    "typ": "Input",
    "qualitaet": "M",
    "verfuegbarkeit": "pilot",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Berechnung aus vorhandenen Daten.",
+   "aufbau": "hoch",
+   "aufbau_text": "Datengrundlage zu Flächen und Anlagen klären, Modell für Flächen- und Energiebedarf je Sportart bauen.",
    "quellen": [
     "SDS-Projekt",
     "DOSB-Bestandserhebung",
@@ -685,13 +751,19 @@
    "id": "E4",
    "name": "Klimaexposition je Sportart",
    "dimension": "Ökologisch",
-   "definition": "Wetter- und Outdoorabhängigkeit einer Sportart, verknüpft mit Hitzetagen, Starkregen und Schneetagen heute und in Klimaprojektionen.",
-   "typ": "Input",
-   "qualitaet": "A",
-   "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "definition": "Wie oft eine Sportart in ihrer Saison durch das Klima eingeschränkt ist, heute und in Klimaprojektionen. Draußen über Hitze, Starkregen und Schneemangel, in Hallen und Bädern über Überhitzung bei fehlendem Wärmeschutz.",
+   "einheit": "Anteil der Saisontage mit klimatischer Einschränkung in %, heute und für 2050",
+   "typ": "Kontext",
+   "qualitaet": "M",
+   "verfuegbarkeit": "pilot",
+   "belastung": "keine",
+   "belastung_text": "Berechnung aus vorhandenen Daten.",
+   "aufbau": "mittel",
+   "aufbau_text": "Merkmalsprofil (Saison, Anteil draußen, Schwellenwerte) festlegen, Wärmeschutz der Hallen erheben oder schätzen und mit DWD-Daten verknüpfen.",
    "quellen": [
-    "DWD"
+    "DWD",
+    "DOSB-Bestandserhebung",
+    "SDS-Projekt"
    ],
    "sdg": "SDG 13.1",
    "literatur": [
@@ -699,9 +771,9 @@
     "orr2022",
     "bisp-roadmap2025"
    ],
-   "grenze": "Klassifikation der Sportarten nach Exposition muss einmalig festgelegt werden.",
+   "grenze": "Die Klimadaten sind amtlich, der Wert je Sportart entsteht aber erst mit einem Merkmalsprofil (Saison, Anteil draußen, Schwellenwerte) und Angaben zum Wärmeschutz der Hallen, die noch festzulegen sind.",
    "sportartbezug": "merkmale",
-   "sportartbezug_text": "Setting und Wetterabhängigkeit aus dem Merkmalsprofil × DWD-Klimadaten.",
+   "sportartbezug_text": "Saison, Anteil draußen und Schwellenwerte aus dem Merkmalsprofil × DWD-Klimadaten; in Hallen zusätzlich der Wärmeschutz der Gebäude.",
    "nutzung": [
     {
      "gruppe": "Spitzenverbände",
@@ -724,10 +796,14 @@
    "name": "Anpassungsmaßnahmen der Vereine",
    "dimension": "Ökologisch",
    "definition": "Anteil der Vereine mit Maßnahmen gegen Hitze und Extremwetter: Hitzeplan, verlegte Trainingszeiten, Beschattung, Trinkwasser.",
+   "einheit": "Anteil der Vereine mit mindestens einer Anpassungsmaßnahme in %, gewichtet nach Mitgliederzahl",
    "typ": "Prozess",
    "qualitaet": "B",
    "verfuegbarkeit": "melde",
-   "aufwand": "gering (SEB-Frage)",
+   "belastung": "gering",
+   "belastung_text": "Vereine beantworten eine zusätzliche Frage im SEB.",
+   "aufbau": "gering",
+   "aufbau_text": "Frage im SEB-Fragebogen ergänzen.",
    "quellen": [
     "SEB"
    ],
@@ -760,10 +836,14 @@
    "name": "Umweltmaßnahmen der Vereine",
    "dimension": "Ökologisch",
    "definition": "Anteil der Vereine, die in den letzten drei Jahren konkrete Maßnahmen umgesetzt haben: Ökostrom, LED, PV, Mehrweg, organisierte Fahrgemeinschaften.",
+   "einheit": "Durchschnittliche Zahl umgesetzter Maßnahmen (0–5) je Verein, gewichtet nach Mitgliederzahl",
    "typ": "Prozess",
    "qualitaet": "B",
    "verfuegbarkeit": "melde",
-   "aufwand": "gering (SEB-Frage)",
+   "belastung": "gering",
+   "belastung_text": "Vereine beantworten umformulierte Faktenfragen im SEB statt Zustimmungsfragen.",
+   "aufbau": "gering",
+   "aufbau_text": "Bestehende SEB-Fragen umformulieren.",
    "quellen": [
     "SEB"
    ],
@@ -799,12 +879,17 @@
    "name": "Kinder, Frauen und Ältere je Sportart",
    "dimension": "Sozial",
    "definition": "Anteile von Kindern und Jugendlichen, Frauen und Mädchen sowie Menschen über 60 an den Mitgliedschaften je Spitzenverband.",
+   "einheit": "Anteil an den Mitgliedschaften in % (bis 18 Jahre, weiblich, ab 61 Jahre)",
    "typ": "Output",
    "qualitaet": "A",
    "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Vorhandene Bestandserhebung.",
+   "aufbau": "gering",
+   "aufbau_text": "Auswertung der Bestandserhebung je Spitzenverband.",
    "quellen": [
-    "DOSB-Bestandserhebung"
+    "DOSB-Bestandserhebung",
+    "Destatis"
    ],
    "sdg": "SDG 3, 5",
    "literatur": [
@@ -836,13 +921,18 @@
    "name": "Drop-out im Jugendalter",
    "dimension": "Sozial",
    "definition": "Rückgang der Mitgliedschaften zwischen den Altersgruppen 15–18 und 19–26 Jahre je Spitzenverband und Geschlecht, im Zeitverlauf.",
+   "einheit": "Rückgang des Organisationsgrads von 15–18 zu 19–26 Jahren in %, nach Geschlecht",
    "typ": "Outcome",
    "qualitaet": "A",
    "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Vorhandene Bestandserhebung.",
+   "aufbau": "gering",
+   "aufbau_text": "Kohortenvergleich aus der Bestandserhebung berechnen.",
    "quellen": [
     "DOSB-Bestandserhebung",
-    "MoMo"
+    "MoMo",
+    "Destatis"
    ],
    "sdg": "SDG 3",
    "literatur": [
@@ -875,10 +965,14 @@
    "name": "Kosten der Ausübung",
    "dimension": "Sozial",
    "definition": "Typische jährliche Kosten für eine aktive Person einer Sportart (Beitrag, Ausrüstung, Reisen) im Verhältnis zum verfügbaren Einkommen des unteren Fünftels der Haushalte.",
+   "einheit": "€ pro aktiver Person und Jahr sowie in % des verfügbaren Einkommens im unteren Einkommensfünftel",
    "typ": "Input",
    "qualitaet": "B",
    "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Vorhandene Daten.",
+   "aufbau": "mittel",
+   "aufbau_text": "SSK-Konsumdaten, SEB-Beiträge und Einkommensdaten zusammenführen.",
    "quellen": [
     "SSK",
     "SEB",
@@ -916,13 +1010,18 @@
    "name": "Inklusion",
    "dimension": "Sozial",
    "definition": "Mitglieder im Behindertensport je Sportart und Anteil der Vereine mit inklusiven Angeboten.",
+   "einheit": "Mitgliedschaften im Behindertensport je 1.000 Menschen mit Behinderung; Anteil inklusiver Vereine in %, gewichtet nach Mitgliederzahl",
    "typ": "Output",
    "qualitaet": "B",
    "verfuegbarkeit": "melde",
-   "aufwand": "keiner",
+   "belastung": "gering",
+   "belastung_text": "DBS stellt vorhandene Mitgliedsdaten bereit.",
+   "aufbau": "mittel",
+   "aufbau_text": "DBS-Daten erschließen und den Sportarten zuordnen.",
    "quellen": [
     "DBS",
-    "SEB"
+    "SEB",
+    "Destatis"
    ],
    "sdg": "SDG 10",
    "literatur": [
@@ -955,10 +1054,14 @@
    "name": "Frauen in Führung",
    "dimension": "Sozial",
    "definition": "Frauenanteil in Vorständen von Vereinen und im Präsidium der Spitzenverbände.",
+   "einheit": "Frauenanteil in Vereinsvorständen und Verbandspräsidien in %",
    "typ": "Prozess",
    "qualitaet": "B",
    "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Vorhandene Daten aus SEB und Gleichstellungsbericht.",
+   "aufbau": "gering",
+   "aufbau_text": "Werte aus SEB und Gleichstellungsbericht zusammenstellen.",
    "quellen": [
     "SEB",
     "DOSB-Bestandserhebung",
@@ -993,10 +1096,14 @@
    "name": "Gesundheitswirksame Aktivität",
    "dimension": "Sozial",
    "definition": "Anteil der Erwachsenen, die die WHO-Bewegungsempfehlung erreichen, getrennt nach Vereinsmitgliedern und Nichtmitgliedern (in Prozent).",
+   "einheit": "Unterschied im Anteil, der die WHO-Bewegungsempfehlung erreicht, in Prozentpunkten (Mitglieder gegenüber Nichtmitgliedern)",
    "typ": "Outcome",
    "qualitaet": "B",
    "verfuegbarkeit": "sofort",
-   "aufwand": "keiner",
+   "belastung": "keine",
+   "belastung_text": "Vorhandene Gesundheitssurveys.",
+   "aufbau": "gering",
+   "aufbau_text": "Auswertung nach Vereinsmitgliedschaft, wo die Surveys sie erfassen.",
    "quellen": [
     "RKI",
     "SOEP",
@@ -1033,10 +1140,14 @@
    "name": "Akzeptanz des Spitzensports",
    "dimension": "Sozial",
    "definition": "Zustimmung der Bevölkerung zu öffentlicher Förderung, wahrgenommene Vorbildwirkung und Stolz auf Erfolge, regelmäßig wiederholt.",
-   "typ": "Outcome",
+   "einheit": "Anteil der Befragten mit Zustimmung in %, gewichtet nach Bevölkerungsstruktur",
+   "typ": "Kontext",
    "qualitaet": "C",
    "verfuegbarkeit": "pilot",
-   "aufwand": "keiner",
+   "belastung": "gering",
+   "belastung_text": "Befragte einer Bevölkerungsstichprobe.",
+   "aufbau": "mittel",
+   "aufbau_text": "GUIDE-Instrument liegt vor; regelmäßige Wiederholung organisieren und finanzieren.",
    "quellen": [
     "GUIDE-Survey"
    ],
@@ -1060,7 +1171,7 @@
      "verwendung": "Gesellschaftliche Wirkung der Sportart darstellen"
     }
    ],
-   "steuerung": "outcome",
+   "steuerung": null,
    "literatur_hinweis": null,
    "abgrenzung": null,
    "abgeleitet_von": null
@@ -1074,7 +1185,6 @@
    ],
    "olympisch": "teilweise",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Olympisch nur Flag Football (LA 2028).",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1089,7 +1199,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1105,7 +1214,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Baseball, Softball und Cricket sind im Programm von LA 2028.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1121,7 +1229,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Paralympisch als Rollstuhlbasketball.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1136,7 +1243,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1151,7 +1257,6 @@
    ],
    "olympisch": "winter",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1166,7 +1271,6 @@
    ],
    "olympisch": "winter",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1181,7 +1285,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1196,7 +1299,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Boxen wurde im März 2025 ins Programm von LA 2028 aufgenommen.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1212,7 +1314,6 @@
    ],
    "olympisch": "teilweise",
    "paralympisch": "teilweise",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Olympisch nur Curling; paralympisch als Rollstuhlcurling.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1228,7 +1329,6 @@
    ],
    "olympisch": "winter",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Paralympisch als Para-Eishockey.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1244,7 +1344,6 @@
    ],
    "olympisch": "winter",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1260,7 +1359,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Paralympisch als Rollstuhlfechten.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1275,7 +1373,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Paralympisch als Blindenfußball.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1290,7 +1387,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "teilweise",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Paralympisch als Para-Powerlifting (Bankdrücken).",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1305,7 +1401,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1320,7 +1415,6 @@
    ],
    "olympisch": "teilweise",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Olympisch nur Rhythmische Sportgymnastik.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1335,7 +1429,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1350,7 +1443,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1369,7 +1461,6 @@
    ],
    "olympisch": "teilweise",
    "paralympisch": "teilweise",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Olympisch und paralympisch sind Judo und Taekwondo.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1388,7 +1479,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1403,13 +1493,12 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Paralympisch ab LA 2028 (Para-Klettern).",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
     "Alpenverein": "olympisch"
    },
-   "anzahl_sportart": 6
+   "anzahl_sportart": 2
   },
   {
    "name": "Laufen (Joggen)",
@@ -1418,7 +1507,6 @@
    ],
    "olympisch": "teilweise",
    "paralympisch": "teilweise",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Freizeitlaufen; olympisch und paralympisch sind die Laufdisziplinen der Leichtathletik.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1433,7 +1521,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1448,7 +1535,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1463,7 +1549,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1478,7 +1563,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1493,7 +1577,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1508,7 +1591,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1523,7 +1605,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Paralympisch als Rollstuhlrugby.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1538,7 +1619,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1553,7 +1633,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1568,7 +1647,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1583,13 +1661,12 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
     "Rollsport": "olympisch"
    },
-   "anzahl_sportart": 6
+   "anzahl_sportart": 2
   },
   {
    "name": "Skifahren",
@@ -1598,7 +1675,6 @@
    ],
    "olympisch": "winter",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1613,7 +1689,6 @@
    ],
    "olympisch": "winter",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1628,7 +1703,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Neu im Programm von LA 2028.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1643,7 +1717,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Paralympisch als Rollstuhltennis.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1658,7 +1731,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1673,7 +1745,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "ja",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1688,7 +1759,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1704,7 +1774,6 @@
    ],
    "olympisch": "teilweise",
    "paralympisch": "teilweise",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Olympisch nur Volleyball, paralympisch als Sitzvolleyball; Faustball ist im Deutschen Turner-Bund organisiert (prüfen).",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1720,7 +1789,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1735,7 +1803,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": null,
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -1751,7 +1818,6 @@
    ],
    "olympisch": "sommer",
    "paralympisch": "nein",
-   "vereinsdaten_sportartgenau": null,
    "hinweis": "Windsurfen (iQFoil) und Wellenreiten sind olympisch.",
    "dosb_kategorie": "olympisch",
    "verbaende_kategorie": {
@@ -2685,16 +2751,1273 @@
    "zitiert_in": []
   }
  ],
+ "laender": [
+  {
+   "land": "Australien",
+   "organisation": "Australian Sports Commission",
+   "instrument": "AusPlay",
+   "stand": "laufend seit 2015, online seit 2023",
+   "baustein": "outcome",
+   "beschreibung": "Laufende nationale Befragung zur Sportbeteiligung von Erwachsenen und Kindern, die als einheitliche Datengrundlage für Staat und Sportverbände dient und Förderentscheidungen informiert. Mit der Umstellung auf Online-Befragung 2023 wurde die Stichprobe auf rund 40.000 Personen verdoppelt; Auswertungen gibt es auch je Sportart.",
+   "kennzahlen": [
+    "S1",
+    "S6"
+   ],
+   "lehre": "Eine einzige, abgestimmte Datenquelle für Beteiligung, die Staat und Verbände gemeinsam nutzen – auch je Sportart.",
+   "quellen": [
+    {
+     "titel": "ASC – What is AusPlay?",
+     "url": "https://www.ausport.gov.au/clearinghouse/research/ausplay/background"
+    },
+    {
+     "titel": "ASC – AusPlay",
+     "url": "https://ausport.gov.au/research/ausplay"
+    }
+   ]
+  },
+  {
+   "land": "England",
+   "organisation": "Sport England",
+   "instrument": "Nachhaltigkeitsstrategie „Every Move“",
+   "stand": "Oktober 2025",
+   "baustein": "prozess",
+   "beschreibung": "Rund 130 von Sport England geförderte Partner, darunter die Verbände aller großen Sportarten, müssen bis März 2027 einen belastbaren Nachhaltigkeits-Aktionsplan haben, sonst entfällt die Förderung. Zusätzlich stehen 45 Mio. Pfund Lotteriemittel bereit, u. a. für überflutete Sportplätze und nachhaltige Vereine.",
+   "kennzahlen": [
+    "E2",
+    "E5"
+   ],
+   "lehre": "Hier ist der Plan eine harte Förderbedingung, kombiniert mit Geld für die Umsetzung. Zusammen mit UK Sport zeigt das die Spannbreite zwischen freiwillig und verpflichtend.",
+   "quellen": [
+    {
+     "titel": "Bates Wells – Sport England launches sustainability strategy",
+     "url": "https://bateswells.co.uk/?p=21945"
+    },
+    {
+     "titel": "Jersey Evening Post (PA) – Sport bodies will need climate action plan",
+     "url": "https://jerseyeveningpost.com/?p=4792262"
+    }
+   ]
+  },
+  {
+   "land": "England",
+   "organisation": "Sport England",
+   "instrument": "Modell zum sozialen Wert von Sport und Bewegung",
+   "stand": "Berichtsjahr 2023/24",
+   "baustein": "wert",
+   "beschreibung": "Sport England beziffert den sozialen Wert von Breitensport und Bewegung jährlich in Geld, aufgeteilt in den Nutzen für die Aktiven selbst (Wohlbefinden) und den Nutzen für die Gesellschaft (vermiedene Krankheiten, Produktivität). Für 2023/24 ergab das rund 122,9 Mrd. Pfund. Das Modell weist auch aus, wie viel Wert durch ungleiche Beteiligung verloren geht.",
+   "kennzahlen": [
+    "Ö6",
+    "S6"
+   ],
+   "lehre": "Ein Wert in Geld dient der politischen Begründung, nicht der Steuerung einzelner Verbände; Ungleichheit wird direkt mitbewertet.",
+   "quellen": [
+    {
+     "titel": "Sport England – Social value of sport and physical activity 2023/24",
+     "url": "https://www.sportengland.org/socialvalue25"
+    },
+    {
+     "titel": "Sport England – Social value research (Übersicht)",
+     "url": "https://www.sportengland.org/socialvalue"
+    }
+   ]
+  },
+  {
+   "land": "Frankreich",
+   "organisation": "Sportministerium mit WWF France",
+   "instrument": "Charta der 15 ökologischen Verpflichtungen für Verbände",
+   "stand": "Laufzeit 2025–2029",
+   "baustein": "prozess",
+   "beschreibung": "Freiwillige Charta, mit der sich Verbände und Profiligen für vier Jahre auf bezifferte Ziele zu 15 Themen verpflichten, einen Aktionsplan vorlegen und jährlich standardisiert berichten. Die erste Fassung gilt nur für die Verbandszentralen, nicht für Vereine und Meisterschaften.",
+   "kennzahlen": [
+    "E2"
+   ],
+   "lehre": "Einheitliches, jährliches Berichtsformat für alle Unterzeichner; bewusst schmaler Geltungsbereich zum Start.",
+   "quellen": [
+    {
+     "titel": "Ministère des Sports – Les chartes des 15 engagements écoresponsables",
+     "url": "https://www.sports.gouv.fr/les-chartes-des-15-engagements-ecoresponsables-1156"
+    },
+    {
+     "titel": "Ministère des Sports – FAQ zur Charta der Verbände (2026)",
+     "url": "https://www.sports.gouv.fr/media/47984/download"
+    }
+   ]
+  },
+  {
+   "land": "Kanada",
+   "organisation": "Sport Canada",
+   "instrument": "Sport Funding and Accountability Framework (SFAF), Nachfolger Sport Funding Framework (SFF)",
+   "stand": "SFAF seit 1995/96; wird derzeit durch das SFF ersetzt",
+   "baustein": "prozess",
+   "beschreibung": "Das bisherige Verfahren hatte vier Stufen – Förderfähigkeit, Bewertung nach gewichteten Kriterien zu Governance, Programmen und Kommunikation, Förderhöhe nach Punktzahl und Rechenschaft gegenüber nationalen Standards. Es wird derzeit durch ein neues Sport Funding Framework ersetzt; wer Kernförderung beantragt, legt u. a. geprüfte Abschlüsse, einen Strategieplan, Operationspläne und Budgets vor.",
+   "kennzahlen": [
+    "Ö5",
+    "S5"
+   ],
+   "lehre": "Rechenschaftspflichten und eine Bewertung nach Punkten sind fester Teil des Förderverfahrens, nicht eine nachgelagerte Berichterstattung.",
+   "quellen": [
+    {
+     "titel": "Government of Canada – National Sport Organization, Sport Support Program",
+     "url": "https://www.canada.ca/en/canadian-heritage/services/funding/sport-support/national-organization.html"
+    },
+    {
+     "titel": "Government of Canada – Application Guidelines National Sport Organization",
+     "url": "https://www.canada.ca/en/canadian-heritage/services/funding/sport-support/national-organization/application-guidelines.html"
+    },
+    {
+     "titel": "Library and Archives Canada (Archiv) – SFAF IV Eligibility Criteria 2009–2013",
+     "url": "https://bac-lac.wayback.archive-it.org/web/20071115013606/http:/www.canadianheritage.gc.ca/progs/sc/prog/cfrs-sfaf/criteriasfaf4_e.pdf"
+    }
+   ]
+  },
+  {
+   "land": "Neuseeland",
+   "organisation": "Sport NZ",
+   "instrument": "Active NZ",
+   "stand": "Befragungsjahr 2024/25",
+   "baustein": "outcome",
+   "beschreibung": "Nationale Befragung zu Aktivitätsniveau und -mustern, die als einzige Datenquelle zur Beteiligung für Sport NZ und den Sektor dient und die Strategie steuert. 2024/25 nahmen knapp 15.000 Erwachsene und gut 5.500 Kinder und Jugendliche teil. Ergänzend hat Sport NZ den sozialen Ertrag von Bewegung in Geld berechnet.",
+   "kennzahlen": [
+    "S6",
+    "Ö6"
+   ],
+   "lehre": "Ähnlich wie Australien – eine Kernbefragung als gemeinsame Basis, ergänzt um eine monetäre Bewertung.",
+   "quellen": [
+    {
+     "titel": "Sport NZ – Active NZ Survey 2024/25 FAQ",
+     "url": "https://sportnz.org.nz/resources/active-nz-survey-202425-frequently-asked-questions/"
+    },
+    {
+     "titel": "Sport NZ – Research and insights",
+     "url": "https://sportnz.org.nz/research-and-insights/surveys-and-data"
+    }
+   ]
+  },
+  {
+   "land": "Niederlande",
+   "organisation": "Ministerium VWS, NOC*NSF, Kommunen; Monitoring Mulier Instituut und RIVM",
+   "instrument": "Monitor Sportakkoord II",
+   "stand": "Sportakkoord II seit Dezember 2022, Monitoring bis 2027",
+   "baustein": "outcome",
+   "beschreibung": "Der nationale Sportpakt wird vom Mulier Instituut zusammen mit dem RIVM begleitet. Das RIVM hat dafür einen Satz von Langfrist-Indikatoren festgelegt, die bis Ende 2027 laufend auf einem öffentlichen Datenportal erscheinen; das Mulier Instituut berichtet über den Stand der Vereinbarungen.",
+   "kennzahlen": [
+    "S1",
+    "S4",
+    "S6"
+   ],
+   "lehre": "Wenige, vorab festgelegte Langfrist-Indikatoren, unabhängig erhoben und öffentlich zugänglich; Trennung von Wirkungsmessung (RIVM) und Umsetzungsstand (Mulier).",
+   "quellen": [
+    {
+     "titel": "RIVM – Lange-termijn-indicatoren voor monitoring van Sportakkoord II (2024)",
+     "url": "https://www.rivm.nl/publicaties/lange-termijn-indicatoren-voor-monitoring-van-sportakkoord-ii"
+    },
+    {
+     "titel": "Sport en Bewegen in Cijfers – Sportakkoord",
+     "url": "https://www.sportenbewegenincijfers.nl/beleid/sportakkoord"
+    }
+   ]
+  },
+  {
+   "land": "Niederlande",
+   "organisation": "NOC*NSF und Sportsektor",
+   "instrument": "Duurzaamheidsstrategie und Routekaart Verduurzaming Sport",
+   "stand": 2025,
+   "baustein": "prozess",
+   "beschreibung": "Der Dachverband NOC*NSF hat sich vorgenommen, die Emissionen bis 2030 gegenüber 2023 zu halbieren (Scope 1 bis 3) und bis 2040 netto null zu erreichen. Für Sportanlagen gilt im Sektorfahrplan ein Ziel von 55 % weniger CO₂ bis 2030.",
+   "kennzahlen": [
+    "E2",
+    "E3"
+   ],
+   "lehre": "Konkrete, datierte Reduktionsziele für den organisierten Sport und getrennt für Anlagen.",
+   "quellen": [
+    {
+     "titel": "NOC*NSF – Duurzaamheidsstrategie (2025)",
+     "url": "https://cdn.nocnsf.nl/media/msli3oai/nocnsf_duurzaamheidsstrategie2025_def-2.pdf"
+    },
+    {
+     "titel": "Routekaart Verduurzaming Sport – E-Magazine 2025",
+     "url": "https://www.duurzamesportsector.nl/wp-content/uploads/sites/4/2025/07/Emagazine-Routekaart-Verduurzaming-Sport-2025.pdf"
+    }
+   ]
+  },
+  {
+   "land": "Niederlande",
+   "organisation": "CE Delft",
+   "instrument": "Studie zur Mobilität im Amateursport",
+   "stand": 2024,
+   "baustein": "outcome",
+   "beschreibung": "Die Studie schätzt die CO₂-Emissionen der Wege zum Sport für elf Amateursportarten über Mobilitätsprofile je Sportart, mit einer Nullmessung für 2023 und einer Prognose für 2030. Für 2023 kommt sie auf gut 500 Kilotonnen; den größten Anteil haben Fahrten zum Fitnesstraining.",
+   "kennzahlen": [
+    "E1"
+   ],
+   "lehre": "Direktes methodisches Vorbild für E1 – Emissionen je Sportart aus Mobilitätsprofilen statt Bilanzen der Vereine.",
+   "quellen": [
+    {
+     "titel": "CE Delft – Verduurzaming personenmobiliteit amateursport (2024)",
+     "url": "https://ce.nl/wp-content/uploads/2024/10/CE_Delft_230458_Verduurzaming_personenmobiliteit_amateursport_Def.pdf"
+    }
+   ]
+  },
+  {
+   "land": "Schweiz",
+   "organisation": "Swiss Olympic",
+   "instrument": "Neue Verbandsförderung und Klimakonzept",
+   "stand": "Verbandsförderung ab 2027, Klimakonzept 2024",
+   "baustein": "prozess",
+   "beschreibung": "Das neue Fördermodell bewertet Verbände nach quantitativen Kriterien und – oberhalb einer Schwelle – nach qualitativen Kriterien zu Struktur und Prozessen; es soll gezielt Anreize für die Mittelverwendung setzen. Daneben gibt es einen Klimafonds für Projekte von Vereinen und Verbänden, und 13 Verbände haben das Engagement „Sport schützt Umwelt“ unterzeichnet.",
+   "kennzahlen": [
+    "E2",
+    "Ö5"
+   ],
+   "lehre": "Gestaffelte Bewertung (Schwelle) begrenzt den Aufwand kleiner Verbände; Nachhaltigkeit über Anreize im Fördermodell statt über eigene Pflichten.",
+   "quellen": [
+    {
+     "titel": "Swiss Olympic – Verbandsförderung ab 2027 (Factsheet)",
+     "url": "https://jahresbericht.swissolympic.ch/wp-content/uploads/2026/04/Factsheet-Verbandsf-C3-B6rderung-20ab-202027-DEpdf.pdf"
+    },
+    {
+     "titel": "Swiss Olympic – Ausführungsbestimmungen Basisaufgaben",
+     "url": "https://www.swissolympic.ch/dam/jcr:2c3479e7-d72f-4f18-a7f7-e5db1ffcbbb7/AFB_Basisaufgaben_DE.pdf"
+    },
+    {
+     "titel": "Swiss Olympic – Reporting Raum und Umwelt (2026)",
+     "url": "https://www.swissolympic.ch/dam/jcr:1e801b26-d46e-4b7c-b25a-754c7e90ce7a/20260202_Reporting_16_9_de.pdf"
+    }
+   ]
+  },
+  {
+   "land": "Vereinigtes Königreich",
+   "organisation": "UK Sport",
+   "instrument": "Environmental Sustainability Strategy „Team of Tomorrow“",
+   "stand": "2023, Fortschrittsbericht 2024",
+   "baustein": "prozess",
+   "beschreibung": "Alle von UK Sport geförderten Spitzenverbände sollten bis Ende März 2025 ihre Umweltwirkungen analysieren und einen Aktionsplan nach dem UN-Rahmen „Sports for Climate Action“ vorlegen. UK Sport finanzierte dafür ein Begleitprogramm für 30 olympische und paralympische Verbände. Ein Jahr nach dem Start hatten sechs Verbände (15 %) einen Plan veröffentlicht. Die Pläne sind ausdrücklich keine Förderbedingung.",
+   "kennzahlen": [
+    "E2"
+   ],
+   "lehre": "Anforderung an Verbände mit finanzierter Unterstützung statt Sanktion; der Anteil der Verbände mit Plan wird öffentlich berichtet.",
+   "quellen": [
+    {
+     "titel": "UK Sport – Environmental Sustainability Strategy (Pressemitteilung, 28.03.2023)",
+     "url": "https://www.uksport.gov.uk/news/2023/03/28/uk-sport-launches-environmental-sustainability-strategy"
+    },
+    {
+     "titel": "UK Sport – Strategy Year 1 Update (2024)",
+     "url": "https://www.uksport.gov.uk/-/media/files/our-work/environmental-sustainability/20240501-uks-environmental-sustainability-strategy-year-1-update"
+    },
+    {
+     "titel": "UK Sport – Sustainability Accelerator Programme (2025)",
+     "url": "https://www.uksport.gov.uk/news/2025/04/16/sustainability-accelerator-programme"
+    },
+    {
+     "titel": "Brabners – Environmental sustainability and funding agreements",
+     "url": "https://brabners.com/blogs/environmental-sustainability-central-future-sport-and-funding-agreements"
+    }
+   ]
+  },
+  {
+   "land": "Vereinigtes Königreich",
+   "organisation": "UK Sport und Sport England",
+   "instrument": "A Code for Sports Governance",
+   "stand": "seit 2016, überarbeitet 2021",
+   "baustein": "prozess",
+   "beschreibung": "Verbindliche Governance-Anforderungen für alle Empfänger öffentlicher und Lotteriemittel, gestaffelt nach Fördersumme; die höchste Stufe gilt ab mehr als 1 Mio. Pfund. Der Code wurde auf über 4.000 Organisationen angewandt. Seine Diversitätsvorgabe hob den Frauenanteil in den Vorständen auf 44 %. Seit 2021 müssen große Empfänger einen Aktionsplan zu Diversität und Inklusion vorlegen.",
+   "kennzahlen": [
+    "S5",
+    "S4"
+   ],
+   "lehre": "Staffelung nach Fördersumme hält die Belastung kleiner Organisationen gering; eine klare Zielgröße (Frauenanteil) hat messbar gewirkt.",
+   "quellen": [
+    {
+     "titel": "UK Sport – Code for Sports Governance strengthened (02.07.2021)",
+     "url": "https://www.uksport.gov.uk/news/2021/07/02/code-for-sports-governance-update"
+    },
+    {
+     "titel": "Sport England – Revised Code for Sports Governance published",
+     "url": "https://www.sportengland.org/revised-code-sports-governance-published"
+    }
+   ]
+  }
+ ],
+ "berechnungen": [
+  {
+   "id": "Ö1",
+   "formeln": [
+    {
+     "label": "Anteil an der Wertschöpfung",
+     "formel": "Ö1 = BWS_{Sport} / BWS_{gesamt} × 100"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "BWS_{Sport}",
+     "bedeutung": "Bruttowertschöpfung der Sportwirtschaft nach der weiten EU-Definition des Sports (Vilnius-Definition), in Mrd. €",
+     "art": "daten",
+     "quelle": "SSK",
+     "literatur": []
+    },
+    {
+     "symbol": "BWS_{gesamt}",
+     "bedeutung": "Bruttowertschöpfung der Gesamtwirtschaft im selben Jahr, in Mrd. €",
+     "art": "daten",
+     "quelle": "Destatis",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "BWS des Sports aus dem aktuellen Berichtsjahr des Sportsatellitenkontos übernehmen.",
+    "Durch die gesamte Bruttowertschöpfung aus den Volkswirtschaftlichen Gesamtrechnungen teilen.",
+    "Absolutwert und Anteil gemeinsam ausweisen, als Zeitreihe über die verfügbaren Berichtsjahre."
+   ],
+   "hinweise": "Eine Aufteilung nach Sportarten ist nur möglich, soweit das SSK sie ausweist."
+  },
+  {
+   "id": "Ö2",
+   "formeln": [
+    {
+     "label": "Beschäftigungsanteil",
+     "formel": "Ö2 = E_{Sport} / E_{gesamt} × 100"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "E_{Sport}",
+     "bedeutung": "Erwerbstätige mit Sportberuf oder in der Sportbranche (Abgrenzung von Eurostat)",
+     "art": "daten",
+     "quelle": "Eurostat",
+     "literatur": []
+    },
+    {
+     "symbol": "E_{gesamt}",
+     "bedeutung": "Erwerbstätige insgesamt",
+     "art": "daten",
+     "quelle": "Eurostat",
+     "literatur": []
+    },
+    {
+     "symbol": "E^{SSK}_{Sport}",
+     "bedeutung": "Erwerbstätige in der Sportwirtschaft nach weiter Definition, als nationale Vergleichsgröße",
+     "art": "daten",
+     "quelle": "SSK",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Anteil für Deutschland und den EU-Durchschnitt aus der Eurostat-Statistik übernehmen.",
+    "Zum Vergleich den Beschäftigungswert der weiten Abgrenzung aus dem SSK daneben stellen."
+   ],
+   "hinweise": "Die Abgrenzungen von Eurostat (eng) und SSK (weit) unterscheiden sich; beide Werte getrennt ausweisen, nicht vermischen."
+  },
+  {
+   "id": "Ö3",
+   "formeln": [
+    {
+     "label": "Marktvolumen je Sportart",
+     "formel": "Ö3_{s} = N_{s} × Σ_{k} a_{s,k}"
+    },
+    {
+     "label": "Ausgaben je aktiver Person",
+     "formel": "Ö3'_{s} = Σ_{k} a_{s,k}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "N_{s}",
+     "bedeutung": "Zahl der Personen, die Sportart s aktiv betreiben (vereinsgebunden und selbstorganisiert)",
+     "art": "daten",
+     "quelle": "SSK",
+     "literatur": []
+    },
+    {
+     "symbol": "a_{s,k}",
+     "bedeutung": "Durchschnittliche Ausgaben je aktiver Person und Jahr in Kategorie k (Ausrüstung, Bekleidung, Beiträge, Kurse, Sportreisen, Sonstiges), in €",
+     "art": "daten",
+     "quelle": "SSK",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Ausgaben je aktiver Person und Kategorie aus der Konsumerhebung übernehmen.",
+    "Mit der Zahl der Aktiven je Sportart hochrechnen.",
+    "Werte auf ein gemeinsames Preisniveau bringen (Verbraucherpreisindex), wenn Erhebungsjahre verglichen werden."
+   ],
+   "hinweise": "Die letzte Konsumerhebung liegt mehrere Jahre zurück; ohne neue Erhebung nur Fortschreibung möglich."
+  },
+  {
+   "id": "Ö4",
+   "formeln": [
+    {
+     "label": "Diversifizierung der Einnahmen je Verein",
+     "formel": "D_{v} = 1 − Σ_{j} (R_{v,j} / R_{v})^{2}"
+    },
+    {
+     "label": "Kennzahl je Sportart (gewichteter Mittelwert)",
+     "formel": "Ö4a_{s} = Σ_{v∈s} w_{v} · D_{v} / Σ_{v∈s} w_{v}"
+    },
+    {
+     "label": "Anteil mit existenziellem Finanzproblem",
+     "formel": "Ö4b_{s} = Σ_{v∈s} w_{v} · P_{v} / Σ_{v∈s} w_{v}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "R_{v,j}",
+     "bedeutung": "Einnahmen von Verein v aus Quelle j (Mitgliedsbeiträge, Spenden, Sponsoring, öffentliche Zuschüsse, wirtschaftliche Tätigkeit, Sonstiges)",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "R_{v}",
+     "bedeutung": "Gesamteinnahmen von Verein v",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "P_{v}",
+     "bedeutung": "1, wenn der Verein die finanzielle Situation als existenzielles Problem angibt, sonst 0",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "w_{v}",
+     "bedeutung": "Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "v∈s",
+     "bedeutung": "Einspartenvereine der Sportart s (Fallzahl-Annahme beim SEB)",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    },
+    {
+     "symbol": "Ö4^{ZiviZ}",
+     "bedeutung": "Vergleichswert zum Finanzierungsmix aller Sportvereine zur Plausibilisierung",
+     "art": "daten",
+     "quelle": "ZiviZ-Survey",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Je Verein den Konzentrationsindex der Einnahmen (Herfindahl) berechnen und in den Diversifizierungsindex D umrechnen (0 = eine einzige Quelle, nahe 1 = viele gleich große Quellen).",
+    "Vereine nach Mitgliederzahl und Hochrechnungsgewicht gewichten und je Sportart mitteln.",
+    "Den Anteil der Vereine mit existenziellem Finanzproblem auf dieselbe Weise gewichten.",
+    "Mit dem ZiviZ-Survey auf Ebene aller Sportvereine plausibilisieren."
+   ],
+   "hinweise": "Die Problemeinschätzung ist eine Selbsteinschätzung (Qualitätsstufe C); der Diversifizierungsindex beruht auf Faktenangaben (Stufe B)."
+  },
+  {
+   "id": "Ö5",
+   "formeln": [
+    {
+     "label": "Anteil öffentlicher Mittel",
+     "formel": "Ö5a_{v} = F^{öff}_{v} / R_{v} × 100"
+    },
+    {
+     "label": "Diversifizierung der übrigen Einnahmen",
+     "formel": "Ö5b_{v} = 1 − Σ_{j} (R_{v,j} / R_{v})^{2}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "F^{öff}_{v}",
+     "bedeutung": "Öffentliche Mittel von Bund, Ländern und Kommunen, einschließlich über den DOSB weitergeleiteter Bundesmittel, in €",
+     "art": "daten",
+     "quelle": "Verbandsmeldung",
+     "literatur": []
+    },
+    {
+     "symbol": "R_{v}, R_{v,j}",
+     "bedeutung": "Gesamterträge und Erträge nach Quelle j laut geprüftem Jahresabschluss",
+     "art": "daten",
+     "quelle": "Verbandsmeldung",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Einheitliches Meldeschema mit festen Ertragskategorien vorgeben.",
+    "Anteil öffentlicher Mittel und Diversifizierungsindex je Verband berechnen.",
+    "Als Zeitreihe je Verband ausweisen; Vergleiche zwischen Verbänden nur innerhalb ähnlicher Größenklassen."
+   ],
+   "hinweise": null
+  },
+  {
+   "id": "Ö6",
+   "formeln": [
+    {
+     "label": "Bevölkerungsanteil der Erkrankungen durch Inaktivität (PAF)",
+     "formel": "PAF_{d}(p) = p · (RR_{d} − 1) / (1 + p · (RR_{d} − 1))"
+    },
+    {
+     "label": "Vermiedene Kosten",
+     "formel": "Ö6 = Σ_{d} K_{d} · [PAF_{d}(p_{ohne}) − PAF_{d}(p_{mit})]"
+    },
+    {
+     "label": "Kontrafaktische Inaktivität ohne Vereinssport",
+     "formel": "p_{ohne} = p_{mit} + m · (q_{nicht} − q_{mit})"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "p_{mit}",
+     "bedeutung": "Tatsächlicher Anteil inaktiver Erwachsener (erreichen die Bewegungsempfehlung nicht)",
+     "art": "daten",
+     "quelle": "RKI",
+     "literatur": []
+    },
+    {
+     "symbol": "q_{mit}, q_{nicht}",
+     "bedeutung": "Anteil Inaktiver unter Vereinsmitgliedern und unter Nichtmitgliedern",
+     "art": "kennzahl",
+     "quelle": "S6",
+     "literatur": []
+    },
+    {
+     "symbol": "m",
+     "bedeutung": "Anteil der erwachsenen Bevölkerung mit Vereinsmitgliedschaft",
+     "art": "daten",
+     "quelle": "DOSB-Bestandserhebung",
+     "literatur": []
+    },
+    {
+     "symbol": "RR_{d}",
+     "bedeutung": "Relatives Risiko für Erkrankung d (z. B. Diabetes Typ 2, koronare Herzkrankheit, Brust- und Darmkrebs) bei Inaktivität",
+     "art": "parameter",
+     "quelle": null,
+     "literatur": [
+      "ding2016"
+     ]
+    },
+    {
+     "symbol": "K_{d}",
+     "bedeutung": "Jährliche Krankheitskosten der Erkrankung d, in €",
+     "art": "daten",
+     "quelle": "Destatis",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Inaktivitätsanteile für Mitglieder und Nichtmitglieder aus S6 übernehmen.",
+    "Kontrafaktischen Inaktivitätsanteil berechnen, als ob Vereinsmitglieder so aktiv wären wie Nichtmitglieder.",
+    "Für jede Erkrankung den Bevölkerungsanteil mit und ohne Vereinssport berechnen und mit den Krankheitskosten bewerten.",
+    "Über die Spannweiten der relativen Risiken simulieren (Monte Carlo) und eine Bandbreite statt eines Punktwerts ausweisen."
+   ],
+   "hinweise": "Der Unterschied zwischen Mitgliedern und Nichtmitgliedern ist nicht vollständig kausal (Selbstselektion); die Bandbreite muss das abbilden. Mitgliedschaften sind keine Personen, m ist daher eine Obergrenze."
+  },
+  {
+   "id": "E1",
+   "formeln": [
+    {
+     "label": "Emissionen je aktiver Person und Jahr",
+     "formel": "E1_{s} = M_{s} + T_{s} + A_{s}"
+    },
+    {
+     "label": "Wege zu Training und Wettkampf",
+     "formel": "M_{s} = f_{s} · d_{s} · Σ_{m} a_{s,m} · EF_{m}"
+    },
+    {
+     "label": "Sportreisen",
+     "formel": "T_{s} = Σ_{r} n_{s,r} · d_{s,r} · EF_{m(r)}"
+    },
+    {
+     "label": "Ausrüstung",
+     "formel": "A_{s} = a^{Ausr}_{s} · I^{CO2}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "f_{s}, d_{s}",
+     "bedeutung": "Trainings- und Wettkampfeinheiten pro Jahr; mittlere Länge von Hin- und Rückweg in km",
+     "art": "daten",
+     "quelle": "Neue Stichprobe",
+     "literatur": []
+    },
+    {
+     "symbol": "a_{s,m}",
+     "bedeutung": "Anteil der Wege mit Verkehrsmittel m (Pkw allein, Fahrgemeinschaft, ÖPNV, Rad, zu Fuß)",
+     "art": "daten",
+     "quelle": "Neue Stichprobe",
+     "literatur": []
+    },
+    {
+     "symbol": "d^{MiD}",
+     "bedeutung": "Weglängen und Verkehrsmittelwahl bei Freizeitwegen zur Kalibrierung der Stichprobe",
+     "art": "daten",
+     "quelle": "MiD",
+     "literatur": []
+    },
+    {
+     "symbol": "EF_{m}",
+     "bedeutung": "Treibhausgasemissionen je Personenkilometer des Verkehrsmittels m, in g CO₂-Äquivalenten",
+     "art": "daten",
+     "quelle": "UBA",
+     "literatur": []
+    },
+    {
+     "symbol": "n_{s,r}, d_{s,r}",
+     "bedeutung": "Zahl und Entfernung der Sportreisen (Wettkampf, Trainingslager, Sporturlaub)",
+     "art": "daten",
+     "quelle": "Neue Stichprobe",
+     "literatur": []
+    },
+    {
+     "symbol": "a^{Ausr}_{s}",
+     "bedeutung": "Ausgaben für Ausrüstung je aktiver Person und Jahr, in €",
+     "art": "daten",
+     "quelle": "SSK",
+     "literatur": []
+    },
+    {
+     "symbol": "I^{CO2}",
+     "bedeutung": "Treibhausgasintensität von Sportartikeln je Euro (umweltökonomische Gesamtrechnungen)",
+     "art": "daten",
+     "quelle": "Destatis",
+     "literatur": []
+    },
+    {
+     "symbol": "N_{s}",
+     "bedeutung": "Zahl der Vereinsmitglieder je Sportart, um auf Gesamtemissionen hochzurechnen",
+     "art": "daten",
+     "quelle": "DOSB-Bestandserhebung",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Stichprobe aktiver Sporttreibender je Sportart befragen (Wege, Verkehrsmittel, Reisen); Weglängen mit der MiD abgleichen.",
+    "Wege mit den UBA-Emissionsfaktoren bewerten; Fahrgemeinschaften über die Personenzahl im Fahrzeug berücksichtigen.",
+    "Ausrüstung über Ausgaben je Person und eine Emissionsintensität je Euro abschätzen.",
+    "Je Person summieren; für Gesamtemissionen mit der Zahl der Aktiven hochrechnen.",
+    "Für Sportarten ohne eigene Stichprobe über das Merkmalsprofil (Reiseradius, Wettkampfhäufigkeit) übertragen und als modelliert kennzeichnen."
+   ],
+   "hinweise": "Methodisches Vorbild sind Wicker (2019) und die Mobilitätsprofile je Sportart von CE Delft (2024). Emissionen der Sportstätten selbst stecken in E3, nicht hier."
+  },
+  {
+   "id": "E2",
+   "formeln": [
+    {
+     "label": "Abdeckung im System",
+     "formel": "E2a = Σ_{v} 1[Bilanz_{v} ∧ Plan_{v}] / V × 100"
+    },
+    {
+     "label": "Emissionen je Verband",
+     "formel": "E2b_{v} = THG_{v} / N_{v} × 1.000"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "Bilanz_{v}, Plan_{v}",
+     "bedeutung": "Liegt eine Treibhausgasbilanz bzw. ein Umweltplan mit Zielen vor (ja/nein)",
+     "art": "daten",
+     "quelle": "Verbandsmeldung",
+     "literatur": []
+    },
+    {
+     "symbol": "V",
+     "bedeutung": "Zahl der geförderten Spitzenverbände",
+     "art": "daten",
+     "quelle": "Verbandsmeldung",
+     "literatur": []
+    },
+    {
+     "symbol": "THG_{v}",
+     "bedeutung": "Emissionen des Verbands in t CO₂-Äquivalenten (mindestens Energie der Geschäftsstelle und Dienstreisen, Scope 1, 2 und Reisen)",
+     "art": "daten",
+     "quelle": "Verbandsmeldung",
+     "literatur": []
+    },
+    {
+     "symbol": "EF",
+     "bedeutung": "Einheitliche Emissionsfaktoren für die Bilanzierung",
+     "art": "daten",
+     "quelle": "UBA",
+     "literatur": []
+    },
+    {
+     "symbol": "N_{v}",
+     "bedeutung": "Mitgliedschaften des Verbands",
+     "art": "daten",
+     "quelle": "DOSB-Bestandserhebung",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Bilanzierungsrahmen vorgeben (Grenzen, Emissionsfaktoren des UBA, Bezugsjahr).",
+    "Anteil der Verbände mit Bilanz und Plan berechnen (ungewichtet, jeder Verband zählt gleich).",
+    "Emissionen je 1.000 Mitgliedschaften je Verband als Zeitreihe ausweisen."
+   ],
+   "hinweise": "Vergleiche zwischen Verbänden sind nur bei gleichem Bilanzrahmen sinnvoll."
+  },
+  {
+   "id": "E3",
+   "formeln": [
+    {
+     "label": "Fläche je aktiver Person",
+     "formel": "E3a_{s} = Σ_{t} u_{s,t} · F_{t} / N_{s}"
+    },
+    {
+     "label": "Energie je aktiver Person",
+     "formel": "E3b_{s} = Σ_{t} u_{s,t} · F_{t} · e_{t} / N_{s}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "F_{t}",
+     "bedeutung": "Gesamtfläche der Anlagen vom Typ t (Sporthalle, Großspielfeld, Hallenbad, Tennisplatz …), in m²",
+     "art": "daten",
+     "quelle": "SDS-Projekt",
+     "literatur": []
+    },
+    {
+     "symbol": "u_{s,t}",
+     "bedeutung": "Anteil der Nutzungszeit von Anlagentyp t, der auf Sportart s entfällt",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    },
+    {
+     "symbol": "e_{t}",
+     "bedeutung": "Typischer Energieverbrauch des Anlagentyps je m² und Jahr (Wärme und Strom), in kWh",
+     "art": "daten",
+     "quelle": "BBSR",
+     "literatur": []
+    },
+    {
+     "symbol": "N_{s}",
+     "bedeutung": "Zahl der Vereinsmitglieder je Sportart",
+     "art": "daten",
+     "quelle": "DOSB-Bestandserhebung",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Anlagenbestand nach Typ und Fläche aus der Sportstättendatenbasis übernehmen.",
+    "Nutzungsanteile je Sportart festlegen (Belegungspläne einer Stichprobe von Kommunen oder Expertenschätzung).",
+    "Fläche und Energie je Sportart aufsummieren und durch die Zahl der Aktiven teilen."
+   ],
+   "hinweise": "Normflächen und Vergleichswerte sind Planwerte, keine gemessene Nutzung. Nicht gebundene Flächen (Wald, Gewässer) werden nicht erfasst."
+  },
+  {
+   "id": "E4",
+   "formeln": [
+    {
+     "label": "Exposition draußen",
+     "formel": "X^{außen}_{s} = Σ_{r} w_{s,r} · (1 / |T_{s}|) · Σ_{t∈T_{s}} 1[X_{r,t} jenseits θ_{s}]"
+    },
+    {
+     "label": "Exposition in Hallen und Bädern",
+     "formel": "X^{innen}_{s} = Σ_{r} w_{s,r} · h_{s} · (1 / |T_{s}|) · Σ_{t∈T_{s}} 1[Tmax_{r,t} ≥ θ^{innen}]"
+    },
+    {
+     "label": "Klimaexposition der Sportart",
+     "formel": "E4_{s} = o_{s} · X^{außen}_{s} + (1 − o_{s}) · X^{innen}_{s}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "X_{r,t}, Tmax_{r,t}",
+     "bedeutung": "Klimagrößen in Region r am Tag t (Tageshöchsttemperatur, Starkniederschlag, Schneehöhe); beobachtet und für 2050 projiziert",
+     "art": "daten",
+     "quelle": "DWD",
+     "literatur": []
+    },
+    {
+     "symbol": "o_{s}",
+     "bedeutung": "Anteil der Ausübung draußen (0 = reine Hallensportart, 1 = reine Freiluftsportart)",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    },
+    {
+     "symbol": "T_{s}",
+     "bedeutung": "Saison der Sportart (Tage, an denen sie hauptsächlich betrieben wird)",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    },
+    {
+     "symbol": "θ_{s}",
+     "bedeutung": "Sportartspezifischer Schwellenwert draußen, ab dem die Ausübung eingeschränkt ist (z. B. über 30 °C, unter 30 cm Schnee)",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    },
+    {
+     "symbol": "θ^{innen}",
+     "bedeutung": "Außentemperatur, ab der sich nicht ausreichend geschützte Hallen überhitzen (z. B. Tageshöchstwert ab 30 °C)",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    },
+    {
+     "symbol": "h_{s}",
+     "bedeutung": "Anteil der von der Sportart genutzten Hallen und Bäder ohne ausreichenden sommerlichen Wärmeschutz (Lüftung, Verschattung, Kühlung)",
+     "art": "daten",
+     "quelle": "SDS-Projekt",
+     "literatur": []
+    },
+    {
+     "symbol": "w_{s,r}",
+     "bedeutung": "Anteil der Mitglieder der Sportart in Region r (Landessportbund)",
+     "art": "daten",
+     "quelle": "DOSB-Bestandserhebung",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Für jede Sportart Saison, Anteil draußen und Schwellenwerte im Merkmalsprofil festlegen.",
+    "Draußen je Region den Anteil der Saisontage jenseits der Schwelle aus DWD-Daten berechnen, heute und für ein Projektionsszenario.",
+    "Drinnen je Region den Anteil heißer Tage berechnen und mit dem Anteil schlecht geschützter Hallen gewichten.",
+    "Beide Teile nach dem Anteil draußen mischen und nach Verteilung der Mitglieder über die Regionen gewichten."
+   ],
+   "hinweise": "Daten zum sommerlichen Wärmeschutz von Sporthallen gibt es bisher kaum; bis dahin ist h_{s} eine Annahme je Anlagentyp. Der Innenteil erfasst nur Hitze, nicht Starkregen- oder Hochwasserschäden an Gebäuden."
+  },
+  {
+   "id": "E5",
+   "formeln": [
+    {
+     "label": "Anteil der Vereine mit Anpassungsmaßnahme",
+     "formel": "E5_{s} = Σ_{v∈s} w_{v} · 1[≥ 1 Maßnahme_{v}] / Σ_{v∈s} w_{v} × 100"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "Maßnahme_{v}",
+     "bedeutung": "Verein hat mindestens eine Maßnahme gegen Hitze oder Extremwetter umgesetzt (Hitzeplan, verlegte Zeiten, Beschattung, Trinkwasser)",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "w_{v}",
+     "bedeutung": "Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "v∈s",
+     "bedeutung": "Einspartenvereine der Sportart s",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Neue Faktenfrage im SEB mit Liste der Maßnahmen aufnehmen.",
+    "Anteil je Sportart nach Mitgliederzahl gewichtet berechnen.",
+    "Zusätzlich für Sportarten mit hoher Klimaexposition (E4) getrennt ausweisen."
+   ],
+   "hinweise": null
+  },
+  {
+   "id": "E6",
+   "formeln": [
+    {
+     "label": "Zahl umgesetzter Maßnahmen je Verein",
+     "formel": "U_{v} = Σ_{i=1}^{5} m_{v,i}"
+    },
+    {
+     "label": "Kennzahl je Sportart",
+     "formel": "E6_{s} = Σ_{v∈s} w_{v} · U_{v} / Σ_{v∈s} w_{v}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "m_{v,i}",
+     "bedeutung": "1, wenn Verein v Maßnahme i in den letzten drei Jahren umgesetzt hat (Ökostrom, LED, Photovoltaik, Mehrweg, organisierte Fahrgemeinschaften)",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "w_{v}",
+     "bedeutung": "Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "v∈s",
+     "bedeutung": "Einspartenvereine der Sportart s",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Zustimmungsitems im SEB durch die fünf Faktenfragen ersetzen.",
+    "Je Verein die Zahl umgesetzter Maßnahmen zählen.",
+    "Je Sportart nach Mitgliederzahl gewichtet mitteln; zusätzlich Anteil mit mindestens drei Maßnahmen ausweisen."
+   ],
+   "hinweise": null
+  },
+  {
+   "id": "S1",
+   "formeln": [
+    {
+     "label": "Anteil einer Gruppe an den Mitgliedschaften",
+     "formel": "S1^{G}_{v} = M_{v,G} / M_{v} × 100   mit G ∈ {bis 18 Jahre, weiblich, ab 61 Jahre}"
+    },
+    {
+     "label": "Repräsentationsquote",
+     "formel": "Q^{G}_{v} = (M_{v,G} / M_{v}) / (B_{G} / B)"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "M_{v,G}, M_{v}",
+     "bedeutung": "Mitgliedschaften in Gruppe G und insgesamt im Spitzenverband v",
+     "art": "daten",
+     "quelle": "DOSB-Bestandserhebung",
+     "literatur": []
+    },
+    {
+     "symbol": "B_{G}, B",
+     "bedeutung": "Bevölkerung in Gruppe G und insgesamt",
+     "art": "daten",
+     "quelle": "Destatis",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Mitgliedschaften nach Alter und Geschlecht je Spitzenverband übernehmen.",
+    "Anteile berechnen und mit dem Bevölkerungsanteil der Gruppe vergleichen (Quote 1 = so stark vertreten wie in der Bevölkerung).",
+    "Als Zeitreihe ausweisen."
+   ],
+   "hinweise": "Gezählt werden Mitgliedschaften, nicht Personen."
+  },
+  {
+   "id": "S2",
+   "formeln": [
+    {
+     "label": "Organisationsgrad einer Altersgruppe",
+     "formel": "o_{v,a,g} = M_{v,a,g} / B_{a,g}"
+    },
+    {
+     "label": "Drop-out-Quote",
+     "formel": "S2_{v,g} = 1 − o_{v,19–26,g} / o_{v,15–18,g}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "M_{v,a,g}",
+     "bedeutung": "Mitgliedschaften im Spitzenverband v in Altersgruppe a und Geschlecht g",
+     "art": "daten",
+     "quelle": "DOSB-Bestandserhebung",
+     "literatur": []
+    },
+    {
+     "symbol": "B_{a,g}",
+     "bedeutung": "Bevölkerung in Altersgruppe a und Geschlecht g (gleicht unterschiedlich breite und starke Jahrgänge aus)",
+     "art": "daten",
+     "quelle": "Destatis",
+     "literatur": []
+    },
+    {
+     "symbol": "S2^{MoMo}",
+     "bedeutung": "Individuelle Verläufe des Vereinssports im Jugendalter zur Validierung der Näherung",
+     "art": "daten",
+     "quelle": "MoMo",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Mitgliedschaften und Bevölkerung je Altersgruppe und Geschlecht zusammenführen.",
+    "Organisationsgrad je Altersgruppe berechnen.",
+    "Rückgang zwischen 15–18 und 19–26 Jahren als Drop-out-Quote ausweisen, getrennt nach Geschlecht.",
+    "Gesamtniveau mit den individuellen Verläufen aus MoMo abgleichen."
+   ],
+   "hinweise": "Querschnittsnäherung; Wechsel in andere Sportarten oder in selbstorganisierten Sport erscheinen als Drop-out."
+  },
+  {
+   "id": "S3",
+   "formeln": [
+    {
+     "label": "Jährliche Kosten je aktiver Person",
+     "formel": "C_{s} = a^{Ausr}_{s} / L_{s} + b_{s} + r_{s}"
+    },
+    {
+     "label": "Belastungsquote",
+     "formel": "S3_{s} = C_{s} / Y_{Q1} × 100"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "a^{Ausr}_{s}",
+     "bedeutung": "Anschaffungskosten der Grundausrüstung",
+     "art": "daten",
+     "quelle": "SSK",
+     "literatur": []
+    },
+    {
+     "symbol": "L_{s}",
+     "bedeutung": "Nutzungsdauer der Ausrüstung in Jahren",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    },
+    {
+     "symbol": "b_{s}",
+     "bedeutung": "Typischer Jahresbeitrag im Verein (Median, Erwachsene und Kinder getrennt)",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "r_{s}",
+     "bedeutung": "Ausgaben für Fahrten, Wettkämpfe und Kurse je aktiver Person",
+     "art": "daten",
+     "quelle": "SSK",
+     "literatur": []
+    },
+    {
+     "symbol": "Y_{Q1}",
+     "bedeutung": "Verfügbares Äquivalenzeinkommen im unteren Einkommensfünftel, in € pro Jahr",
+     "art": "daten",
+     "quelle": "SOEP",
+     "literatur": []
+    },
+    {
+     "symbol": "BuT",
+     "bedeutung": "Inanspruchnahme des Teilhabebetrags aus dem Bildungs- und Teilhabepaket, um Kinderkosten einzuordnen",
+     "art": "daten",
+     "quelle": "BA-Statistik BuT",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Kostenbestandteile je Sportart zusammenstellen; Ausrüstung über die Nutzungsdauer verteilen.",
+    "Kosten durch das Einkommen des unteren Fünftels teilen.",
+    "Für Kinder zusätzlich ausweisen, welcher Anteil der Kosten der Teilhabebetrag deckt und wie häufig er genutzt wird."
+   ],
+   "hinweise": "Kosten im Leistungssport (Kader, Trainingslager) sind ausgeklammert."
+  },
+  {
+   "id": "S4",
+   "formeln": [
+    {
+     "label": "Behindertensport je 1.000 Menschen mit Behinderung",
+     "formel": "S4a = M^{DBS} / B^{Beh} × 1.000"
+    },
+    {
+     "label": "Anteil der Vereine mit inklusivem Angebot",
+     "formel": "S4b_{s} = Σ_{v∈s} w_{v} · 1[inklusiv_{v}] / Σ_{v∈s} w_{v} × 100"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "M^{DBS}",
+     "bedeutung": "Mitgliedschaften im Behinderten- und Rehabilitationssport, nach Fachbereich",
+     "art": "daten",
+     "quelle": "DBS",
+     "literatur": []
+    },
+    {
+     "symbol": "B^{Beh}",
+     "bedeutung": "Menschen mit anerkannter Behinderung (Schwerbehindertenstatistik)",
+     "art": "daten",
+     "quelle": "Destatis",
+     "literatur": []
+    },
+    {
+     "symbol": "inklusiv_{v}",
+     "bedeutung": "Verein bietet Sport für Menschen mit und ohne Behinderung gemeinsam an",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "w_{v}",
+     "bedeutung": "Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "v∈s",
+     "bedeutung": "Einspartenvereine der Sportart s",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Mitgliedschaften im Behindertensport ins Verhältnis zur Zahl der Menschen mit Behinderung setzen (national, je Fachbereich).",
+    "Anteil inklusiver Vereine je Sportart nach Mitgliederzahl gewichtet berechnen."
+   ],
+   "hinweise": "Rehabilitationssport ist ärztlich verordnet und sollte getrennt ausgewiesen werden."
+  },
+  {
+   "id": "S5",
+   "formeln": [
+    {
+     "label": "Frauenanteil in Vereinsvorständen",
+     "formel": "S5a_{s} = Σ_{v∈s} w_{v} · (F_{v} / V_{v}) / Σ_{v∈s} w_{v} × 100"
+    },
+    {
+     "label": "Frauenanteil im Präsidium eines Spitzenverbands",
+     "formel": "S5b_{v} = F_{v} / V_{v} × 100"
+    },
+    {
+     "label": "Repräsentationslücke",
+     "formel": "Δ_{v} = S5b_{v} − S1^{weiblich}_{v}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "F_{v}, V_{v}",
+     "bedeutung": "Frauen im Vorstand und Vorstandsmitglieder insgesamt (Vereine)",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "w_{v}",
+     "bedeutung": "Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB",
+     "art": "daten",
+     "quelle": "SEB",
+     "literatur": []
+    },
+    {
+     "symbol": "F_{v}, V_{v} (Verband)",
+     "bedeutung": "Frauen im Präsidium und Präsidiumsmitglieder insgesamt (Spitzenverbände)",
+     "art": "daten",
+     "quelle": "DOSB-Gleichstellungsbericht",
+     "literatur": []
+    },
+    {
+     "symbol": "S1^{weiblich}_{v}",
+     "bedeutung": "Frauenanteil an den Mitgliedschaften des Verbands",
+     "art": "kennzahl",
+     "quelle": "S1",
+     "literatur": []
+    },
+    {
+     "symbol": "M_{v,weiblich}",
+     "bedeutung": "Weibliche Mitgliedschaften (Grundlage von S1)",
+     "art": "daten",
+     "quelle": "DOSB-Bestandserhebung",
+     "literatur": []
+    },
+    {
+     "symbol": "v∈s",
+     "bedeutung": "Einspartenvereine der Sportart s",
+     "art": "annahme",
+     "quelle": null,
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Frauenanteil in Vereinsvorständen je Sportart nach Mitgliederzahl gewichtet berechnen.",
+    "Frauenanteil in den Präsidien der Spitzenverbände aus dem Gleichstellungsbericht übernehmen.",
+    "Mit dem Frauenanteil an den Mitgliedschaften vergleichen; die Lücke zeigt, ob Frauen in der Führung unter- oder überrepräsentiert sind."
+   ],
+   "hinweise": null
+  },
+  {
+   "id": "S6",
+   "formeln": [
+    {
+     "label": "Anteil gesundheitswirksam Aktiver",
+     "formel": "P_{G} = Σ_{i∈G} g_{i} · y_{i} / Σ_{i∈G} g_{i}   für G ∈ {Mitglieder, Nichtmitglieder}"
+    },
+    {
+     "label": "Unterschied",
+     "formel": "S6 = P_{Mitglieder} − P_{Nichtmitglieder}"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "y_{i}",
+     "bedeutung": "1, wenn Person i die WHO-Empfehlung erreicht (Erwachsene mindestens 150 Minuten mäßig anstrengende Aktivität pro Woche und Muskelkräftigung an zwei Tagen)",
+     "art": "daten",
+     "quelle": "RKI",
+     "literatur": []
+    },
+    {
+     "symbol": "g_{i}",
+     "bedeutung": "Hochrechnungsgewicht der Befragung",
+     "art": "daten",
+     "quelle": "RKI",
+     "literatur": []
+    },
+    {
+     "symbol": "y^{SOEP}_{i}",
+     "bedeutung": "Sportaktivität nach Einkommen und im Lebensverlauf zur Ergänzung",
+     "art": "daten",
+     "quelle": "SOEP",
+     "literatur": []
+    },
+    {
+     "symbol": "y^{MoMo}_{i}",
+     "bedeutung": "Erreichen der Empfehlung bei Kindern und Jugendlichen (60 Minuten täglich)",
+     "art": "daten",
+     "quelle": "MoMo",
+     "literatur": []
+    },
+    {
+     "symbol": "WHO",
+     "bedeutung": "Bewegungsempfehlungen der WHO als Schwellenwert",
+     "art": "parameter",
+     "quelle": null,
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Erreichen der Empfehlung je Person bestimmen.",
+    "Gewichtete Anteile für Vereinsmitglieder und Nichtmitglieder berechnen.",
+    "Unterschied in Prozentpunkten ausweisen; zusätzlich nach Alter, Geschlecht und Bildung adjustiert (logistische Regression).",
+    "Für Kinder und Jugendliche mit MoMo getrennt ausweisen."
+   ],
+   "hinweise": "Der Unterschied ist ein Zusammenhang, keine nachgewiesene Wirkung des Vereinssports."
+  },
+  {
+   "id": "S7",
+   "formeln": [
+    {
+     "label": "Zustimmungsquote",
+     "formel": "S7 = Σ_{i} g_{i} · 1[z_{i} ≥ 4] / Σ_{i} g_{i} × 100"
+    }
+   ],
+   "terme": [
+    {
+     "symbol": "z_{i}",
+     "bedeutung": "Antwort von Person i auf die Aussage zur öffentlichen Förderung des Spitzensports, Skala 1 bis 5",
+     "art": "daten",
+     "quelle": "GUIDE-Survey",
+     "literatur": []
+    },
+    {
+     "symbol": "g_{i}",
+     "bedeutung": "Gewicht zur Anpassung an die Bevölkerungsstruktur",
+     "art": "daten",
+     "quelle": "GUIDE-Survey",
+     "literatur": []
+    }
+   ],
+   "schritte": [
+    "Itemformulierung aus GUIDE unverändert übernehmen, damit eine Zeitreihe entsteht.",
+    "Gewichteten Anteil der Zustimmung (4 oder 5) berechnen.",
+    "Ergänzend einen Index aus mehreren Items (Förderung, Vorbild, Stolz) als Mittelwert ausweisen."
+   ],
+   "hinweise": null
+  }
+ ],
  "abgeleitet": {
   "anzahl": 19,
   "verfuegbarkeit": {
-   "sofort": 10,
+   "sofort": 9,
    "melde": 5,
-   "pilot": 4
+   "pilot": 5
   },
   "qualitaet": {
-   "M": 4,
-   "A": 5,
+   "M": 5,
+   "A": 4,
    "B": 9,
    "C": 1
   },
@@ -3152,16 +4475,16 @@
     "Ö2": "national",
     "Ö3": "sportart",
     "Ö4": "offen",
-    "Ö5": "sportart",
+    "Ö5": "verband",
     "Ö6": "national",
     "E1": "modelliert",
-    "E2": "sportart",
+    "E2": "verband",
     "E3": "modelliert",
     "E4": "modelliert",
     "E5": "offen",
     "E6": "offen",
-    "S1": "sportart",
-    "S2": "sportart",
+    "S1": "verband",
+    "S2": "verband",
     "S3": "sportart",
     "S4": "offen",
     "S5": "offen",
@@ -3404,16 +4727,16 @@
     "Ö2": "national",
     "Ö3": "sportart",
     "Ö4": "offen",
-    "Ö5": "sportart",
+    "Ö5": "verband",
     "Ö6": "national",
     "E1": "modelliert",
-    "E2": "sportart",
+    "E2": "verband",
     "E3": "modelliert",
     "E4": "modelliert",
     "E5": "offen",
     "E6": "offen",
-    "S1": "sportart",
-    "S2": "sportart",
+    "S1": "verband",
+    "S2": "verband",
     "S3": "sportart",
     "S4": "offen",
     "S5": "offen",
@@ -3656,8 +4979,7 @@
    "outcome": [
     "Ö4",
     "S2",
-    "S6",
-    "S7"
+    "S6"
    ],
    "prozess": [
     "Ö5",
@@ -3670,6 +4992,16 @@
     "Ö1",
     "Ö6"
    ]
+  },
+  "belastung": {
+   "keine": 12,
+   "gering": 6,
+   "mittel": 1
+  },
+  "aufbau": {
+   "gering": 9,
+   "mittel": 7,
+   "hoch": 3
   }
  }
 }

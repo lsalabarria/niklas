@@ -176,3 +176,82 @@ a{color:inherit}
 .st-vorhanden{background:var(--ink);color:var(--bg)}
 .st-zugang_klaeren{border:1px solid var(--ink)}
 .st-neu{border:1px dashed var(--mute);color:var(--mute)}
+.dq .ann{background:var(--card);border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:14px}
+.dq .ann ul{margin:4px 0 0;padding-left:18px}
+.dq .ann li+li{margin-top:3px}
+/* Länderbeispiele */
+.las{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:8px}
+.la{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.la h3{font-size:17px;margin:6px 0 0}
+.la .dqt{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.la p{font-size:15px;margin:0 0 10px}
+.la .ann{background:var(--card);border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:14px}
+.la dl{margin:0;font-size:14px;grid-template-columns:4.5em minmax(0,1fr);gap:4px 10px}
+.la-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.la-land{font:600 13px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.bs{font:600 11px/1 Inter,sans-serif;padding:3px 6px;border-radius:4px}
+.bs-outcome{background:var(--ink);color:var(--bg)}
+.bs-prozess{border:1px solid var(--ink)}
+.bs-wert{border:1px dashed var(--ink)}
+.laq{list-style:none;padding:0;margin:0}
+.laq li+li{margin-top:3px}
+.laq a{overflow-wrap:anywhere}
+@media(max-width:600px){.las{grid-template-columns:minmax(0,1fr)}}
+/* Kopf mit Projekttitel und Ansichten */
+.top .kicker{font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px;opacity:.85}
+.top h1{max-width:24ch}
+.top .intro{max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tabs a{font:600 15px/1 Inter,sans-serif;padding:11px 16px;border-radius:22px;color:var(--skyink);text-decoration:none;border:1px solid color-mix(in srgb,var(--skyink) 45%,transparent)}
+.tabs a:hover{border-color:var(--skyink)}
+.tabs a[aria-current]{background:var(--skyink);color:var(--sky);border-color:var(--skyink)}
+.tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top .tophead{margin-top:28px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--skyink) 30%,transparent);align-items:start}
+.top #headline{font-size:clamp(22px,2.4vw,28px);margin-bottom:8px}
+.top #qualitaet h3{margin:0 0 4px}
+.top .qtext{font-size:14px;margin:0 0 10px}
+.qleg{flex-direction:column;gap:6px}
+.qleg > span{display:flex;align-items:center;gap:8px}
+.qleg .q{margin-left:0}
+.qleg b{min-width:2.2em}
+.top .figs{margin-top:14px}
+.sidegrp{font:600 12px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:14px 10px 4px}
+[hidden]{display:none!important}
+/* Einheit */
+.einheit{font-size:15px;margin:2px 0 10px;padding:8px 12px;border-left:3px solid var(--acc);background:var(--accsoft);border-radius:0 6px 6px 0}
+.einheit span{display:block;font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:2px}
+.blink{white-space:nowrap;font-weight:600}
+/* Berechnung */
+.hkleg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px}
+.hk{display:inline-block;font:600 12px/1.2 Inter,sans-serif;padding:3px 7px;border-radius:4px;text-decoration:none;color:var(--ink)}
+a.hk:hover{text-decoration:underline}
+.hk-daten{background:var(--ink);color:var(--bg)}
+.hk-kennzahl{border:1px solid var(--acc);background:var(--accsoft)}
+.hk-parameter{border:1px solid var(--ink)}
+.hk-annahme{border:1px dashed var(--mute);color:var(--mute)}
+.bk{border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 20px;scroll-margin-top:16px}
+.bk:target{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.bk .idl{font:600 14px Outfit,sans-serif;color:var(--mute)}
+.bk h3{font-size:21px;margin:2px 0 8px}
+.bk h4{font:600 15px Inter,sans-serif;margin:16px 0 6px}
+.fxs{display:grid;gap:8px}
+.fxr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.fxl{font-size:14px;color:var(--mute)}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:18px;background:var(--card);padding:8px 12px;border-radius:6px;overflow-x:auto;white-space:nowrap}
+.fx sub,.fx sup,.sym sub,.sym sup{font-size:.7em}
+.bt td.sym{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:16px;white-space:nowrap}
+.bt td:last-child{min-width:12em}
+.steps{margin:0;padding-left:20px;font-size:15px}
+.steps li+li{margin-top:4px}
+.bk .warn{margin-top:12px}
+.bfoot{margin:12px 0 0;font-size:14px}
+@media(max-width:700px){.fxr{grid-template-columns:minmax(0,1fr)}}
+.bsec .bk{margin:0}
+.dq h4.vwh{font:600 13px Inter,sans-serif;margin:10px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.vw{list-style:none;padding:0;margin:0;font-size:14px}
+.vw li{padding:4px 0;border-top:1px solid var(--line)}
+.vw a{text-decoration:none;color:var(--ink);font-weight:500}
+.vw a:hover{text-decoration:underline}
+.vw code{font:600 13px Outfit,sans-serif;color:var(--mute);margin-right:2px}
+.vw .sym{display:block;font-family:"Cambria Math","STIX Two Math",Georgia,serif;color:var(--mute);font-size:15px}
+.vw .sym sub,.vw .sym sup{font-size:.7em}

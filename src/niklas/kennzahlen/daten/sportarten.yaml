@@ -1,0 +1,309 @@
+# Olympische und paralympische Sportarten aus den 71 Sportarten(clustern) des Sportsatellitenkontos (SSK),
+# Namen wie in der SSK-Liste. Nicht olympische und nicht paralympische SSK-Einträge sind nicht enthalten.
+# Quelle der Liste: BMWi/BISp (2019), Sport inner- oder außerhalb des Sportvereins, Anhang.
+#
+# verbaende        Zuständige DOSB-Spitzenverbände (Kurznamen wie in der DOSB-Bestandserhebung 2025,
+#                  siehe stammdaten.yaml). Leere Liste = kein eigener Spitzenverband.
+#                  Die Zuordnung SSK-Eintrag → Verband ist vorläufig und mit der DOSB-Sportartenliste abzugleichen.
+# olympisch        sommer | winter | teilweise | nein   (Stand: Programme LA 2028 und Milano Cortina 2026)
+# paralympisch     ja | teilweise | nein                (Stand: LA 2028 und Milano Cortina 2026)
+# hinweis          Erläuterung oder offener Punkt
+
+sportarten:
+
+- name: American Football
+  verbaende:
+  - American Football
+  olympisch: teilweise
+  paralympisch: nein
+  hinweis: Olympisch nur Flag Football (LA 2028).
+
+- name: Badminton
+  verbaende:
+  - Badminton
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Baseball/Softball/Cricket
+  verbaende:
+  - Base-/Softball
+  - Cricket
+  olympisch: sommer
+  paralympisch: nein
+  hinweis: Baseball, Softball und Cricket sind im Programm von LA 2028.
+
+- name: Basketball
+  verbaende:
+  - Basketball
+  olympisch: sommer
+  paralympisch: ja
+  hinweis: Paralympisch als Rollstuhlbasketball.
+
+- name: Beachvolleyball
+  verbaende:
+  - Volleyball
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Biathlon
+  verbaende:
+  - Ski
+  olympisch: winter
+  paralympisch: ja
+
+- name: Bobfahren/Schlittenfahren
+  verbaende:
+  - Bob&Schlitten
+  olympisch: winter
+  paralympisch: nein
+
+- name: Bogenschießen
+  verbaende:
+  - Schützen
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Boxen
+  verbaende:
+  - Boxsport
+  olympisch: sommer
+  paralympisch: nein
+  hinweis: Boxen wurde im März 2025 ins Programm von LA 2028 aufgenommen.
+
+- name: Curling/Eisstockschießen
+  verbaende:
+  - Curling
+  - Eisstockschießen
+  olympisch: teilweise
+  paralympisch: teilweise
+  hinweis: Olympisch nur Curling; paralympisch als Rollstuhlcurling.
+
+- name: Eishockey
+  verbaende:
+  - Eishockey
+  olympisch: winter
+  paralympisch: ja
+  hinweis: Paralympisch als Para-Eishockey.
+
+- name: Eislaufen
+  verbaende:
+  - Eislaufen
+  - Eisschnelllauf
+  olympisch: winter
+  paralympisch: nein
+
+- name: Fechten
+  verbaende:
+  - Fechten
+  olympisch: sommer
+  paralympisch: ja
+  hinweis: Paralympisch als Rollstuhlfechten.
+
+- name: Fußball
+  verbaende:
+  - Fußball
+  olympisch: sommer
+  paralympisch: ja
+  hinweis: Paralympisch als Blindenfußball.
+
+- name: Gewichtheben
+  verbaende:
+  - Gewichtheben
+  olympisch: sommer
+  paralympisch: teilweise
+  hinweis: Paralympisch als Para-Powerlifting (Bankdrücken).
+
+- name: Golf
+  verbaende:
+  - Golf
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Gymnastik
+  verbaende:
+  - Turnen
+  olympisch: teilweise
+  paralympisch: nein
+  hinweis: Olympisch nur Rhythmische Sportgymnastik.
+
+- name: Handball
+  verbaende:
+  - Handball
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Hockey
+  verbaende:
+  - Hockey
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Kampfsport
+  verbaende:
+  - Judo
+  - Taekwondo
+  - Karate
+  - Ju-Jutsu
+  - Kickboxen
+  olympisch: teilweise
+  paralympisch: teilweise
+  hinweis: Olympisch und paralympisch sind Judo und Taekwondo.
+
+- name: Kanufahren/Kajak
+  verbaende:
+  - Kanu
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Klettern/Bouldern
+  verbaende:
+  - Alpenverein
+  olympisch: sommer
+  paralympisch: ja
+  hinweis: Paralympisch ab LA 2028 (Para-Klettern).
+
+- name: Laufen (Joggen)
+  verbaende:
+  - Leichtathletik
+  olympisch: teilweise
+  paralympisch: teilweise
+  hinweis: Freizeitlaufen; olympisch und paralympisch sind die Laufdisziplinen der Leichtathletik.
+
+- name: Leichtathletik
+  verbaende:
+  - Leichtathletik
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Moderner Fünfkampf
+  verbaende:
+  - Mod. Fünfkampf
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Radsport
+  verbaende:
+  - Radsport
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Reiten
+  verbaende:
+  - Reiten
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Ringen
+  verbaende:
+  - Ringen
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Rudern
+  verbaende:
+  - Rudern
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Rugby
+  verbaende:
+  - Rugby
+  olympisch: sommer
+  paralympisch: ja
+  hinweis: Paralympisch als Rollstuhlrugby.
+
+- name: Schützensport
+  verbaende:
+  - Schützen
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Schwimmen
+  verbaende:
+  - Schwimmen
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Segeln
+  verbaende:
+  - Segeln
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Skateboarden
+  verbaende:
+  - Rollsport
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Skifahren
+  verbaende:
+  - Ski
+  olympisch: winter
+  paralympisch: ja
+
+- name: Snowboarden
+  verbaende:
+  - Snowboard
+  olympisch: winter
+  paralympisch: ja
+
+- name: Squash
+  verbaende:
+  - Squash
+  olympisch: sommer
+  paralympisch: nein
+  hinweis: Neu im Programm von LA 2028.
+
+- name: Tennis
+  verbaende:
+  - Tennis
+  olympisch: sommer
+  paralympisch: ja
+  hinweis: Paralympisch als Rollstuhltennis.
+
+- name: Tischtennis
+  verbaende:
+  - Tischtennis
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Triathlon
+  verbaende:
+  - Triathlon
+  olympisch: sommer
+  paralympisch: ja
+
+- name: Turnen
+  verbaende:
+  - Turnen
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Volleyball/Faustball
+  verbaende:
+  - Volleyball
+  - Turnen
+  olympisch: teilweise
+  paralympisch: teilweise
+  hinweis: Olympisch nur Volleyball, paralympisch als Sitzvolleyball; Faustball ist im Deutschen Turner-Bund organisiert (prüfen).
+
+- name: Wasserball
+  verbaende:
+  - Schwimmen
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Wasserspringen
+  verbaende:
+  - Schwimmen
+  olympisch: sommer
+  paralympisch: nein
+
+- name: Windsurfen/Wellenreiten
+  verbaende:
+  - Segeln
+  - Wellenreiten
+  olympisch: sommer
+  paralympisch: nein
+  hinweis: Windsurfen (iQFoil) und Wellenreiten sind olympisch.

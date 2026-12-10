@@ -1,0 +1,574 @@
+# Berechnungslogik je Kennzahl (Entwurf zur Diskussion).
+#
+# Felder je Eintrag:
+#   id         Kennzahl-ID aus kennzahlen.yaml
+#   formeln    Liste {label, formel}. Schreibweise: x_{i} = tiefgestellt, x^{2} = hochgestellt.
+#   terme      Liste der Formelbestandteile:
+#                symbol, bedeutung,
+#                art: daten | kennzahl | parameter | annahme
+#                  daten      → quelle = Name aus stammdaten.datenquellen
+#                  kennzahl   → quelle = ID einer anderen Kennzahl
+#                  parameter  → Wert aus der Literatur oder Regelwerk, optional literatur: [IDs aus quellen.yaml]
+#                  annahme    → im Projekt festzulegen (z. B. Merkmalsprofil, Schwellenwerte)
+#   schritte   Rechenschritte in Reihenfolge
+#   hinweise   optional: Grenzen und offene Punkte der Berechnung
+#
+# Konventionen: s = Sportart, v = Verein bzw. Verband, g = Geschlecht, a = Altersgruppe,
+# w_{v} = Gewicht eines Vereins (Mitgliederzahl × Hochrechnungsgewicht des SEB).
+
+berechnungen:
+
+- id: Ö1
+  formeln:
+  - label: Anteil an der Wertschöpfung
+    formel: Ö1 = BWS_{Sport} / BWS_{gesamt} × 100
+  terme:
+  - symbol: BWS_{Sport}
+    bedeutung: Bruttowertschöpfung der Sportwirtschaft nach der weiten EU-Definition des Sports (Vilnius-Definition), in Mrd. €
+    art: daten
+    quelle: SSK
+  - symbol: BWS_{gesamt}
+    bedeutung: Bruttowertschöpfung der Gesamtwirtschaft im selben Jahr, in Mrd. €
+    art: daten
+    quelle: Destatis
+  schritte:
+  - BWS des Sports aus dem aktuellen Berichtsjahr des Sportsatellitenkontos übernehmen.
+  - Durch die gesamte Bruttowertschöpfung aus den Volkswirtschaftlichen Gesamtrechnungen teilen.
+  - Absolutwert und Anteil gemeinsam ausweisen, als Zeitreihe über die verfügbaren Berichtsjahre.
+  hinweise: Eine Aufteilung nach Sportarten ist nur möglich, soweit das SSK sie ausweist.
+
+- id: Ö2
+  formeln:
+  - label: Beschäftigungsanteil
+    formel: Ö2 = E_{Sport} / E_{gesamt} × 100
+  terme:
+  - symbol: E_{Sport}
+    bedeutung: Erwerbstätige mit Sportberuf oder in der Sportbranche (Abgrenzung von Eurostat)
+    art: daten
+    quelle: Eurostat
+  - symbol: E_{gesamt}
+    bedeutung: Erwerbstätige insgesamt
+    art: daten
+    quelle: Eurostat
+  - symbol: E^{SSK}_{Sport}
+    bedeutung: Erwerbstätige in der Sportwirtschaft nach weiter Definition, als nationale Vergleichsgröße
+    art: daten
+    quelle: SSK
+  schritte:
+  - Anteil für Deutschland und den EU-Durchschnitt aus der Eurostat-Statistik übernehmen.
+  - Zum Vergleich den Beschäftigungswert der weiten Abgrenzung aus dem SSK daneben stellen.
+  hinweise: Die Abgrenzungen von Eurostat (eng) und SSK (weit) unterscheiden sich; beide Werte getrennt ausweisen, nicht vermischen.
+
+- id: Ö3
+  formeln:
+  - label: Marktvolumen je Sportart
+    formel: Ö3_{s} = N_{s} × Σ_{k} a_{s,k}
+  - label: Ausgaben je aktiver Person
+    formel: Ö3'_{s} = Σ_{k} a_{s,k}
+  terme:
+  - symbol: N_{s}
+    bedeutung: Zahl der Personen, die Sportart s aktiv betreiben (vereinsgebunden und selbstorganisiert)
+    art: daten
+    quelle: SSK
+  - symbol: a_{s,k}
+    bedeutung: Durchschnittliche Ausgaben je aktiver Person und Jahr in Kategorie k (Ausrüstung, Bekleidung, Beiträge, Kurse, Sportreisen, Sonstiges), in €
+    art: daten
+    quelle: SSK
+  schritte:
+  - Ausgaben je aktiver Person und Kategorie aus der Konsumerhebung übernehmen.
+  - Mit der Zahl der Aktiven je Sportart hochrechnen.
+  - Werte auf ein gemeinsames Preisniveau bringen (Verbraucherpreisindex), wenn Erhebungsjahre verglichen werden.
+  hinweise: Die letzte Konsumerhebung liegt mehrere Jahre zurück; ohne neue Erhebung nur Fortschreibung möglich.
+
+- id: Ö4
+  formeln:
+  - label: Diversifizierung der Einnahmen je Verein
+    formel: D_{v} = 1 − Σ_{j} (R_{v,j} / R_{v})^{2}
+  - label: Kennzahl je Sportart (gewichteter Mittelwert)
+    formel: Ö4a_{s} = Σ_{v∈s} w_{v} · D_{v} / Σ_{v∈s} w_{v}
+  - label: Anteil mit existenziellem Finanzproblem
+    formel: Ö4b_{s} = Σ_{v∈s} w_{v} · P_{v} / Σ_{v∈s} w_{v}
+  terme:
+  - symbol: R_{v,j}
+    bedeutung: Einnahmen von Verein v aus Quelle j (Mitgliedsbeiträge, Spenden, Sponsoring, öffentliche Zuschüsse, wirtschaftliche Tätigkeit, Sonstiges)
+    art: daten
+    quelle: SEB
+  - symbol: R_{v}
+    bedeutung: Gesamteinnahmen von Verein v
+    art: daten
+    quelle: SEB
+  - symbol: P_{v}
+    bedeutung: 1, wenn der Verein die finanzielle Situation als existenzielles Problem angibt, sonst 0
+    art: daten
+    quelle: SEB
+  - symbol: w_{v}
+    bedeutung: Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB
+    art: daten
+    quelle: SEB
+  - symbol: v∈s
+    bedeutung: Einspartenvereine der Sportart s (Fallzahl-Annahme beim SEB)
+    art: annahme
+  - symbol: Ö4^{ZiviZ}
+    bedeutung: Vergleichswert zum Finanzierungsmix aller Sportvereine zur Plausibilisierung
+    art: daten
+    quelle: ZiviZ-Survey
+  schritte:
+  - Je Verein den Konzentrationsindex der Einnahmen (Herfindahl) berechnen und in den Diversifizierungsindex D umrechnen (0 = eine einzige Quelle, nahe 1 = viele gleich große Quellen).
+  - Vereine nach Mitgliederzahl und Hochrechnungsgewicht gewichten und je Sportart mitteln.
+  - Den Anteil der Vereine mit existenziellem Finanzproblem auf dieselbe Weise gewichten.
+  - Mit dem ZiviZ-Survey auf Ebene aller Sportvereine plausibilisieren.
+  hinweise: Die Problemeinschätzung ist eine Selbsteinschätzung (Qualitätsstufe C); der Diversifizierungsindex beruht auf Faktenangaben (Stufe B).
+
+- id: Ö5
+  formeln:
+  - label: Anteil öffentlicher Mittel
+    formel: Ö5a_{v} = F^{öff}_{v} / R_{v} × 100
+  - label: Diversifizierung der übrigen Einnahmen
+    formel: Ö5b_{v} = 1 − Σ_{j} (R_{v,j} / R_{v})^{2}
+  terme:
+  - symbol: F^{öff}_{v}
+    bedeutung: Öffentliche Mittel von Bund, Ländern und Kommunen, einschließlich über den DOSB weitergeleiteter Bundesmittel, in €
+    art: daten
+    quelle: Verbandsmeldung
+  - symbol: R_{v}, R_{v,j}
+    bedeutung: Gesamterträge und Erträge nach Quelle j laut geprüftem Jahresabschluss
+    art: daten
+    quelle: Verbandsmeldung
+  schritte:
+  - Einheitliches Meldeschema mit festen Ertragskategorien vorgeben.
+  - Anteil öffentlicher Mittel und Diversifizierungsindex je Verband berechnen.
+  - Als Zeitreihe je Verband ausweisen; Vergleiche zwischen Verbänden nur innerhalb ähnlicher Größenklassen.
+
+- id: Ö6
+  formeln:
+  - label: Bevölkerungsanteil der Erkrankungen durch Inaktivität (PAF)
+    formel: PAF_{d}(p) = p · (RR_{d} − 1) / (1 + p · (RR_{d} − 1))
+  - label: Vermiedene Kosten
+    formel: Ö6 = Σ_{d} K_{d} · [PAF_{d}(p_{ohne}) − PAF_{d}(p_{mit})]
+  - label: Kontrafaktische Inaktivität ohne Vereinssport
+    formel: p_{ohne} = p_{mit} + m · (q_{nicht} − q_{mit})
+  terme:
+  - symbol: p_{mit}
+    bedeutung: Tatsächlicher Anteil inaktiver Erwachsener (erreichen die Bewegungsempfehlung nicht)
+    art: daten
+    quelle: RKI
+  - symbol: q_{mit}, q_{nicht}
+    bedeutung: Anteil Inaktiver unter Vereinsmitgliedern und unter Nichtmitgliedern
+    art: kennzahl
+    quelle: S6
+  - symbol: m
+    bedeutung: Anteil der erwachsenen Bevölkerung mit Vereinsmitgliedschaft
+    art: daten
+    quelle: DOSB-Bestandserhebung
+  - symbol: RR_{d}
+    bedeutung: Relatives Risiko für Erkrankung d (z. B. Diabetes Typ 2, koronare Herzkrankheit, Brust- und Darmkrebs) bei Inaktivität
+    art: parameter
+    literatur: [ding2016]
+  - symbol: K_{d}
+    bedeutung: Jährliche Krankheitskosten der Erkrankung d, in €
+    art: daten
+    quelle: Destatis
+  schritte:
+  - Inaktivitätsanteile für Mitglieder und Nichtmitglieder aus S6 übernehmen.
+  - Kontrafaktischen Inaktivitätsanteil berechnen, als ob Vereinsmitglieder so aktiv wären wie Nichtmitglieder.
+  - Für jede Erkrankung den Bevölkerungsanteil mit und ohne Vereinssport berechnen und mit den Krankheitskosten bewerten.
+  - Über die Spannweiten der relativen Risiken simulieren (Monte Carlo) und eine Bandbreite statt eines Punktwerts ausweisen.
+  hinweise: Der Unterschied zwischen Mitgliedern und Nichtmitgliedern ist nicht vollständig kausal (Selbstselektion); die Bandbreite muss das abbilden. Mitgliedschaften sind keine Personen, m ist daher eine Obergrenze.
+
+- id: E1
+  formeln:
+  - label: Emissionen je aktiver Person und Jahr
+    formel: E1_{s} = M_{s} + T_{s} + A_{s}
+  - label: Wege zu Training und Wettkampf
+    formel: M_{s} = f_{s} · d_{s} · Σ_{m} a_{s,m} · EF_{m}
+  - label: Sportreisen
+    formel: T_{s} = Σ_{r} n_{s,r} · d_{s,r} · EF_{m(r)}
+  - label: Ausrüstung
+    formel: A_{s} = a^{Ausr}_{s} · I^{CO2}
+  terme:
+  - symbol: f_{s}, d_{s}
+    bedeutung: Trainings- und Wettkampfeinheiten pro Jahr; mittlere Länge von Hin- und Rückweg in km
+    art: daten
+    quelle: Neue Stichprobe
+  - symbol: a_{s,m}
+    bedeutung: Anteil der Wege mit Verkehrsmittel m (Pkw allein, Fahrgemeinschaft, ÖPNV, Rad, zu Fuß)
+    art: daten
+    quelle: Neue Stichprobe
+  - symbol: d^{MiD}
+    bedeutung: Weglängen und Verkehrsmittelwahl bei Freizeitwegen zur Kalibrierung der Stichprobe
+    art: daten
+    quelle: MiD
+  - symbol: EF_{m}
+    bedeutung: Treibhausgasemissionen je Personenkilometer des Verkehrsmittels m, in g CO₂-Äquivalenten
+    art: daten
+    quelle: UBA
+  - symbol: n_{s,r}, d_{s,r}
+    bedeutung: Zahl und Entfernung der Sportreisen (Wettkampf, Trainingslager, Sporturlaub)
+    art: daten
+    quelle: Neue Stichprobe
+  - symbol: a^{Ausr}_{s}
+    bedeutung: Ausgaben für Ausrüstung je aktiver Person und Jahr, in €
+    art: daten
+    quelle: SSK
+  - symbol: I^{CO2}
+    bedeutung: Treibhausgasintensität von Sportartikeln je Euro (umweltökonomische Gesamtrechnungen)
+    art: daten
+    quelle: Destatis
+  - symbol: N_{s}
+    bedeutung: Zahl der Vereinsmitglieder je Sportart, um auf Gesamtemissionen hochzurechnen
+    art: daten
+    quelle: DOSB-Bestandserhebung
+  schritte:
+  - Stichprobe aktiver Sporttreibender je Sportart befragen (Wege, Verkehrsmittel, Reisen); Weglängen mit der MiD abgleichen.
+  - Wege mit den UBA-Emissionsfaktoren bewerten; Fahrgemeinschaften über die Personenzahl im Fahrzeug berücksichtigen.
+  - Ausrüstung über Ausgaben je Person und eine Emissionsintensität je Euro abschätzen.
+  - Je Person summieren; für Gesamtemissionen mit der Zahl der Aktiven hochrechnen.
+  - Für Sportarten ohne eigene Stichprobe über das Merkmalsprofil (Reiseradius, Wettkampfhäufigkeit) übertragen und als modelliert kennzeichnen.
+  hinweise: Methodisches Vorbild sind Wicker (2019) und die Mobilitätsprofile je Sportart von CE Delft (2024). Emissionen der Sportstätten selbst stecken in E3, nicht hier.
+
+- id: E2
+  formeln:
+  - label: Abdeckung im System
+    formel: E2a = Σ_{v} 1[Bilanz_{v} ∧ Plan_{v}] / V × 100
+  - label: Emissionen je Verband
+    formel: E2b_{v} = THG_{v} / N_{v} × 1.000
+  terme:
+  - symbol: Bilanz_{v}, Plan_{v}
+    bedeutung: Liegt eine Treibhausgasbilanz bzw. ein Umweltplan mit Zielen vor (ja/nein)
+    art: daten
+    quelle: Verbandsmeldung
+  - symbol: V
+    bedeutung: Zahl der geförderten Spitzenverbände
+    art: daten
+    quelle: Verbandsmeldung
+  - symbol: THG_{v}
+    bedeutung: Emissionen des Verbands in t CO₂-Äquivalenten (mindestens Energie der Geschäftsstelle und Dienstreisen, Scope 1, 2 und Reisen)
+    art: daten
+    quelle: Verbandsmeldung
+  - symbol: EF
+    bedeutung: Einheitliche Emissionsfaktoren für die Bilanzierung
+    art: daten
+    quelle: UBA
+  - symbol: N_{v}
+    bedeutung: Mitgliedschaften des Verbands
+    art: daten
+    quelle: DOSB-Bestandserhebung
+  schritte:
+  - Bilanzierungsrahmen vorgeben (Grenzen, Emissionsfaktoren des UBA, Bezugsjahr).
+  - Anteil der Verbände mit Bilanz und Plan berechnen (ungewichtet, jeder Verband zählt gleich).
+  - Emissionen je 1.000 Mitgliedschaften je Verband als Zeitreihe ausweisen.
+  hinweise: Vergleiche zwischen Verbänden sind nur bei gleichem Bilanzrahmen sinnvoll.
+
+- id: E3
+  formeln:
+  - label: Fläche je aktiver Person
+    formel: E3a_{s} = Σ_{t} u_{s,t} · F_{t} / N_{s}
+  - label: Energie je aktiver Person
+    formel: E3b_{s} = Σ_{t} u_{s,t} · F_{t} · e_{t} / N_{s}
+  terme:
+  - symbol: F_{t}
+    bedeutung: Gesamtfläche der Anlagen vom Typ t (Sporthalle, Großspielfeld, Hallenbad, Tennisplatz …), in m²
+    art: daten
+    quelle: SDS-Projekt
+  - symbol: u_{s,t}
+    bedeutung: Anteil der Nutzungszeit von Anlagentyp t, der auf Sportart s entfällt
+    art: annahme
+  - symbol: e_{t}
+    bedeutung: Typischer Energieverbrauch des Anlagentyps je m² und Jahr (Wärme und Strom), in kWh
+    art: daten
+    quelle: BBSR
+  - symbol: N_{s}
+    bedeutung: Zahl der Vereinsmitglieder je Sportart
+    art: daten
+    quelle: DOSB-Bestandserhebung
+  schritte:
+  - Anlagenbestand nach Typ und Fläche aus der Sportstättendatenbasis übernehmen.
+  - Nutzungsanteile je Sportart festlegen (Belegungspläne einer Stichprobe von Kommunen oder Expertenschätzung).
+  - Fläche und Energie je Sportart aufsummieren und durch die Zahl der Aktiven teilen.
+  hinweise: Normflächen und Vergleichswerte sind Planwerte, keine gemessene Nutzung. Nicht gebundene Flächen (Wald, Gewässer) werden nicht erfasst.
+
+- id: E4
+  formeln:
+  - label: Exposition draußen
+    formel: X^{außen}_{s} = Σ_{r} w_{s,r} · (1 / |T_{s}|) · Σ_{t∈T_{s}} 1[X_{r,t} jenseits θ_{s}]
+  - label: Exposition in Hallen und Bädern
+    formel: X^{innen}_{s} = Σ_{r} w_{s,r} · h_{s} · (1 / |T_{s}|) · Σ_{t∈T_{s}} 1[Tmax_{r,t} ≥ θ^{innen}]
+  - label: Klimaexposition der Sportart
+    formel: E4_{s} = o_{s} · X^{außen}_{s} + (1 − o_{s}) · X^{innen}_{s}
+  terme:
+  - symbol: X_{r,t}, Tmax_{r,t}
+    bedeutung: Klimagrößen in Region r am Tag t (Tageshöchsttemperatur, Starkniederschlag, Schneehöhe); beobachtet und für 2050 projiziert
+    art: daten
+    quelle: DWD
+  - symbol: o_{s}
+    bedeutung: Anteil der Ausübung draußen (0 = reine Hallensportart, 1 = reine Freiluftsportart)
+    art: annahme
+  - symbol: T_{s}
+    bedeutung: Saison der Sportart (Tage, an denen sie hauptsächlich betrieben wird)
+    art: annahme
+  - symbol: θ_{s}
+    bedeutung: Sportartspezifischer Schwellenwert draußen, ab dem die Ausübung eingeschränkt ist (z. B. über 30 °C, unter 30 cm Schnee)
+    art: annahme
+  - symbol: θ^{innen}
+    bedeutung: Außentemperatur, ab der sich nicht ausreichend geschützte Hallen überhitzen (z. B. Tageshöchstwert ab 30 °C)
+    art: annahme
+  - symbol: h_{s}
+    bedeutung: Anteil der von der Sportart genutzten Hallen und Bäder ohne ausreichenden sommerlichen Wärmeschutz (Lüftung, Verschattung, Kühlung)
+    art: daten
+    quelle: SDS-Projekt
+  - symbol: w_{s,r}
+    bedeutung: Anteil der Mitglieder der Sportart in Region r (Landessportbund)
+    art: daten
+    quelle: DOSB-Bestandserhebung
+  schritte:
+  - Für jede Sportart Saison, Anteil draußen und Schwellenwerte im Merkmalsprofil festlegen.
+  - Draußen je Region den Anteil der Saisontage jenseits der Schwelle aus DWD-Daten berechnen, heute und für ein Projektionsszenario.
+  - Drinnen je Region den Anteil heißer Tage berechnen und mit dem Anteil schlecht geschützter Hallen gewichten.
+  - Beide Teile nach dem Anteil draußen mischen und nach Verteilung der Mitglieder über die Regionen gewichten.
+  hinweise: Daten zum sommerlichen Wärmeschutz von Sporthallen gibt es bisher kaum; bis dahin ist h_{s} eine Annahme je Anlagentyp. Der Innenteil erfasst nur Hitze, nicht Starkregen- oder Hochwasserschäden an Gebäuden.
+
+- id: E5
+  formeln:
+  - label: Anteil der Vereine mit Anpassungsmaßnahme
+    formel: E5_{s} = Σ_{v∈s} w_{v} · 1[≥ 1 Maßnahme_{v}] / Σ_{v∈s} w_{v} × 100
+  terme:
+  - symbol: Maßnahme_{v}
+    bedeutung: Verein hat mindestens eine Maßnahme gegen Hitze oder Extremwetter umgesetzt (Hitzeplan, verlegte Zeiten, Beschattung, Trinkwasser)
+    art: daten
+    quelle: SEB
+  - symbol: w_{v}
+    bedeutung: Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB
+    art: daten
+    quelle: SEB
+  - symbol: v∈s
+    bedeutung: Einspartenvereine der Sportart s
+    art: annahme
+  schritte:
+  - Neue Faktenfrage im SEB mit Liste der Maßnahmen aufnehmen.
+  - Anteil je Sportart nach Mitgliederzahl gewichtet berechnen.
+  - Zusätzlich für Sportarten mit hoher Klimaexposition (E4) getrennt ausweisen.
+
+- id: E6
+  formeln:
+  - label: Zahl umgesetzter Maßnahmen je Verein
+    formel: U_{v} = Σ_{i=1}^{5} m_{v,i}
+  - label: Kennzahl je Sportart
+    formel: E6_{s} = Σ_{v∈s} w_{v} · U_{v} / Σ_{v∈s} w_{v}
+  terme:
+  - symbol: m_{v,i}
+    bedeutung: 1, wenn Verein v Maßnahme i in den letzten drei Jahren umgesetzt hat (Ökostrom, LED, Photovoltaik, Mehrweg, organisierte Fahrgemeinschaften)
+    art: daten
+    quelle: SEB
+  - symbol: w_{v}
+    bedeutung: Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB
+    art: daten
+    quelle: SEB
+  - symbol: v∈s
+    bedeutung: Einspartenvereine der Sportart s
+    art: annahme
+  schritte:
+  - Zustimmungsitems im SEB durch die fünf Faktenfragen ersetzen.
+  - Je Verein die Zahl umgesetzter Maßnahmen zählen.
+  - Je Sportart nach Mitgliederzahl gewichtet mitteln; zusätzlich Anteil mit mindestens drei Maßnahmen ausweisen.
+
+- id: S1
+  formeln:
+  - label: Anteil einer Gruppe an den Mitgliedschaften
+    formel: S1^{G}_{v} = M_{v,G} / M_{v} × 100   mit G ∈ {bis 18 Jahre, weiblich, ab 61 Jahre}
+  - label: Repräsentationsquote
+    formel: Q^{G}_{v} = (M_{v,G} / M_{v}) / (B_{G} / B)
+  terme:
+  - symbol: M_{v,G}, M_{v}
+    bedeutung: Mitgliedschaften in Gruppe G und insgesamt im Spitzenverband v
+    art: daten
+    quelle: DOSB-Bestandserhebung
+  - symbol: B_{G}, B
+    bedeutung: Bevölkerung in Gruppe G und insgesamt
+    art: daten
+    quelle: Destatis
+  schritte:
+  - Mitgliedschaften nach Alter und Geschlecht je Spitzenverband übernehmen.
+  - Anteile berechnen und mit dem Bevölkerungsanteil der Gruppe vergleichen (Quote 1 = so stark vertreten wie in der Bevölkerung).
+  - Als Zeitreihe ausweisen.
+  hinweise: Gezählt werden Mitgliedschaften, nicht Personen.
+
+- id: S2
+  formeln:
+  - label: Organisationsgrad einer Altersgruppe
+    formel: o_{v,a,g} = M_{v,a,g} / B_{a,g}
+  - label: Drop-out-Quote
+    formel: S2_{v,g} = 1 − o_{v,19–26,g} / o_{v,15–18,g}
+  terme:
+  - symbol: M_{v,a,g}
+    bedeutung: Mitgliedschaften im Spitzenverband v in Altersgruppe a und Geschlecht g
+    art: daten
+    quelle: DOSB-Bestandserhebung
+  - symbol: B_{a,g}
+    bedeutung: Bevölkerung in Altersgruppe a und Geschlecht g (gleicht unterschiedlich breite und starke Jahrgänge aus)
+    art: daten
+    quelle: Destatis
+  - symbol: S2^{MoMo}
+    bedeutung: Individuelle Verläufe des Vereinssports im Jugendalter zur Validierung der Näherung
+    art: daten
+    quelle: MoMo
+  schritte:
+  - Mitgliedschaften und Bevölkerung je Altersgruppe und Geschlecht zusammenführen.
+  - Organisationsgrad je Altersgruppe berechnen.
+  - Rückgang zwischen 15–18 und 19–26 Jahren als Drop-out-Quote ausweisen, getrennt nach Geschlecht.
+  - Gesamtniveau mit den individuellen Verläufen aus MoMo abgleichen.
+  hinweise: Querschnittsnäherung; Wechsel in andere Sportarten oder in selbstorganisierten Sport erscheinen als Drop-out.
+
+- id: S3
+  formeln:
+  - label: Jährliche Kosten je aktiver Person
+    formel: C_{s} = a^{Ausr}_{s} / L_{s} + b_{s} + r_{s}
+  - label: Belastungsquote
+    formel: S3_{s} = C_{s} / Y_{Q1} × 100
+  terme:
+  - symbol: a^{Ausr}_{s}
+    bedeutung: Anschaffungskosten der Grundausrüstung
+    art: daten
+    quelle: SSK
+  - symbol: L_{s}
+    bedeutung: Nutzungsdauer der Ausrüstung in Jahren
+    art: annahme
+  - symbol: b_{s}
+    bedeutung: Typischer Jahresbeitrag im Verein (Median, Erwachsene und Kinder getrennt)
+    art: daten
+    quelle: SEB
+  - symbol: r_{s}
+    bedeutung: Ausgaben für Fahrten, Wettkämpfe und Kurse je aktiver Person
+    art: daten
+    quelle: SSK
+  - symbol: Y_{Q1}
+    bedeutung: Verfügbares Äquivalenzeinkommen im unteren Einkommensfünftel, in € pro Jahr
+    art: daten
+    quelle: SOEP
+  - symbol: BuT
+    bedeutung: Inanspruchnahme des Teilhabebetrags aus dem Bildungs- und Teilhabepaket, um Kinderkosten einzuordnen
+    art: daten
+    quelle: BA-Statistik BuT
+  schritte:
+  - Kostenbestandteile je Sportart zusammenstellen; Ausrüstung über die Nutzungsdauer verteilen.
+  - Kosten durch das Einkommen des unteren Fünftels teilen.
+  - Für Kinder zusätzlich ausweisen, welcher Anteil der Kosten der Teilhabebetrag deckt und wie häufig er genutzt wird.
+  hinweise: Kosten im Leistungssport (Kader, Trainingslager) sind ausgeklammert.
+
+- id: S4
+  formeln:
+  - label: Behindertensport je 1.000 Menschen mit Behinderung
+    formel: S4a = M^{DBS} / B^{Beh} × 1.000
+  - label: Anteil der Vereine mit inklusivem Angebot
+    formel: S4b_{s} = Σ_{v∈s} w_{v} · 1[inklusiv_{v}] / Σ_{v∈s} w_{v} × 100
+  terme:
+  - symbol: M^{DBS}
+    bedeutung: Mitgliedschaften im Behinderten- und Rehabilitationssport, nach Fachbereich
+    art: daten
+    quelle: DBS
+  - symbol: B^{Beh}
+    bedeutung: Menschen mit anerkannter Behinderung (Schwerbehindertenstatistik)
+    art: daten
+    quelle: Destatis
+  - symbol: inklusiv_{v}
+    bedeutung: Verein bietet Sport für Menschen mit und ohne Behinderung gemeinsam an
+    art: daten
+    quelle: SEB
+  - symbol: w_{v}
+    bedeutung: Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB
+    art: daten
+    quelle: SEB
+  - symbol: v∈s
+    bedeutung: Einspartenvereine der Sportart s
+    art: annahme
+  schritte:
+  - Mitgliedschaften im Behindertensport ins Verhältnis zur Zahl der Menschen mit Behinderung setzen (national, je Fachbereich).
+  - Anteil inklusiver Vereine je Sportart nach Mitgliederzahl gewichtet berechnen.
+  hinweise: Rehabilitationssport ist ärztlich verordnet und sollte getrennt ausgewiesen werden.
+
+- id: S5
+  formeln:
+  - label: Frauenanteil in Vereinsvorständen
+    formel: S5a_{s} = Σ_{v∈s} w_{v} · (F_{v} / V_{v}) / Σ_{v∈s} w_{v} × 100
+  - label: Frauenanteil im Präsidium eines Spitzenverbands
+    formel: S5b_{v} = F_{v} / V_{v} × 100
+  - label: Repräsentationslücke
+    formel: Δ_{v} = S5b_{v} − S1^{weiblich}_{v}
+  terme:
+  - symbol: F_{v}, V_{v}
+    bedeutung: Frauen im Vorstand und Vorstandsmitglieder insgesamt (Vereine)
+    art: daten
+    quelle: SEB
+  - symbol: w_{v}
+    bedeutung: Gewicht = Mitgliederzahl × Hochrechnungsgewicht des SEB
+    art: daten
+    quelle: SEB
+  - symbol: F_{v}, V_{v} (Verband)
+    bedeutung: Frauen im Präsidium und Präsidiumsmitglieder insgesamt (Spitzenverbände)
+    art: daten
+    quelle: DOSB-Gleichstellungsbericht
+  - symbol: S1^{weiblich}_{v}
+    bedeutung: Frauenanteil an den Mitgliedschaften des Verbands
+    art: kennzahl
+    quelle: S1
+  - symbol: M_{v,weiblich}
+    bedeutung: Weibliche Mitgliedschaften (Grundlage von S1)
+    art: daten
+    quelle: DOSB-Bestandserhebung
+  - symbol: v∈s
+    bedeutung: Einspartenvereine der Sportart s
+    art: annahme
+  schritte:
+  - Frauenanteil in Vereinsvorständen je Sportart nach Mitgliederzahl gewichtet berechnen.
+  - Frauenanteil in den Präsidien der Spitzenverbände aus dem Gleichstellungsbericht übernehmen.
+  - Mit dem Frauenanteil an den Mitgliedschaften vergleichen; die Lücke zeigt, ob Frauen in der Führung unter- oder überrepräsentiert sind.
+
+- id: S6
+  formeln:
+  - label: Anteil gesundheitswirksam Aktiver
+    formel: P_{G} = Σ_{i∈G} g_{i} · y_{i} / Σ_{i∈G} g_{i}   für G ∈ {Mitglieder, Nichtmitglieder}
+  - label: Unterschied
+    formel: S6 = P_{Mitglieder} − P_{Nichtmitglieder}
+  terme:
+  - symbol: y_{i}
+    bedeutung: 1, wenn Person i die WHO-Empfehlung erreicht (Erwachsene mindestens 150 Minuten mäßig anstrengende Aktivität pro Woche und Muskelkräftigung an zwei Tagen)
+    art: daten
+    quelle: RKI
+  - symbol: g_{i}
+    bedeutung: Hochrechnungsgewicht der Befragung
+    art: daten
+    quelle: RKI
+  - symbol: y^{SOEP}_{i}
+    bedeutung: Sportaktivität nach Einkommen und im Lebensverlauf zur Ergänzung
+    art: daten
+    quelle: SOEP
+  - symbol: y^{MoMo}_{i}
+    bedeutung: Erreichen der Empfehlung bei Kindern und Jugendlichen (60 Minuten täglich)
+    art: daten
+    quelle: MoMo
+  - symbol: WHO
+    bedeutung: Bewegungsempfehlungen der WHO als Schwellenwert
+    art: parameter
+  schritte:
+  - Erreichen der Empfehlung je Person bestimmen.
+  - Gewichtete Anteile für Vereinsmitglieder und Nichtmitglieder berechnen.
+  - Unterschied in Prozentpunkten ausweisen; zusätzlich nach Alter, Geschlecht und Bildung adjustiert (logistische Regression).
+  - Für Kinder und Jugendliche mit MoMo getrennt ausweisen.
+  hinweise: Der Unterschied ist ein Zusammenhang, keine nachgewiesene Wirkung des Vereinssports.
+
+- id: S7
+  formeln:
+  - label: Zustimmungsquote
+    formel: S7 = Σ_{i} g_{i} · 1[z_{i} ≥ 4] / Σ_{i} g_{i} × 100
+  terme:
+  - symbol: z_{i}
+    bedeutung: Antwort von Person i auf die Aussage zur öffentlichen Förderung des Spitzensports, Skala 1 bis 5
+    art: daten
+    quelle: GUIDE-Survey
+  - symbol: g_{i}
+    bedeutung: Gewicht zur Anpassung an die Bevölkerungsstruktur
+    art: daten
+    quelle: GUIDE-Survey
+  schritte:
+  - Itemformulierung aus GUIDE unverändert übernehmen, damit eine Zeitreihe entsteht.
+  - Gewichteten Anteil der Zustimmung (4 oder 5) berechnen.
+  - Ergänzend einen Index aus mehreren Items (Förderung, Vorbild, Stolz) als Mittelwert ausweisen.
